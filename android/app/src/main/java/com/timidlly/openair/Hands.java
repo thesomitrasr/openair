@@ -146,6 +146,30 @@ public final class Hands extends AccessibilityService {
         return false;
     }
 
+    /**
+     * The seconds on the clock that a call screen shows once the other person has picked up, or -1 when the windows
+     * of these apps show none. Only short texts are looked at, and never a password field.
+     */
+    static int clock(java.util.regex.Pattern apps) {
+        Hands h = on;
+        if (h == null) return -1;
+        try {
+            java.util.ArrayDeque<AccessibilityNodeInfo> all = new java.util.ArrayDeque<>();
+            for (AccessibilityWindowInfo w : h.getWindows()) {
+                AccessibilityNodeInfo r = w.getRoot();
+                if (r != null && apps.matcher(String.valueOf(r.getPackageName())).matches()) all.add(r);
+            }
+            for (int i = 0; i < 1500 && !all.isEmpty(); i++) {
+                AccessibilityNodeInfo n = all.poll();
+                for (int k = 0; k < n.getChildCount(); k++) { AccessibilityNodeInfo c = n.getChild(k); if (c != null) all.add(c); }
+                CharSequence t = n.isPassword() ? null : n.getText();
+                int s = t == null || t.length() > 16 ? -1 : com.timidlly.openair.core.OnBehalf.clock(t.toString());
+                if (s >= 0) return s;
+            }
+        } catch (RuntimeException e) { /* a window went away while it was read */ }
+        return -1;
+    }
+
     // ---- reading ----
 
     private static final class Reading {

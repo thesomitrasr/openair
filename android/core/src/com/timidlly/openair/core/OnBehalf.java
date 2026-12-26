@@ -165,6 +165,32 @@ public final class OnBehalf {
     private static final Pattern HELLO = Pattern.compile("(^| )(hello|helo|hallo|hullo|hi|hey|haan|han|ha ji|ji|namaste|namaskar|yes|speaking|good (morning|afternoon|evening)|who is this|kaun|\u0939\u0947\u0932\u094b|\u0939\u0948\u0932\u094b|\u0939\u0932\u094b|\u0939\u093e\u0901|\u0939\u093e\u0902|\u091c\u0940|\u0928\u092e\u0938\u094d\u0924\u0947|\u0928\u092e\u0938\u094d\u0915\u093e\u0930|\u0915\u094c\u0928)( |$)");
 
     /**
+     * The seconds on the clock of a call, as its screen or its notice shows it once the other person has picked up:
+     * 7 for 0:07 and 75 for 00:01:15. -1 for anything else, such as "Calling" or a time of day with am or pm.
+     */
+    public static int clock(String text) {
+        if (text == null) return -1;
+        java.util.regex.Matcher m = CLOCK.matcher(text.replaceAll("[\\s\\u00a0\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069]", ""));
+        if (!m.matches()) return -1;
+        int s = number(m.group(2)) * 60 + number(m.group(3));
+        return m.group(1) == null ? s : number(m.group(1)) * 3600 + s;
+    }
+
+    private static final Pattern CLOCK = Pattern.compile("(?:(\\p{Nd}{1,2}):)?(\\p{Nd}{1,2}):(\\p{Nd}{2})");
+
+    private static int number(String digits) {
+        int n = 0;
+        for (int i = 0; i < digits.length(); i++) n = n * 10 + Character.digit(digits.charAt(i), 10);
+        return n;
+    }
+
+    /**
+     * Whether that clock runs: it showed before and shows more now. A clock that stands still is a time of day or a
+     * label, and so is one that is already past ten minutes while the phone still rings.
+     */
+    public static boolean counts(int before, int now) { return before >= 0 && now > before && now < 600; }
+
+    /**
      * Apps in which people write to people. Chat messages are answered in these and nowhere else, so never in an app
      * for talking to an AI: an answer there would count as the person's own word, and two machines would talk for ever.
      */
