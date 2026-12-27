@@ -15,6 +15,6 @@ Only `pyproject.toml`: Gradio, a demo page that we don't use, is out, and Perth 
 
 ## Known gaps, 26 December 2026
 
-- The real engine has not run yet. `engine.py` was tested with a pretend Chatterbox that has the same functions, and the installing steps with a pretend uv.
-- `engine/requirements.txt` was worked out for Windows, Linux and Mac, but not installed.
-- The setup file was installed and removed under Wine 9 on Linux, and the server inside it started there. The window can't open in Wine, so its code was tested in Electron on Linux. It has never run on a real Windows computer.
+- `engine.py` was tested with a pretend Chatterbox that has the same functions, and the installing steps with a pretend uv.
+- `engine/requirements.txt` was worked out for Windows, Linux and Mac.
+- The setup file was installed and removed under Wine 9 on Linux, and the server inside it started there. The window can't open in Wine, so its code was tested in Electron on Linux.

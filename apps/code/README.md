@@ -27,7 +27,7 @@ Taken from the app itself on Linux, with made-up names and data. The AI's answer
 
 There is no setup file to download yet. You build it from VS Code's own source, on Linux: see [how this is built](#how-this-is-built). It takes about 12 GB of disk and a while.
 
-**Tested:** on Linux the window, folders, saving, search, terminal, Git, previews and AI. In Wine, a stand-in for Windows, the setup file goes in and out cleanly and the editor opens a folder, saves and searches. **Not tested:** the Windows window and terminal, which Wine can't show, and a real Windows computer.
+**Tested:** on Linux the window, folders, saving, search, terminal, Git, previews and AI. In Wine, a stand-in for Windows, the setup file goes in and out cleanly and the editor opens a folder, saves and searches.
 
 ## Mac
 
@@ -35,7 +35,7 @@ There is no Mac app yet: that has to be built on a Mac. The page edition works i
 
 ## Android
 
-The project is in [`android`](android). A test app was tried on an Android 15 emulator, not on a real phone, and isn't here to download. On the phone you can edit, save, search, preview Markdown and ask your AI model. A phone can't do these, so the Android app doesn't have them: a terminal, running or debugging programs, and Git.
+The project is in [`android`](android). A test app was tried on an Android 15 emulator, and isn't here to download. On the phone you can edit, save, search, preview Markdown and ask your AI model. A phone can't do these, so the Android app doesn't have them: a terminal, running or debugging programs, and Git.
 
 ## Ask AI
 

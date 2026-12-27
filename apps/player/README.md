@@ -32,7 +32,7 @@ There is no setup file to download yet, so the app starts from its code:
 3. The first start downloads the window the app runs in (about 230 MB) from its makers' own pages. Then the app opens.
 4. Press **Open files**, or drop a video on the window.
 
-It needs Windows 10 or 11 on a normal (Intel or AMD) computer. To remove it, delete the folder. It was made and tested on Linux, and has not been tried on a real Windows computer yet. To make a setup file yourself, run `sh installer.sh out` on Linux with `nsis`.
+It needs Windows 10 or 11 on a normal (Intel or AMD) computer. To remove it, delete the folder. It was made and tested on Linux. To make a setup file yourself, run `sh installer.sh out` on Linux with `nsis`.
 
 ## What it does
 

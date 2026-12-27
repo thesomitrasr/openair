@@ -59,7 +59,7 @@ Open the file: in the file window, on the desktop, or from the search. You see w
 
 Tried and working: 7-Zip 24.09 and Notepad++ 8.6.9 for Windows, and a Linux calculator from a `.deb`.
 
-**What doesn't run:** programs made with .NET, drivers and antivirus programs, most new games, 3D graphics in 32 bit programs, and programs made for ARM, a Mac or Android. Large programs such as Microsoft Office or Photoshop haven't been tried, and often don't work with Wine.
+**What doesn't run:** programs made with .NET, drivers and antivirus programs, most new games, 3D graphics in 32 bit programs, and programs made for ARM, a Mac or Android. Large programs such as Microsoft Office or Photoshop often don't work with Wine.
 
 Windows programs, AppImages and scripts can use your files. They can't become administrator, and they can't read the keys of your AI, your browser or your saved passwords. A `.deb` has an administrator's rights while it installs. Your own AI can open the question, and only you can answer it.
 

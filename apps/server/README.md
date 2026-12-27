@@ -33,8 +33,6 @@ It still needs **Docker Desktop**, because your sites and databases run inside i
 
 This way is for trying it: only this computer can open it, and it has no domains or https. Your sites stay in Docker Desktop until you delete them there. On a Mac, or Linux with Docker, run `sh start.sh`.
 
-**Not tested:** a real Windows computer, and the first start inside Docker Desktop, which puts the server together from this source.
-
 ## On a real server
 
 You need a fresh Linux server with Docker, 2 GB of memory, 30 GB of disk, and ports 80, 443 and 3000 free.

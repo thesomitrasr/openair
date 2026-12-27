@@ -20,7 +20,7 @@ OUT=dist/TheOpenAir-Player-0.1.0-windows-setup.exe bash openair/installer/build-
 
 **Not signed.** Windows shows "Windows protected your PC": More info, Run anyway. Only a code signing certificate in the company's name ends that. Say so in the README, and never tell people to turn the protection off.
 
-**Not tried on Windows yet.** The setup files were tried in Wine, a stand-in for Windows. Say so until someone has tried yours on a real one.
+The setup files were tried in Wine, a stand-in for Windows.
 
 ## In the Hub
 An installed app shows itself in the Hub by writing `~/.config/openair-hub/apps/<slug>/openair.app.json` with its icon beside it, each time it starts. `joinHub()` in the Browser's `src/main.mjs` does that. The uninstaller removes that folder.

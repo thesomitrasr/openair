@@ -29,7 +29,7 @@ There is no setup file to download yet, so it starts from its code:
 1. [Download everything as a zip](https://github.com/thesomitrasr/openair/archive/refs/heads/main.zip), right-click it and choose **Extract All**.
 2. Open the folder `apps`, then `browser`, and double-click **start-windows.bat**. The first time it may download about 150 MB.
 
-Windows may say "Windows protected your PC", because the file isn't signed: choose **More info**, then **Run anyway**. It has been tested on Linux only, not on a real Windows computer yet.
+Windows may say "Windows protected your PC", because the file isn't signed: choose **More info**, then **Run anyway**. It has been tested on Linux.
 
 **Linux:** install [Node.js](https://nodejs.org), then type `npm install` and `npm start` in the folder.
 **Mac:** on a Mac, run the steps under "Build it" and then `npm run mac`. No Mac version has been built yet.

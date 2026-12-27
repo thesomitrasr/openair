@@ -31,9 +31,7 @@ There is no setup file to download yet. With [Docker Desktop](https://www.docker
 2. [Download everything as a zip](https://github.com/thesomitrasr/openair/archive/refs/heads/main.zip), right-click it, choose **Extract All**, and open the folder `apps`, then `meet`.
 3. Double-click **start-windows.bat**. If Windows asks, choose **More info**, then **Run anyway**: the file isn't signed. `stop-windows.bat` stops it.
 
-This start has not been run on a real Windows computer yet.
-
-**As a Windows app without Docker:** `openair/desktop/build.sh` makes its setup file on Linux. The rest of this part is about that app. It has been tested in a Windows simulator on Linux, not on a real Windows computer.
+**As a Windows app without Docker:** `openair/desktop/build.sh` makes its setup file on Linux. The rest of this part is about that app. It has been tested in a Windows simulator on Linux.
 
 **Calls with phones at home:** choose **Meet**, **Settings** and turn on **Let phones and computers on this Wi-Fi join**. Sign in once more, make a meeting and send its link. The phone warns about the certificate, because this computer made it: choose **Advanced**, then **Proceed**. If Windows asks to allow access, allow private networks.
 

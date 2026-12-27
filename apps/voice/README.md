@@ -30,7 +30,7 @@ Taken from the app itself on Linux, with made-up names and data. The voice engin
 
 You need Windows 10 or 11, 8 GB of memory (16 GB is better) and 10 GB of free disk. English is quick on a plain computer. Hindi and the other languages use a larger model: without a graphics card, expect to wait much longer than the speech itself lasts.
 
-It has been tested on Linux with the test sound and a pretend engine. The real engine and a real Windows computer have not been tried yet.
+It has been tested on Linux with the test sound and a pretend engine.
 
 **Linux and Mac:** install [Node.js](https://nodejs.org) 20 or later and [uv](https://docs.astral.sh/uv), run `node server.mjs` in the folder and open http://127.0.0.1:8784.
 

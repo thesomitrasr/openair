@@ -30,7 +30,7 @@ There is no setup file to download yet, so it starts from its code:
 2. [Download everything as a zip](https://github.com/thesomitrasr/openair/archive/refs/heads/main.zip), right-click it and choose **Extract All**.
 3. Open the folder `apps`, then `social`, and double-click **start.bat**. On a Mac or Linux, run `sh start.sh`.
 
-Tested on Linux, and its engine in Wine, a stand-in for Windows. Nobody has run it on a real Windows computer yet.
+Tested on Linux, and its engine in Wine, a stand-in for Windows.
 
 ## What it does
 

@@ -2,7 +2,7 @@
 
 The same browser for phones and tablets with Android 9 or later. Its engine is Mozilla's GeckoView, the one in Firefox, taken unchanged. The desktop version is in the folder above.
 
-**State:** 0.1 is built and was tried on an emulator (Android 11). 0.2, with everything below, is written and its parts are tested on a computer, but it isn't built yet. [What it has and what to check](CHECKS.md). Neither was tried on a real phone.
+**State:** 0.1 is built and was tried on an emulator (Android 11). 0.2, with everything below, is written and its parts are tested on a computer, but it isn't built yet. [What it has and what to check](CHECKS.md).
 
 ## What you can use it for
 

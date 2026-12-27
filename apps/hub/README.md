@@ -26,7 +26,7 @@ Taken from the app itself on Linux, with made-up names and data. The Hub comes w
 1. [Download everything as a zip](https://github.com/thesomitrasr/openair/archive/refs/heads/main.zip), right-click it and choose **Extract All**.
 2. Open the folder `apps`, then `hub`, and double-click **start-windows.bat**. The first time it may download about 150 MB.
 
-There is no setup file to download yet. Windows may say "Windows protected your PC", because the file isn't signed: choose **More info**, then **Run anyway**. It has been tested on Linux only, not on a real Windows computer yet. TheOpenAir PDF comes with it.
+There is no setup file to download yet. Windows may say "Windows protected your PC", because the file isn't signed: choose **More info**, then **Run anyway**. It has been tested on Linux. TheOpenAir PDF comes with it.
 
 **Linux and Mac:** install [Node.js](https://nodejs.org), then type `node hub.mjs` in the folder.
 

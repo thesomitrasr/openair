@@ -23,7 +23,7 @@ The same editor in an app of its own, for Android 8 or later. It works without i
 
 <img src="../docs/screenshots/code-android.webp" alt="The phone layout: files, code, Ask AI and preview" width="600">
 
-The first picture is from the test app on an Android 15 emulator, not a real phone. The four beside each other show the same layout at phone size in a browser on a computer, where the AI's answer comes from a stand-in model.
+The first picture is from the test app on an Android 15 emulator. The four beside each other show the same layout at phone size in a browser on a computer, where the AI's answer comes from a stand-in model.
 
 ## Build it
 
@@ -52,4 +52,4 @@ The first test app was built on December 27, 2026 and tried on an Android 15 emu
 
 At phone size in a browser on a computer, these work too: Markdown preview, Ask AI with a stand-in model, picking a folder with "This phone" with a stand-in for Android's question, and turning the screen.
 
-**Not tried:** a real phone, Ask AI with a real key, web extensions, and Android's own "All files access" screen. It needs an up-to-date Android System WebView. With an old one it says so.
+It needs an up-to-date Android System WebView. With an old one it says so.

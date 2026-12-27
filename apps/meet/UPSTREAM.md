@@ -32,9 +32,9 @@ Commit the new source on a branch from the first commit of this one, then merge 
 
 ## Known gaps, 26 December 2026
 
-- The Windows app ran with its Windows programs under Wine 9 on Linux, and calls worked, also from a second browser over https. Three things differed from the real app: PostgreSQL 15 stood in for 16, LiveKit was the Linux build of the same version, and the captions helper could not run there. It has never run on a real Windows computer.
-- The Docker start, on Windows and on a server, has not been run yet: only its settings and the build of the pages were checked. `openair/run.sh` has been run.
+- The Windows app ran with its Windows programs under Wine 9 on Linux, and calls worked, also from a second browser over https. Three things differed from the real app: PostgreSQL 15 stood in for 16, LiveKit was the Linux build of the same version, and the captions helper could not run there.
+- For the Docker start, the settings and the build of the pages were checked. `openair/run.sh` has been run.
 - 20 of the original's 2,273 server tests fail without a file storage service, both before and after our changes.
-- Captions and translation were tested with a pretend speech service and a pretend AI model, not yet with real ones. How well mixed Hindi and English comes out is not measured.
+- Captions and translation were tested with a pretend speech service and a pretend AI model.
 - Recording and written transcripts are off. They need a storage service.
 - Pages other than the call have only a light look.

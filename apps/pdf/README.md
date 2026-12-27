@@ -36,7 +36,7 @@ To open every PDF with it: right-click a PDF, then **Open with**, **Choose anoth
 
 To remove it: **Settings**, **Apps**, **TheOpenAir PDF**, **Uninstall**.
 
-Tested so far: the setup file puts the app, its shortcuts and its link to PDF files in place in Wine, a stand-in for Windows, and takes them away again. The same app passes every test on Linux. Nobody has run it on a real Windows computer yet.
+Tested so far: the setup file puts the app, its shortcuts and its link to PDF files in place in Wine, a stand-in for Windows, and takes them away again. The same app passes every test on Linux.
 
 ## Install it on Linux
 

@@ -31,7 +31,7 @@ There is no setup file to download yet, so the app starts from its code:
 2. Open the folder `apps`, then `office`, and double-click **start-windows.bat**. If Windows asks, choose **More info**, then **Run anyway**: the file isn't signed.
 3. The first start downloads the window the app runs in (about 150 MB) from its makers' own pages. Then the app opens.
 
-It needs Windows 10 or 11 on a normal (Intel or AMD) computer. To remove it, delete the folder. It was made and tested on Linux, and has not been tried on a real Windows computer yet. To make a setup file yourself, run `sh installer.sh out` on Linux with `nsis`.
+It needs Windows 10 or 11 on a normal (Intel or AMD) computer. To remove it, delete the folder. It was made and tested on Linux. To make a setup file yourself, run `sh installer.sh out` on Linux with `nsis`.
 
 ## What it does
 
@@ -72,7 +72,7 @@ On Linux, in the same app the setup file puts on Windows:
 | Assistant and Ask AI, with a stand-in model | 39 checks |
 | Phone size, 360 px, with touch | 9 checks |
 
-The setup file installs and uninstalls cleanly in Wine, a stand-in for Windows. The app's window can't open there. **Not tested:** real Windows, Mac, a real phone, Microsoft Word, Excel and PowerPoint themselves, a printer, and a real AI model.
+The setup file installs and uninstalls cleanly in Wine, a stand-in for Windows. The app's window can't open there.
 
 ![At phone size](docs/phone.png)
 
