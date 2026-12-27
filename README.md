@@ -93,26 +93,26 @@ These are early versions, made and tested on Linux. **None has been tried on a r
 | <img src="apps/draw/docs/screenshots/computer.webp" alt="A poster in TheOpenAir Draw" width="270"> | <img src="apps/video/docs/screenshots/computer.webp" alt="A film in TheOpenAir Video" width="270"> | <img src="apps/meet/docs/screenshots/computer.webp" alt="A meeting with captions in TheOpenAir Meet, with drawn people" width="270"> |
 | **Draw** | **Video** | **Meet** |
 
-| App | What it does | For example | Not tried yet |
-|---|---|---|---|
-| **[Hub](apps/hub)** | All your apps, files and AI models in one place | Add your AI key once and use it in every app | |
-| **[Browser](apps/browser)** | The web without being followed, with Ask AI, web3, .onion sites and a test lab for your own websites | Ask what a long page says | The real Tor and web3 networks. [Android](apps/browser/android): version 0.2 isn't built yet |
-| **[Office](apps/office)** | Documents, spreadsheets and slides. Opens and saves Word, Excel and PowerPoint files | Fill in a GST invoice and save it as PDF | Microsoft Office itself |
-| **[Accounts](apps/accounts)** | Invoices with GST, stock and full accounts | See which customer is late, and by how much | Real books: let an accountant check it first |
-| **[PDF](apps/pdf)** | Open, change, fill in and sign PDFs | Sign a contract on your own device | |
-| **[Code](apps/code)** | A code editor with your own AI model | Ask what a file does | [Android](apps/code/android): a real phone |
-| **[Photo](apps/photo)** | Makes your photos better | Hide a number before you share a picture | |
-| **[Draw](apps/draw)** | Logos, posters and pictures | Describe a poster and change every layer | |
-| **[Design](apps/design)** | Screens for apps, websites and posts | Try your app idea before it is built | |
-| **[Motion](apps/motion)** | Moving titles, posts and stories | Let your logo spring in | |
-| **[3D](apps/3d)** | 3D scenes and words, for pictures and 3D printing | Print your shop's name | |
-| **[Video](apps/video)** | Cut and join videos, add words and music | Make a reel from holiday clips | |
-| **[Player](apps/player)** | Plays your videos and music | Translate the subtitles of a film | |
-| **[Meet](apps/meet)** | Video meetings with captions and translation | One speaks Hindi, another reads English | Captions with a real service. Calls over the internet need a Linux server |
-| **[Voice](apps/voice)** | Says your text in your own voice | Speak over a video without recording each line | The real voice engine |
-| **[Social](apps/social)** | Write a post once, share it everywhere | Plan a week of posts on Sunday | |
-| **[Server](apps/server)** | Puts your websites and apps online | Host a client's site with https | Its first start in Docker Desktop |
-| **[OS](apps/os)** | Builds a computer that starts straight into TheOpenAir | Try it in a virtual machine | VirtualBox, a real computer |
+| App | What it does | For example |
+|---|---|---|
+| **[Hub](apps/hub)** | All your apps, files and AI models in one place | Add your AI key once and use it in every app |
+| **[Browser](apps/browser)** | The web without being followed, with Ask AI, web3, .onion sites and a test lab for your own websites | Ask what a long page says |
+| **[Office](apps/office)** | Documents, spreadsheets and slides. Opens and saves Word, Excel and PowerPoint files | Fill in a GST invoice and save it as PDF |
+| **[Accounts](apps/accounts)** | Invoices with GST, stock and full accounts | See which customer is late, and by how much |
+| **[PDF](apps/pdf)** | Open, change, fill in and sign PDFs | Sign a contract on your own device |
+| **[Code](apps/code)** | A code editor with your own AI model | Ask what a file does |
+| **[Photo](apps/photo)** | Makes your photos better | Hide a number before you share a picture |
+| **[Draw](apps/draw)** | Logos, posters and pictures | Describe a poster and change every layer |
+| **[Design](apps/design)** | Screens for apps, websites and posts | Try your app idea before it is built |
+| **[Motion](apps/motion)** | Moving titles, posts and stories | Let your logo spring in |
+| **[3D](apps/3d)** | 3D scenes and words, for pictures and 3D printing | Print your shop's name |
+| **[Video](apps/video)** | Cut and join videos, add words and music | Make a reel from holiday clips |
+| **[Player](apps/player)** | Plays your videos and music | Translate the subtitles of a film |
+| **[Meet](apps/meet)** | Video meetings with captions and translation | One speaks Hindi, another reads English |
+| **[Voice](apps/voice)** | Says your text in your own voice | Speak over a video without recording each line |
+| **[Social](apps/social)** | Write a post once, share it everywhere | Plan a week of posts on Sunday |
+| **[Server](apps/server)** | Puts your websites and apps online | Host a client's site with https |
+| **[OS](apps/os)** | Builds a computer that starts straight into TheOpenAir | Try it in a virtual machine |
 
 What the apps share is in [`apps/shared`](apps/shared).
 
