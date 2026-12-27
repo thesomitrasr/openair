@@ -1,0 +1,10 @@
+{
+ "name": "openair-3d",
+ "productName": "TheOpenAir 3D",
+ "version": "0.1.0",
+ "description": "Build 3D scenes, 3D words and things to print on your own device.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

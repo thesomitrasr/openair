@@ -1,0 +1,21 @@
+# To try TheOpenAir Server on your own computer with Docker Desktop. start.bat runs this.
+# For a real server use install.sh: it also sets up domains and https.
+name: openair-server
+services:
+  dokploy-postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: dokploy, POSTGRES_DB: dokploy, POSTGRES_PASSWORD: "${OPENAIR_DB_PASSWORD:?Run start.bat or start.sh}" }
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    restart: unless-stopped
+  server:
+    build: .
+    image: openair/server:latest
+    depends_on: [dokploy-postgres]
+    environment:
+      DATABASE_URL: "postgres://dokploy:${OPENAIR_DB_PASSWORD}@dokploy-postgres:5432/dokploy"
+      BETTER_AUTH_SECRET: "${OPENAIR_SIGNIN_KEY:?Run start.bat or start.sh}"
+    ports: ["127.0.0.1:8782:3000"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock", "/etc/dokploy:/etc/dokploy"]
+    restart: unless-stopped
+volumes:
+  postgres:

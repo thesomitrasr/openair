@@ -1,0 +1,23 @@
+{
+  "createMeeting": {
+    "createButton": "Erstellen",
+    "joinButton": "Mit {{app}} beitreten",
+    "copyLinkTooltip": "Link kopieren",
+    "copyInfoTooltip": "Infos kopieren",
+    "resetLabel": "Zurücksetzen",
+    "participantLimit": "Bis zu 150 Teilnehmende.",
+    "popupBlocked": "Popup wurde blockiert. Bitte erlaube Popups für diese Website.",
+    "settingsTooltip": "Besprechungseinstellungen",
+    "phone": {
+      "call": "Ruf an:",
+      "pinCode": "Code:"
+    }
+  },
+  "roomSettings": {
+    "title": "Besprechungseinstellungen",
+    "description": "Konfiguriere die Besprechung {{roomSlug}}.",
+    "notAllowed": "Du hast keine Berechtigung, die Einstellungen dieser Besprechung zu ändern.",
+    "error": "Die Besprechungseinstellungen konnten nicht geladen werden.",
+    "closeButton": "Schließen"
+  }
+}

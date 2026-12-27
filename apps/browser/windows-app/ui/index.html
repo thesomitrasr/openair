@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TheOpenAir Browser</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
+<link rel="stylesheet" href="shared/openair.css"><link rel="stylesheet" href="browser.css"></head>
+<body class="oa">
+<div id="tabs" role="tablist" aria-label="Tabs"></div>
+<form id="bar"><button type="button" class="t" id="back" aria-label="Back"></button><button type="button" class="t" id="fwd" aria-label="Forward"></button><button type="button" class="t" id="again" aria-label="Reload"></button>
+<div id="where"><span id="lock"></span><input id="address" autocomplete="off" spellcheck="false" placeholder="Search or type an address" aria-label="Search or type an address"><button type="button" class="t small" id="keys" aria-label="Fill in" hidden></button></div>
+<button type="button" class="t wide" id="shield" aria-label="Tracking protection"></button><button type="button" class="t" id="star" aria-label="Bookmark this page"></button><button type="button" class="t wide" id="ai">Ask AI</button><button type="button" class="t wide" id="who" hidden></button><button type="button" class="t" id="menu" aria-label="Menu"></button></form>
+<form id="finder" hidden><input id="findtext" class="oa-field" placeholder="Find on this page" autocomplete="off" aria-label="Find on this page"><span id="found" class="oa-muted" aria-live="polite"></span><button type="button" class="t" id="fprev" aria-label="Previous match"></button><button type="submit" class="t" id="fnext" aria-label="Next match"></button><button type="button" class="t" id="fend" aria-label="Close find"></button></form>
+<div id="asks" aria-live="polite"></div>
+<div id="body"><main id="page"><div id="start"><img src="icon.svg" alt="" width="84" height="84"><h1>TheOpenAir <span>Browser</span></h1><form id="go"><input class="oa-field" id="search" placeholder="Search or type an address" autocomplete="off" aria-label="Search or type an address"></form><p id="count" class="oa-muted"></p><div id="shelf"></div></div>
+<div id="oops" hidden><h1></h1><p></p><div class="oa-row"></div></div></main>
+<aside id="panel" hidden></aside></div>
+<div id="working" hidden role="status"><i></i><span></span><button class="oa-btn quiet small" id="take">Take control</button><button class="oa-btn small" id="halt">Stop</button></div>
+<script src="kit.js"></script><script src="ui.js"></script><script src="panels.js"></script></body></html>

@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#use-cases">Use cases</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#similar-products-and-alternatives">Alternatives</a> · <a href="#what-comes-next">What comes next</a>
+  <a href="#use-cases">Use cases</a> · <a href="#theopenair-every-app">All the apps</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#similar-products-and-alternatives">Alternatives</a> · <a href="#what-comes-next">What comes next</a>
 </p>
 
 # OpenAir by Timidlly: AI voice assistant and phone agent for Android, Windows, Linux and Mac
@@ -30,6 +30,10 @@ OpenAir is an **AI agent that uses your phone and computer for you**. Tell it wh
 Looking for an **OpenAI Skydive alternative**? OpenAir is a Skydive alternative that also works on Android phones, with the AI you choose.
 
 It thinks with the AI you choose: Claude, Gemini, any service in the OpenAI format, or your own AI agent over MCP (Model Context Protocol) with no API key.
+
+**This is the community version.** It is free to use, change and share under the [MIT License](LICENSES.md).
+
+This repository also has **[TheOpenAir](#theopenair-every-app)**: 18 apps that the assistant can work in, such as a browser, an office suite and a video editor.
 
 ## The idea
 
@@ -77,10 +81,46 @@ This is the real state of each one, as of December 23, 2026.
 
 Windows, Linux and Mac have nothing to download yet. You can run the Linux one [from source](desktop/README.md).
 
+## TheOpenAir: every app
+
+Beside the assistant there is a family of apps. Each works on its own, keeps your files on your device, and can be used by the assistant when you let it. You add your AI model once, in the Hub.
+
+These are early versions, made and tested on Linux. **None has been tried on a real Windows computer yet,** and there are no setup files to download: each app starts from its code, with the steps on its page. On Windows, [get everything as a zip](https://github.com/thesomitrasr/openair/archive/refs/heads/main.zip), open the folder `apps` and double-click **start-windows.bat** to pick an app.
+
+| <img src="apps/hub/docs/screenshots/computer.webp" alt="TheOpenAir Hub with all apps" width="270"> | <img src="apps/browser/docs/screenshots/computer.webp" alt="TheOpenAir Browser with Ask AI" width="270"> | <img src="apps/office/docs/spreadsheet.png" alt="A spreadsheet in TheOpenAir Office" width="270"> |
+|---|---|---|
+| **Hub** | **Browser** | **Office** |
+| <img src="apps/draw/docs/screenshots/computer.webp" alt="A poster in TheOpenAir Draw" width="270"> | <img src="apps/video/docs/screenshots/computer.webp" alt="A film in TheOpenAir Video" width="270"> | <img src="apps/meet/docs/screenshots/computer.webp" alt="A meeting with captions in TheOpenAir Meet, with drawn people" width="270"> |
+| **Draw** | **Video** | **Meet** |
+
+| App | What it does | For example | Not tried yet |
+|---|---|---|---|
+| **[Hub](apps/hub)** | All your apps, files and AI models in one place | Add your AI key once and use it in every app | |
+| **[Browser](apps/browser)** | The web without being followed, with Ask AI, web3, .onion sites and a test lab for your own websites | Ask what a long page says | The real Tor and web3 networks. [Android](apps/browser/android): version 0.2 isn't built yet |
+| **[Office](apps/office)** | Documents, spreadsheets and slides. Opens and saves Word, Excel and PowerPoint files | Fill in a GST invoice and save it as PDF | Microsoft Office itself |
+| **[Accounts](apps/accounts)** | Invoices with GST, stock and full accounts | See which customer is late, and by how much | Real books: let an accountant check it first |
+| **[PDF](apps/pdf)** | Open, change, fill in and sign PDFs | Sign a contract on your own device | |
+| **[Code](apps/code)** | A code editor with your own AI model | Ask what a file does | [Android](apps/code/android): a real phone |
+| **[Photo](apps/photo)** | Makes your photos better | Hide a number before you share a picture | |
+| **[Draw](apps/draw)** | Logos, posters and pictures | Describe a poster and change every layer | |
+| **[Design](apps/design)** | Screens for apps, websites and posts | Try your app idea before it is built | |
+| **[Motion](apps/motion)** | Moving titles, posts and stories | Let your logo spring in | |
+| **[3D](apps/3d)** | 3D scenes and words, for pictures and 3D printing | Print your shop's name | |
+| **[Video](apps/video)** | Cut and join videos, add words and music | Make a reel from holiday clips | |
+| **[Player](apps/player)** | Plays your videos and music | Translate the subtitles of a film | |
+| **[Meet](apps/meet)** | Video meetings with captions and translation | One speaks Hindi, another reads English | Captions with a real service. Calls over the internet need a Linux server |
+| **[Voice](apps/voice)** | Says your text in your own voice | Speak over a video without recording each line | The real voice engine |
+| **[Social](apps/social)** | Write a post once, share it everywhere | Plan a week of posts on Sunday | |
+| **[Server](apps/server)** | Puts your websites and apps online | Host a client's site with https | Its first start in Docker Desktop |
+| **[OS](apps/os)** | Builds a computer that starts straight into TheOpenAir | Try it in a virtual machine | VirtualBox, a real computer |
+
+What the apps share is in [`apps/shared`](apps/shared).
+
 ## Read more
 
 - **Android:** [what it does and how to install it](android/README.md), and [how it works](android/docs/DESIGN.md)
 - **Windows, Linux and Mac:** [what works on each](desktop/README.md), and [the guide](desktop/docs/GUIDE.md)
+- **TheOpenAir apps:** each app's own page, from [the list](#theopenair-every-app)
 
 ## Use the source code, step by step
 
@@ -151,7 +191,8 @@ More: [desktop/README.md](desktop/README.md).
 
 - The Android app's thinking, safety rules and memory are in `android/core/`, and its screens, voice and touches are in `android/app/`.
 - The computer app's brain is in `desktop/src/openair/`, and its windows are in `desktop/clients/` and `desktop/app/`.
-- Working with an AI agent such as Claude Code? It reads [AGENTS.md](AGENTS.md) by itself, with the rules and the map of the code.
+- TheOpenAir apps are in `apps/`, one folder each.
+- [CONTRIBUTING.md](CONTRIBUTING.md) has the rules and the way to each part.
 - Run the tests before you share a change. The licence of each part is [below](#licences).
 
 ## Known problems
@@ -217,6 +258,8 @@ There are no keys in this repository. Never commit one.
 
 ## Licences
 
+- **Our own code is under the [MIT License](LICENSE):** use it, change it and share it. That covers `android/` and most of `apps/`.
 - `desktop/` is under the MIT License, see [desktop/LICENSE](desktop/LICENSE). It is built on [Freefall](https://github.com/walidboulanouar/freefall), and that notice has to stay.
-- `android/` belongs to Timidlly, and no open source licence has been chosen for it. The parts that others wrote or inspired are in [android/THIRD_PARTY_NOTICES.txt](android/THIRD_PARTY_NOTICES.txt), and those notices have to stay.
-- The OpenAir and Timidlly names and logos are not covered by any of these.
+- The parts of `android/` that others wrote or inspired are in [android/THIRD_PARTY_NOTICES.txt](android/THIRD_PARTY_NOTICES.txt), and those notices have to stay.
+- Apps built on other projects keep the licence of that project. [LICENSES.md](LICENSES.md) lists every folder.
+- The OpenAir, TheOpenAir and Timidlly names and logos are not covered by any of these.

@@ -1,0 +1,9 @@
+systemd-sysv libpam-systemd systemd-resolved dbus dbus-user-session udev kmod sudo locales tzdata ca-certificates polkitd pkexec
+live-boot live-boot-initramfs-tools initramfs-tools
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev xserver-xorg-video-vesa xinit x11-xserver-utils x11-utils e2fsprogs util-linux xdg-utils xdg-user-dirs desktop-file-utils xfwm4 xfconf picom xcape
+network-manager pipewire-audio wireplumber
+mpv thunar xterm at-spi2-core dbus-x11 libnotify4 libnss3 libgtk-3-0t64 libgbm1 libasound2t64 libsecret-1-0 libxss1 libxtst6 gnome-keyring gvfs libglib2.0-bin librsvg2-common
+fonts-noto-core fonts-noto-color-emoji fonts-liberation adwaita-icon-theme
+plymouth plymouth-label plymouth-themes
+less nano file wmctrl xdotool python3-pyatspi gir1.2-atspi-2.0 brightnessctl upower scrot feh curl
+xz-utils wine wine64 wine32:i386 bubblewrap libarchive-tools

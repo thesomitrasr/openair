@@ -1,0 +1,10 @@
+{
+ "name": "openair-draw",
+ "productName": "TheOpenAir Draw",
+ "version": "0.1.0",
+ "description": "Draw logos, posters and pictures on your own device.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

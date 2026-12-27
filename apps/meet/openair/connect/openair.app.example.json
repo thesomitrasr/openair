@@ -1,0 +1,21 @@
+{
+  "slug": "pdf",
+  "name": "TheOpenAir PDF",
+  "about": "Merge, split, sign and change PDF files on your own computer.",
+  "version": "0.1.0",
+  "icon": "icon.svg",
+  "category": "Documents",
+  "web": "dist",
+  "port": 8771,
+  "isolated": false,
+  "opens": [".pdf"],
+  "basedOn": { "name": "Example project", "url": "https://github.com/example/project", "commit": "0000000", "license": "AGPL-3.0" },
+  "tools": [
+    {
+      "name": "merge_files",
+      "description": "Join PDF files from the TheOpenAir folder into one, in the order given.",
+      "inputSchema": { "type": "object", "properties": { "files": { "type": "array", "items": { "type": "string" } }, "save_as": { "type": "string" } }, "required": ["files"] },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false }
+    }
+  ]
+}

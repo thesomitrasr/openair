@@ -1,0 +1,1049 @@
+{
+ "slug": "motion",
+ "name": "TheOpenAir Motion",
+ "about": "Make moving titles, posts and stories on your own device, and save them as video.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8780,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".oamotion"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "The animation now: its size, length, and every layer with its number, time and moves.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_animation",
+   "description": "Start a new animation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "size": {
+      "type": "string",
+      "enum": [
+       "wide",
+       "story",
+       "post",
+       "portrait"
+      ],
+      "description": "wide 1920x1080, story 1080x1920, post 1080x1080, portrait 1080x1350"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels, for your own size"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "seconds": {
+      "type": "number",
+      "description": "How long, up to 300"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color behind, or none"
+     },
+     "name": {
+      "type": "string",
+      "description": "Its name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_animation",
+   "description": "Open a saved animation (.oamotion) from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_scene",
+   "description": "Change the length, size, color behind, or pictures per second.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "seconds": {
+      "type": "number",
+      "description": "1 to 300"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color, or none"
+     },
+     "pictures_per_second": {
+      "type": "number",
+      "description": "12 to 60"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_layer",
+   "description": "Add words, a box, oval, line or icon, with its place, time and moves.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "text",
+       "box",
+       "oval",
+       "line",
+       "icon"
+      ]
+     },
+     "x": {
+      "type": "number",
+      "description": "Left side, in pixels of the scene"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color of a box or oval, or none"
+     },
+     "stroke": {
+      "type": "string",
+      "description": "Color of its edge, or none"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge, line or icon"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "shadow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "text": {
+      "type": "string",
+      "description": "Words on it"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ]
+     },
+     "weight": {
+      "type": "number",
+      "description": "100 to 900"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "Color of the words, line or icon"
+     },
+     "icon": {
+      "type": "string",
+      "description": "Name of an icon, such as heart or star"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     },
+     "start": {
+      "type": "number",
+      "description": "Second it comes"
+     },
+     "end": {
+      "type": "number",
+      "description": "Second it goes"
+     },
+     "comes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it comes in"
+     },
+     "comes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "goes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it goes away"
+     },
+     "goes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "all_the_time": {
+      "type": "string",
+      "enum": [
+       "none",
+       "float",
+       "pulse",
+       "turn",
+       "swing",
+       "shake",
+       "blink"
+      ],
+      "description": "What it does while it is there"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_scene_part",
+   "description": "Add a ready moving part at the time you are at: title, name (a name at the bottom), quote, countdown, logo, list or thanks.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "part": {
+      "type": "string",
+      "enum": [
+       "title",
+       "name",
+       "quote",
+       "countdown",
+       "logo",
+       "list",
+       "thanks"
+      ]
+     },
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Words to put in, in order"
+     },
+     "at": {
+      "type": "number",
+      "description": "Second it begins"
+     }
+    },
+    "required": [
+     "part"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Add a picture from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "x": {
+      "type": "number",
+      "description": "Left side, in pixels of the scene"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color of a box or oval, or none"
+     },
+     "stroke": {
+      "type": "string",
+      "description": "Color of its edge, or none"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge, line or icon"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "shadow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "text": {
+      "type": "string",
+      "description": "Words on it"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ]
+     },
+     "weight": {
+      "type": "number",
+      "description": "100 to 900"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "Color of the words, line or icon"
+     },
+     "icon": {
+      "type": "string",
+      "description": "Name of an icon, such as heart or star"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     },
+     "start": {
+      "type": "number",
+      "description": "Second it comes"
+     },
+     "end": {
+      "type": "number",
+      "description": "Second it goes"
+     },
+     "comes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it comes in"
+     },
+     "comes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "goes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it goes away"
+     },
+     "goes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "all_the_time": {
+      "type": "string",
+      "enum": [
+       "none",
+       "float",
+       "pulse",
+       "turn",
+       "swing",
+       "shake",
+       "blink"
+      ],
+      "description": "What it does while it is there"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_sound",
+   "description": "Put music or a voice from the TheOpenAir folder under the whole animation. Leave out the file to take it off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "volume": {
+      "type": "number",
+      "description": "0 to 200, 100 is normal"
+     },
+     "start": {
+      "type": "number",
+      "description": "Second of the sound to begin at"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_layer",
+   "description": "Change a layer: words, place, look, time or moves. Only what you give changes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "x": {
+      "type": "number",
+      "description": "Left side, in pixels of the scene"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color of a box or oval, or none"
+     },
+     "stroke": {
+      "type": "string",
+      "description": "Color of its edge, or none"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge, line or icon"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "shadow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "text": {
+      "type": "string",
+      "description": "Words on it"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ]
+     },
+     "weight": {
+      "type": "number",
+      "description": "100 to 900"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "Color of the words, line or icon"
+     },
+     "icon": {
+      "type": "string",
+      "description": "Name of an icon, such as heart or star"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     },
+     "start": {
+      "type": "number",
+      "description": "Second it comes"
+     },
+     "end": {
+      "type": "number",
+      "description": "Second it goes"
+     },
+     "comes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it comes in"
+     },
+     "comes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "goes": {
+      "type": "string",
+      "enum": [
+       "none",
+       "fade",
+       "up",
+       "down",
+       "right",
+       "left",
+       "grow",
+       "pop",
+       "spring",
+       "drop",
+       "spin",
+       "type",
+       "words"
+      ],
+      "description": "How it goes away"
+     },
+     "goes_in": {
+      "type": "number",
+      "description": "Seconds that takes"
+     },
+     "all_the_time": {
+      "type": "string",
+      "enum": [
+       "none",
+       "float",
+       "pulse",
+       "turn",
+       "swing",
+       "shake",
+       "blink"
+      ],
+      "description": "What it does while it is there"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "copy_layer",
+   "description": "Copy a layer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "arrange_layer",
+   "description": "Move a layer in front of or behind the others.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "front",
+       "forward",
+       "backward",
+       "back"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_layer",
+   "description": "Take a layer away. undo brings it back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_key",
+   "description": "Say where and how a layer is at one moment. Between two moments it moves by itself.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     },
+     "at": {
+      "type": "number",
+      "description": "Second of the animation"
+     },
+     "x": {
+      "type": "number",
+      "description": "Left side"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "scale": {
+      "type": "number",
+      "description": "Size in percent, 100 is normal"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color"
+     },
+     "way": {
+      "type": "string",
+      "enum": [
+       "smooth",
+       "linear",
+       "slow end",
+       "slow start",
+       "back",
+       "bounce",
+       "spring",
+       "jump"
+      ],
+      "description": "How it gets there from the moment before"
+     }
+    },
+    "required": [
+     "layer",
+     "at"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_keys",
+   "description": "Take moments away: the ones at a time, or all of the layer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state, 1 is at the back"
+     },
+     "at": {
+      "type": "number",
+      "description": "Second; leave out for all"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_main_color",
+   "description": "Change the main color everywhere it is used.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     }
+    },
+    "required": [
+     "color"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "go_to",
+   "description": "Go to a moment.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "number",
+      "description": "Second"
+     }
+    },
+    "required": [
+     "at"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "play",
+   "description": "Play from here, or from the start when it is at the end.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "pause",
+   "description": "Pause.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last step.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the step again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_video",
+   "description": "Save as an MP4 or WebM video, or a GIF, in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "mp4",
+       "webm",
+       "gif"
+      ]
+     },
+     "longest_side": {
+      "type": "number",
+      "description": "Pixels, to make it smaller"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_picture",
+   "description": "Save the moment on the screen as a PNG.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "number",
+      "description": "Second"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_animation",
+   "description": "Save the animation in the TheOpenAir folder, to go on later.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

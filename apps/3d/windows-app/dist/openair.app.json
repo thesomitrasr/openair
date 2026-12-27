@@ -1,0 +1,918 @@
+{
+ "slug": "3d",
+ "name": "TheOpenAir 3D",
+ "about": "Build 3D scenes, 3D words and things to print on your own device.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8781,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".oa3d",
+  ".glb",
+  ".gltf",
+  ".obj",
+  ".stl"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "The scene now: every thing with its id, place, size and color, the light, and where we look from.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_scene",
+   "description": "Start a new, empty 3D scene.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Its name"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color behind"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_scene",
+   "description": "Open a saved scene (.oa3d) from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_shape",
+   "description": "Add a shape or 3D words. Without a place it stands on the floor, next to the rest.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string",
+      "enum": [
+       "box",
+       "ball",
+       "cylinder",
+       "cone",
+       "ring",
+       "pyramid",
+       "pill",
+       "half",
+       "prism",
+       "star",
+       "heart",
+       "gem",
+       "plate",
+       "text"
+      ],
+      "description": "prism is a roof, half is half a ball, plate is flat, text is words"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, to the right. 1 is about a meter"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, up. The floor is 0"
+     },
+     "z": {
+      "type": "number",
+      "description": "Middle, to the front"
+     },
+     "width": {
+      "type": "number",
+      "description": "Left to right"
+     },
+     "height": {
+      "type": "number",
+      "description": "Bottom to top"
+     },
+     "depth": {
+      "type": "number",
+      "description": "Back to front"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees around, like a turntable"
+     },
+     "tilt": {
+      "type": "number",
+      "description": "Degrees forward"
+     },
+     "roll": {
+      "type": "number",
+      "description": "Degrees to the side"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     },
+     "look": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "soft",
+       "shiny",
+       "metal",
+       "glass",
+       "light"
+      ],
+      "description": "What it is made of. light glows"
+     },
+     "roughness": {
+      "type": "number",
+      "description": "0 like a mirror, 100 dull"
+     },
+     "metal": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "glow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "round": {
+      "type": "number",
+      "description": "0 to 100, how round the edges are"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of a ring, 5 to 95"
+     },
+     "text": {
+      "type": "string",
+      "description": "The words, for the shape text"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Bebas Neue",
+       "Hind"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     }
+    },
+    "required": [
+     "shape"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_thing",
+   "description": "Add a ready thing made of shapes, in the main color.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "thing": {
+      "type": "string",
+      "enum": [
+       "house",
+       "tree",
+       "table",
+       "chair",
+       "car",
+       "robot",
+       "snowman",
+       "mug",
+       "lamp",
+       "stage"
+      ]
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "z": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "scale": {
+      "type": "number",
+      "description": "1 is normal"
+     }
+    },
+    "required": [
+     "thing"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_model",
+   "description": "Add a 3D model (.glb, .obj, .stl) from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "z": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "longest_side": {
+      "type": "number",
+      "description": "How big it gets"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Add a picture as a standing board, or put it on a thing with onto.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "onto": {
+      "type": "string",
+      "description": "Id of a box, ball or cylinder"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "z": {
+      "type": "number",
+      "description": "Middle"
+     },
+     "height": {
+      "type": "number",
+      "description": "How high"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_items",
+   "description": "Change things: place, size, turn, color, what they are made of, words. Only what you give changes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, to the right. 1 is about a meter"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, up. The floor is 0"
+     },
+     "z": {
+      "type": "number",
+      "description": "Middle, to the front"
+     },
+     "width": {
+      "type": "number",
+      "description": "Left to right"
+     },
+     "height": {
+      "type": "number",
+      "description": "Bottom to top"
+     },
+     "depth": {
+      "type": "number",
+      "description": "Back to front"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees around, like a turntable"
+     },
+     "tilt": {
+      "type": "number",
+      "description": "Degrees forward"
+     },
+     "roll": {
+      "type": "number",
+      "description": "Degrees to the side"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     },
+     "look": {
+      "type": "string",
+      "enum": [
+       "plain",
+       "soft",
+       "shiny",
+       "metal",
+       "glass",
+       "light"
+      ],
+      "description": "What it is made of. light glows"
+     },
+     "roughness": {
+      "type": "number",
+      "description": "0 like a mirror, 100 dull"
+     },
+     "metal": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "glow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "round": {
+      "type": "number",
+      "description": "0 to 100, how round the edges are"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of a ring, 5 to 95"
+     },
+     "text": {
+      "type": "string",
+      "description": "The words, for the shape text"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Bebas Neue",
+       "Hind"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "move_items",
+   "description": "Move things from where they are.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "right": {
+      "type": "number",
+      "description": "To the right"
+     },
+     "up": {
+      "type": "number",
+      "description": "Up"
+     },
+     "front": {
+      "type": "number",
+      "description": "To the front"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "scale_items",
+   "description": "Make things bigger or smaller together.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "by": {
+      "type": "number",
+      "description": "2 is twice as big, 0.5 is half"
+     }
+    },
+    "required": [
+     "items",
+     "by"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "copy_items",
+   "description": "Copy things, once or many times in a row or around a circle.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "times": {
+      "type": "number",
+      "description": "How many copies, up to 60"
+     },
+     "right": {
+      "type": "number",
+      "description": "Step to the right"
+     },
+     "up": {
+      "type": "number",
+      "description": "Step up"
+     },
+     "front": {
+      "type": "number",
+      "description": "Step to the front"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees each copy goes around the middle of the scene"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "put_down",
+   "description": "Let things down onto the floor, or onto what is under them.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "line_up",
+   "description": "Line things up with each other.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "along": {
+      "type": "string",
+      "enum": [
+       "left",
+       "middle",
+       "right",
+       "front",
+       "center",
+       "back",
+       "bottom",
+       "top"
+      ],
+      "description": "middle is across, center is front to back"
+     }
+    },
+    "required": [
+     "items",
+     "along"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "group_items",
+   "description": "Keep things together, or take them apart.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "on": {
+      "type": "boolean",
+      "description": "false takes them apart"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_items",
+   "description": "Take things away. undo brings them back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_scene",
+   "description": "Change the light, the color behind, the floor or the name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "light": {
+      "type": "string",
+      "enum": [
+       "soft",
+       "sun",
+       "studio",
+       "evening",
+       "night"
+      ]
+     },
+     "brightness": {
+      "type": "number",
+      "description": "10 to 300, 100 is normal"
+     },
+     "sun": {
+      "type": "number",
+      "description": "Degrees around where the light comes from"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color behind, or none"
+     },
+     "floor": {
+      "type": "boolean",
+      "description": "Shadows on a floor"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the scene"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_main_color",
+   "description": "Change the main color everywhere it is used.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     }
+    },
+    "required": [
+     "color"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "look_from",
+   "description": "Look from another side.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "side": {
+      "type": "string",
+      "enum": [
+       "front",
+       "back",
+       "left",
+       "right",
+       "top",
+       "corner"
+      ]
+     },
+     "around": {
+      "type": "number",
+      "description": "Degrees around, 0 is the front"
+     },
+     "above": {
+      "type": "number",
+      "description": "Degrees above the floor, -10 to 90"
+     },
+     "near": {
+      "type": "number",
+      "description": "1 fits everything, smaller is closer"
+     },
+     "item": {
+      "type": "string",
+      "description": "Id to look at; leave out for everything"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last step.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the step again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_picture",
+   "description": "Save what we see as a picture in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "png",
+       "jpg"
+      ]
+     },
+     "see_through": {
+      "type": "boolean",
+      "description": "No color behind, PNG only"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_video",
+   "description": "Save a video that goes once around the scene.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "seconds": {
+      "type": "number",
+      "description": "2 to 20"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "mp4",
+       "webm"
+      ]
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_model",
+   "description": "Save as a 3D model: glb for Blender, games and websites, stl for 3D printing, obj for old programs.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "glb",
+       "stl",
+       "obj"
+      ]
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "longest_side_mm": {
+      "type": "number",
+      "description": "For stl: how big the print gets, 100 when left out"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_scene",
+   "description": "Save the scene in the TheOpenAir folder, to go on later.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

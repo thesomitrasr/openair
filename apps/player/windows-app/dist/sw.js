@@ -1,0 +1,5 @@
+// Keeps the app itself on the device so it opens without internet. Never touches videos.
+const V = 'openair-player-0.1.0', FILES = ['./', 'index.html', 'openair.css', 'player.css', 'brand.js', 'subs.js', 'translate.js', 'actions.js', 'openair-app.js', 'openair-ui.js', 'player.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'manifest.json', 'licenses.txt', 'fonts/inter-latin-wght-normal.woff2', 'fonts/space-grotesk-latin-wght-normal.woff2'];
+addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('openair-player-') && n !== V).map(n => caches.delete(n)))).then(() => clients.claim())));
+addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.includes('/__openair')) return; e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true }))); });

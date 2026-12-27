@@ -1,0 +1,78 @@
+{
+  "defaultName": "Een deelnemer",
+  "joined": {
+    "description": "{{name}} is in de ruimte gekomen"
+  },
+  "raised": {
+    "description": "{{name}} heeft een hand opgestoken.",
+    "cta": "Open wachtlijst"
+  },
+  "muted": "{{name}} heeft uw microfoon gedempt. Deelnemers kunnen u niet horen.",
+  "openChat": "Open chat",
+  "chatMessageReceived": "{{name}} zegt: {{message}}",
+  "lowerHand": {
+    "auto": "Het lijkt erop dat u bent begonnen te spreken, dus we laten uw hand zakken.",
+    "dismiss": "Houdt uw hand opgestoken"
+  },
+  "autoMuteLargeRoom": {
+    "auto": "U bent zojuist lid geworden van een grote vergadering. Uw microfoon is automatisch gedempt.",
+    "dismiss": "Microfoon inschakelen"
+  },
+  "reaction": {
+    "description": "{{name}} reageerde met {{emoji}}"
+  },
+  "permissionsRemoved": {
+    "camera": "De organisator heeft de video voor alle deelnemers uitgeschakeld.",
+    "microphone": "De organisator heeft de microfoon voor alle deelnemers uitgeschakeld.",
+    "screen_share": "De organisator heeft het schermdelen voor alle deelnemers uitgeschakeld."
+  },
+  "waitingParticipants": {
+    "one": "Eén persoon wil deelnemen aan dit gesprek.",
+    "several": "Meerdere mensen willen deelnemen aan dit gesprek.",
+    "open": "Openen",
+    "accept": "Accepteren"
+  },
+  "transcript": {
+    "waitingForTracks": "De transcriptie wacht op een microfoon. Zet uw microfoon aan, zodat de transcriptie kan starten.",
+    "started": "{{name}} is de transcriptie van de vergadering gestart.",
+    "stopped": "{{name}} heeft de transcriptie van de vergadering gestopt.",
+    "limitReached": "De transcriptie heeft de maximaal toegestane duur overschreden en wordt automatisch opgeslagen.",
+    "interrupted": "De transcriptie is onverwacht gestopt, het al opgenomen deel wordt opgeslagen.",
+    "failed": "De transcriptie is onverwacht gestopt en kon niet worden opgeslagen.",
+    "aborted": "De transcriptie kon niet worden gestart.",
+    "requested": "{{name}} wil graag de transcriptie starten."
+  },
+  "screenRecording": {
+    "waitingForTracks": "De opname wacht op audio of video. Zet uw microfoon of camera aan of deel uw scherm, zodat de opname kan starten.",
+    "started": "{{name}} is begonnen met het opnemen van de vergadering.",
+    "stopped": "{{name}} is gestopt met het opnemen van de vergadering.",
+    "limitReached": "De opname heeft de maximaal toegestane duur overschreden en wordt automatisch opgeslagen.",
+    "interrupted": "De opname is onverwacht gestopt, het al opgenomen deel wordt opgeslagen.",
+    "failed": "De opname is onverwacht gestopt en kon niet worden opgeslagen.",
+    "aborted": "De opname kon niet worden gestart.",
+    "requested": "{{name}} wil graag de opname starten."
+  },
+  "recordingSave": {
+    "transcript": {
+      "message": "We zijn uw opname aan het voltooien! U ontvangt een e-mail op <strong>{{email}}</strong> zodra de transcriptie klaar is.",
+      "default": "We zijn uw opname aan het voltooien! U ontvangt een e-mail zodra de transcriptie klaar is."
+    },
+    "screenRecording": {
+      "message": "We zijn uw opname aan het voltooien! U ontvangt een e-mail op <strong>{{email}}</strong> zodra deze klaar is.",
+      "default": "We zijn uw opname aan het voltooien! U ontvangt een e-mail zodra deze klaar is."
+    }
+  },
+  "roleChanged": {
+    "body": "Je rol is gewijzigd. Je bent nu {{role}}.",
+    "roles": {
+      "owner": "Host",
+      "administrator": "Co-host",
+      "member": "Lid"
+    }
+  },
+  "speakerChanged": {
+    "granted": "Je bent nu spreker. De beperkingen van de organisator gelden niet meer voor jou.",
+    "removed": "Je bent geen spreker meer."
+  },
+  "openMenu": "Menu openen"
+}

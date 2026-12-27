@@ -1,0 +1,30 @@
+/* The TheOpenAir look over the editor's own theme: one green, clear glass, light and dark. */
+@font-face { font-family: Inter; src: url(/fonts/oa/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url(/fonts/oa/space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  --font-inter: Inter; --oa-rim: rgba(255,255,255,.95); --oa-deep: rgba(1,60,40,.10); --oa-glass: rgba(255,255,255,.66); --oa-l1: rgba(1,153,97,.30); --oa-l2: rgba(1,153,97,.18); --oa-l3: rgba(95,221,170,.34); --oa-page: #F4F6F5;
+  --background: #F4F6F5; --foreground: #0A2922; --card: #fff; --card-foreground: #0A2922; --popover: #fff; --popover-hover: #EDF1EF; --popover-foreground: #0A2922;
+  --primary: #017A4E; --primary-foreground: #fff; --secondary: #DDF1E8; --secondary-border: #BFE3D3; --secondary-foreground: #00633F; --muted: #D9E0DD; --muted-foreground: #47605A; --accent: #E3EBE7; --accent-foreground: #0A2922;
+  --destructive: #0A2922; --constructive: #017A4E; --caution: #017A4E; --caution-foreground: #fff; --border: #D3DDD8; --input: #fff; --ring: #017A4E;
+}
+.dark {
+  --oa-rim: rgba(255,255,255,.26); --oa-deep: rgba(0,0,0,.35); --oa-glass: rgba(20,54,44,.62); --oa-l1: rgba(1,153,97,.34); --oa-l2: rgba(1,153,97,.2); --oa-l3: rgba(20,184,122,.2); --oa-page: #071814;
+  --background: #071814; --foreground: #F1F6F4; --card: #0E2620; --card-foreground: #F1F6F4; --popover: #0E2620; --popover-hover: #16332C; --popover-foreground: #F1F6F4;
+  --primary: #5FDDAA; --primary-foreground: #06231B; --secondary: #123D2F; --secondary-border: #1B5241; --secondary-foreground: #5FDDAA; --muted: #1E3A32; --muted-foreground: #AEC2BB; --accent: #16332C; --accent-foreground: #F1F6F4;
+  --destructive: #F1F6F4; --destructive-foreground: #06231B; --constructive: #5FDDAA; --constructive-foreground: #06231B; --caution: #5FDDAA; --caution-foreground: #06231B; --border: #1E3A32; --input: #0A1E19; --ring: #5FDDAA;
+}
+.panel, .dark .panel { --background: var(--oa-glass); --foreground: inherit; --card: transparent; --secondary: inherit; --muted: inherit; --accent: inherit; --border: inherit; --input: inherit; --ring: inherit; --primary-foreground: inherit; --muted-foreground: inherit; --accent-foreground: inherit; --secondary-border: inherit; --secondary-foreground: inherit; --card-foreground: inherit; --destructive-foreground: inherit; --constructive-foreground: inherit;
+  color: var(--foreground); border: 0 !important; border-radius: 20px !important; -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 1px 0 var(--oa-rim), inset 0 0 0 1px var(--border), 0 10px 30px -16px var(--oa-deep); }
+body { background: radial-gradient(60% 38% at 8% 4%, var(--oa-l1), transparent), radial-gradient(55% 34% at 102% 30%, var(--oa-l3), transparent), radial-gradient(70% 40% at 20% 78%, var(--oa-l2), transparent), radial-gradient(50% 30% at 96% 100%, var(--oa-l1), transparent), var(--oa-page) fixed; }
+[data-openair-ready], [data-openair-ready] > header, #root > div.min-h-screen, #root > div.min-h-screen > .sticky { background: transparent !important; }
+.oa-title { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 600; letter-spacing: -.02em; }
+.oa-export { border-radius: 99px; min-height: 38px; padding-inline: 18px; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px -10px var(--primary); }
+.oa-phone { height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 0 8px; position: relative; }
+.oa-phone-preview { flex: 0 0 42%; min-height: 0; } .oa-phone-timeline { flex: 1; min-height: 0; overflow: hidden; }
+.oa-phone-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 0 calc(8px + env(safe-area-inset-bottom)); }
+.oa-phone-tabs button { min-height: 48px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; background: var(--oa-glass); box-shadow: inset 0 1px 0 var(--oa-rim), inset 0 0 0 1px var(--border); }
+.oa-phone-tabs button[aria-pressed=true] { background: var(--primary); color: var(--primary-foreground); }
+.oa-phone-sheet { position: absolute; left: 6px; right: 6px; bottom: calc(66px + env(safe-area-inset-bottom)); height: 58%; z-index: 40; display: flex; flex-direction: column; padding: 6px 8px 8px; border-radius: 26px; background: var(--card); box-shadow: 0 -10px 40px -10px rgba(0,30,20,.5), inset 0 1px 0 var(--oa-rim); }
+.oa-phone-sheet > header { display: flex; justify-content: space-between; align-items: center; padding-left: 12px; font-size: 18px; } .oa-phone-sheet > header button { width: 44px; height: 44px; display: grid; place-items: center; } .oa-phone-sheet > div { flex: 1; min-height: 0; }
+@media (prefers-reduced-transparency: reduce) { .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card) !important; } }
+@media (max-width: 860px) { .oa-phone-timeline [data-slot=scroll-area-scrollbar][data-orientation=horizontal], .oa-phone-timeline > * > div:first-child ::-webkit-scrollbar { display: none; } }

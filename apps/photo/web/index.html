@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>%NAME%</title>
+<meta name="description" content="%NAME% %BY%. Makes your photos better on your own device.">
+<meta name="theme-color" content="#071814">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="openair.css"><link rel="stylesheet" href="photo.css">
+</head>
+<body class="oa">
+<main id="app" data-view="home">
+  <section id="home">
+    <header class="hero"><img src="icon.svg" alt="" width="72" height="72"><div><h1 data-brand="name"></h1><p class="oa-muted" data-brand="by"></p></div></header>
+    <div class="oa-glass open">
+      <h2>Make a photo better</h2>
+      <p class="oa-muted">It stays on this device. Nothing is uploaded.</p>
+      <div class="row"><button class="oa-btn" data-do="pick">%I:image%Open a photo</button><button class="oa-btn quiet" data-do="blank">%I:file-plus%Start empty</button></div>
+    </div>
+    <button class="oa-glass last" id="last" data-do="goOn" hidden><img id="lastPic" alt=""><span><b>Go on with your last picture</b><small id="lastName"></small></span></button>
+    <p class="foot"><button class="link" data-do="keys">Keys and gestures</button><button class="link" data-do="apps">Other apps</button><button class="link" data-do="about">About and licenses</button></p>
+  </section>
+  <section id="edit" aria-label="Photo editor">
+    <header id="top" class="oa-float">
+      <button class="ib" data-do="home" aria-label="Close the picture">%I:chevron-left%</button>
+      <div class="ttl"><b id="title"></b><small id="info"></small></div>
+      <button class="ib" data-do="undo" id="undoBtn" aria-label="Undo">%I:undo-2%</button>
+      <button class="ib" data-do="redo" id="redoBtn" aria-label="Redo">%I:redo-2%</button>
+      <button class="ib" id="before" aria-label="Hold to see the original">%I:eye%</button>
+      <button class="oa-btn small" data-do="save" id="saveBtn">Save</button>
+    </header>
+    <nav id="tools" class="oa-glass" aria-label="Tools"></nav>
+    <div id="stage"><canvas id="view" aria-label="The picture" tabindex="0"></canvas><button class="ib oa-float" id="fit" data-do="fit" aria-label="Show the whole picture" hidden>%I:maximize%</button></div>
+    <aside id="panel" class="oa-glass" aria-label="Settings"></aside>
+  </section>
+  <div id="drop" hidden><div class="oa-float">%I:image%<b>Drop to open</b></div></div>
+</main>
+<input id="files" type="file" hidden accept="image/*,.oaphoto"><input id="extra" type="file" hidden accept="image/*">
+<template id="icons">%ICONS%</template>
+<script src="brand.js"></script><script src="actions.js"></script><script src="engine.js"></script><script src="ai.js"></script><script src="openair-app.js"></script><script src="openair-ui.js"></script><script src="photo.js"></script>
+</body>
+</html>

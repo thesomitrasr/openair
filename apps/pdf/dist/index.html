@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TheOpenAir PDF</title>
+<meta name="claude:search" content="A PDF app that works in the browser: open a PDF, change it, fill in forms, sign it, ask others to sign, join and sort pages, black out words and seal the file. Glass look in one green. Similar to Acrobat or a PDF editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#071814" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="openair.css"><link rel="stylesheet" href="app.css">
+</head>
+<body class="oa">
+<main id="home">
+  <header class="brand"><img src="icon.svg" alt="" width="48" height="48"><div><b>TheOpenAir PDF</b><small>by Timidlly</small></div></header>
+  <h1>Open, change and sign your PDFs</h1>
+  <section class="oa-glass start" id="drop">
+    <button class="oa-btn" id="openBtn">Open a PDF</button>
+    <p class="oa-muted">Your files stay on this device.</p>
+  </section>
+  <div class="tiles" id="tiles"></div>
+  <section id="recent" hidden><h2>Recent</h2><div id="recentList"></div></section>
+  <footer><button class="link" id="about">About and licenses</button></footer>
+</main>
+<div id="work" hidden>
+  <header class="oa-float bar" id="bar"></header>
+  <div id="note"></div>
+  <div id="scroll" tabindex="-1"><div id="pages"></div><div id="sorter" hidden></div></div>
+  <div class="oa-float dock" id="dock"><div id="tray"></div><nav id="tabs"></nav></div>
+</div>
+<div id="busy" popover="manual" hidden><div class="oa-float"><span class="spin"></span><span id="busyText" role="status"></span></div></div>
+<div id="toast" popover="manual" class="oa-float" role="status"></div>
+<input type="file" id="pick" hidden>
+<noscript>TheOpenAir PDF needs JavaScript.</noscript>
+<script src="openair-app.js"></script>
+<script src="openair-ui.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+{
+ "slug": "office",
+ "name": "TheOpenAir Office",
+ "about": "Documents, spreadsheets and slides on your own computer. Opens and saves Word, Excel and PowerPoint files.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Documents",
+ "web": ".",
+ "port": 8788,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".docx",
+  ".xlsx",
+  ".pptx",
+  ".csv",
+  ".docm",
+  ".xlsm",
+  ".ppsx",
+  ".txt",
+  ".md"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "Which files are open, which one is on the screen, and what is in it in short: words and pages, sheets with their used range, or slide titles.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_file",
+   "description": "Make a new file and show it. start is a ready-made one: GST invoice, Money at home, Loan and EMI, Attendance, Sales list, Letter, Resume, Report, Meeting notes, Quotation, Pitch, Monthly report or Lesson.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "document",
+       "spreadsheet",
+       "slides"
+      ]
+     },
+     "start": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "list_files",
+   "description": "The documents, workbooks and slides in the shared TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_file",
+   "description": "Open a file from the shared TheOpenAir folder, or show one that is open already.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_file",
+   "description": "Save the file on the screen. With format or save_as, or when the file is new, it goes into the shared TheOpenAir folder as a new file. Nothing there is ever replaced.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "docx",
+       "xlsx",
+       "pptx",
+       "pdf",
+       "csv",
+       "txt",
+       "md",
+       "html"
+      ]
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "close_file",
+   "description": "Close the file on the screen. It says no if there are changes that are not saved.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last change in the file on the screen.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "times": {
+      "type": "integer"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "replace_text",
+   "description": "Find words in the file on the screen and put others in their place, everywhere.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "find": {
+      "type": "string"
+     },
+     "replace": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "find",
+     "replace"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "read_document",
+   "description": "The words of the document on the screen, as Markdown. Use from and to (paragraph numbers, starting at 1) for a part of a long one.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "integer"
+     },
+     "to": {
+      "type": "integer"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "write_document",
+   "description": "Write into the document on the screen. text is Markdown: headings, lists, tables, bold, links. where: end (default), start, instead_of_all, instead_of_selected, or after_heading together with heading.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string",
+      "enum": [
+       "end",
+       "start",
+       "instead_of_all",
+       "instead_of_selected",
+       "after_heading"
+      ]
+     },
+     "heading": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "document_layout",
+   "description": "Page things for the document on the screen: page numbers, a list of contents at the start, header or footer words, the paper and its direction.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "page_numbers": {
+      "type": "boolean"
+     },
+     "contents": {
+      "type": "boolean"
+     },
+     "header": {
+      "type": "string"
+     },
+     "footer": {
+      "type": "string"
+     },
+     "paper": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a5"
+      ]
+     },
+     "landscape": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Put a picture from the shared TheOpenAir folder into the document or slide on the screen.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "alt": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "description": "In pixels."
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "read_cells",
+   "description": "The cells of a sheet: what they show, and the formulas behind them. Without range, everything that is used (the first 200 rows).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_cells",
+   "description": "Write cells. start is the top left cell, like B2. rows is a list of rows. Numbers, words, dates like 5/12/2026 and formulas like =SUM(B2:B9) work as if typed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "start": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "number",
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "start",
+     "rows"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "format_cells",
+   "description": "How cells look. number: general, number, whole, rupees, dollars, euros, percent, date, time or text, or a format like 0.000.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "bold": {
+      "type": "boolean"
+     },
+     "italic": {
+      "type": "boolean"
+     },
+     "size": {
+      "type": "number"
+     },
+     "color": {
+      "type": "string"
+     },
+     "fill": {
+      "type": "string"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "wrap": {
+      "type": "boolean"
+     },
+     "number": {
+      "type": "string"
+     },
+     "borders": {
+      "type": "string",
+      "enum": [
+       "all",
+       "none",
+       "below"
+      ]
+     },
+     "column_width": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "range"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_sheet",
+   "description": "Things to do with a sheet: add, rename or remove a sheet; insert or delete rows or columns at a cell; sort by a column; freeze above and left of a cell; filter a list on or off; merge cells; fit columns to what is in them.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "add_sheet",
+       "rename_sheet",
+       "remove_sheet",
+       "insert_rows",
+       "insert_columns",
+       "delete_rows",
+       "delete_columns",
+       "sort",
+       "freeze",
+       "filter",
+       "merge",
+       "fit_columns",
+       "clear"
+      ]
+     },
+     "sheet": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "descending": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_chart",
+   "description": "Draw a chart. In a spreadsheet give range (names in the first column and row). In a document or slide give rows: the first row holds names, each next one a name and numbers.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "column",
+       "bar",
+       "line",
+       "area",
+       "pie",
+       "doughnut",
+       "scatter"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "sheet": {
+      "type": "string"
+     },
+     "range": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     "stacked": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "read_slides",
+   "description": "The words and notes of every slide.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_slides",
+   "description": "Add slides from an outline: \"# Name of the talk\" for the first slide, \"## Title\" for each next one, then \"- points\", a Markdown table, \"> a quote\", and \"Notes: what to say\". after is a slide number; without it they go at the end.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "outline": {
+      "type": "string"
+     },
+     "after": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "outline"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_slide",
+   "description": "Change one slide: its title, its text (lines, \"- \" in front for a deeper point), its notes; hide, copy, move or remove it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "slide": {
+      "type": "integer"
+     },
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "move_to": {
+      "type": "integer"
+     },
+     "copy": {
+      "type": "boolean"
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "remove": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "slide"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "design_slides",
+   "description": "Colors and letters of the whole presentation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "colors": {
+      "type": "string",
+      "enum": [
+       "green",
+       "ocean",
+       "sunset",
+       "berry",
+       "ink",
+       "rose"
+      ]
+     },
+     "fonts": {
+      "type": "string",
+      "enum": [
+       "calibri",
+       "grotesk",
+       "georgia",
+       "arial"
+      ]
+     },
+     "numbers": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "show_slides",
+   "description": "Start or stop showing the slides over the whole screen.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "integer"
+     },
+     "stop": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

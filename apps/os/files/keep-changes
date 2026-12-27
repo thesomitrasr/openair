@@ -1,0 +1,10 @@
+#!/bin/sh
+# Makes one empty disk the place where TheOpenAir OS keeps everything. It refuses a disk that has anything on it.
+set -eu
+d=${1:?}; case $d in /dev/sd[a-z]|/dev/vd[a-z]|/dev/nvme[0-9]n[0-9]|/dev/mmcblk[0-9]) ;; *) echo "Not a disk" >&2; exit 2;; esac
+[ -b "$d" ] && [ "$(lsblk -dno TYPE "$d")" = disk ] || { echo "Not a disk" >&2; exit 2; }
+[ "$(lsblk -no NAME "$d" | wc -l)" = 1 ] && [ -z "$(wipefs -n "$d")" ] && ! grep -q "^$d" /proc/mounts || { echo "This disk is not empty" >&2; exit 3; }
+[ "$(head -c 4194304 "$d" | tr -d '\0' | head -c 1 | wc -c)" = 0 ] || { echo "This disk is not empty" >&2; exit 3; }
+mkfs.ext4 -q -L persistence "$d"; m=$(mktemp -d); mount "$d" "$m"; echo "/ union" > "$m/persistence.conf"
+# what was set up before this moment comes along
+mkdir -p "$m/rw/home" ; cp -a /home/me "$m/rw/home/"; rm -f "$m"/rw/home/me/.config/theopenair-*/Singleton*; chmod 755 "$m/rw" "$m/rw/home"; mkdir -p "$m/work"; sync; umount "$m"; rmdir "$m"; udevadm settle || true; echo ok

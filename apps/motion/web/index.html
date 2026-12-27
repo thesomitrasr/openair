@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>%NAME%</title>
+<meta name="description" content="%NAME% %BY%. Make moving titles, posts and stories on your own device.">
+<meta name="theme-color" content="#071814">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="openair.css"><link rel="stylesheet" href="motion.css">
+</head>
+<body class="oa">
+<main id="app" data-view="home">
+  <section id="home">
+    <header class="hero"><img src="icon.svg" alt="" width="72" height="72"><div><h1 data-brand="name"></h1><p class="oa-muted" data-brand="by"></p></div></header>
+    <div class="oa-glass open">
+      <h2>Start an animation</h2>
+      <p class="oa-muted">It stays on this device. Nothing is uploaded.</p>
+      <div class="starts" id="starts"></div>
+      <div class="row"><button class="oa-btn quiet" data-do="pick">%I:folder-open%Open a saved animation</button></div>
+    </div>
+    <button class="oa-glass last" id="last" data-do="goOn" hidden><img id="lastPic" alt=""><span><b>Go on with your last animation</b><small id="lastName"></small></span></button>
+    <p class="foot"><button class="link" data-do="keys">Keys and gestures</button><button class="link" data-do="apps">Other apps</button><button class="link" data-do="about">About and licenses</button></p>
+  </section>
+  <section id="edit" aria-label="Motion editor">
+    <header id="top" class="oa-float">
+      <button class="ib" data-do="home" aria-label="Close the animation">%I:chevron-left%</button>
+      <div class="ttl"><b id="title"></b><small id="info"></small></div>
+      <button class="ib" data-do="undo" id="undoBtn" aria-label="Undo">%I:undo-2%</button>
+      <button class="ib" data-do="redo" id="redoBtn" aria-label="Redo">%I:redo-2%</button>
+      
+      <button class="oa-btn small" data-do="save" id="saveBtn">Save</button>
+    </header>
+    <nav id="tools" class="oa-glass" aria-label="Tools"></nav>
+    <div id="stage"><canvas id="view" aria-label="The scene" tabindex="0"></canvas><button class="ib oa-float" id="fit" data-do="fit" aria-label="Show the whole scene" hidden>%I:maximize%</button></div>
+    <div id="time" class="oa-glass"><div class="bar"><button class="ib" data-do="start" aria-label="To the start">%I:skip-back%</button><button class="ib big" data-do="toggle" id="playBtn" aria-label="Play">%I:play%</button><b id="now">0:00.0</b><small id="long" class="oa-muted"></small><span class="grow"></span><button class="chip" data-do="key" id="keyBtn">%I:diamond-plus%<span>Key here</span></button></div><canvas id="line" aria-label="Timeline" tabindex="0"></canvas></div>
+    <aside id="panel" class="oa-glass" aria-label="Settings"></aside>
+  </section>
+  <div id="drop" hidden><div class="oa-float">%I:image%<b>Drop it here</b></div></div>
+</main>
+<input id="files" type="file" hidden accept=".oamotion"><input id="extra" type="file" hidden accept="image/*">
+<template id="icons">%ICONS%</template>
+<script src="brand.js"></script><script src="actions.js"></script><script src="openair-app.js"></script><script src="openair-ui.js"></script><script src="kit.js"></script><script src="model.js"></script><script src="anim.js"></script><script src="vendor/mediabunny.js"></script><script src="motion.js"></script>
+</body>
+</html>

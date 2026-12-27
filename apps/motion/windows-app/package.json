@@ -1,0 +1,10 @@
+{
+ "name": "openair-motion",
+ "productName": "TheOpenAir Motion",
+ "version": "0.1.0",
+ "description": "Make moving titles, posts and stories on your own device, and save them as video.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

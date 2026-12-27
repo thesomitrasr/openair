@@ -1,0 +1,23 @@
+// "Draw with AI" through the real Hub, with a pretend model on this computer:
+// HUB=<folder with hub.mjs and apps/draw> ELECTRON=<electron> node test/ai.mjs
+import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { ok, end, wait } from './client.mjs';
+const HUB = process.env.HUB, t = fs.mkdtempSync(os.tmpdir() + '/oa-ai-'), kids = []; let asked = '', hits = 0;
+const reply = 'Here you go:\n```svg\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><script>window.bad=1</script><g id="Sun"><circle cx="400" cy="300" r="120" fill="#019961" onclick="window.bad=2"/></g><g id="Hill"><path d="M0 800 L400 500 L800 800 Z" fill="#0b2e22"/></g></svg>\n```';
+const model = http.createServer((q, r) => { let b = ''; q.on('data', d => b += d); q.on('end', () => { if (q.url.endsWith('/models')) return r.end('{"data":[{"id":"pretend"}]}'); hits++; const j = JSON.parse(b); asked = JSON.stringify(j.messages); if (!j.stream) { r.setHeader('Content-Type', 'application/json'); return r.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: reply } }] })); }
+  r.writeHead(200, { 'Content-Type': 'text/event-stream' }); for (let i = 0; i < reply.length; i += 40) r.write('data: ' + JSON.stringify({ choices: [{ delta: { content: reply.slice(i, i + 40) } }] }) + '\n\n'); r.end('data: [DONE]\n\n'); }); }).listen(8999, '127.0.0.1');
+fs.writeFileSync(t + '/package.json', '{"main":"m.js"}'); fs.writeFileSync(t + '/m.js', `const{app,BrowserWindow}=require('electron');app.whenReady().then(()=>new BrowserWindow({width:1280,height:800}).loadURL('http://127.0.0.1:8777/'))`);
+const run = (c, a, env) => { const k = spawn(c, a, { env: { ...process.env, ...env }, stdio: 'ignore', detached: true }); kids.push(k); };
+try {
+  run('node', [HUB + '/hub.mjs'], { OPENAIR_HOME: t + '/home', OPENAIR_CONFIG: t + '/conf' }); await wait(1500);
+  run('xvfb-run', ['-a', '-s', '-screen 0 1400x1000x24', process.env.ELECTRON, '--no-sandbox', '--no-proxy-server', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--user-data-dir=' + t + '/data', t]); await wait(3000);
+  const key = fs.readFileSync(t + '/conf/key', 'utf8').trim(), own = { Origin: 'http://127.0.0.1:8770', 'Sec-Fetch-Site': 'same-origin', 'Content-Type': 'application/json' };
+  const call = async (name, args = {}) => { const r = await (await fetch('http://127.0.0.1:8770/mcp', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) })).json(); const x = r.result?.content?.[0]?.text; if (!r.result || r.result.isError) throw new Error(x || JSON.stringify(r)); return x; };
+  const num = async n => { const l = await call('draw__look').catch(() => call('look', { app: 'draw' })); const m = new RegExp('\\[(\\d+)\\] [a-z ]+ "' + n).exec(l); if (!m) throw new Error('no ' + n + ' in ' + l.slice(0, 600)); return { element: +m[1] }; };
+  const act = (n, a) => call('draw__' + n, a).catch(e => /unknown|no tool/i.test(e.message) ? call(n, { app: 'draw', ...a }) : Promise.reject(e));
+  for (let i = 0; ; i++) { try { await call('draw__new_drawing', { width: 800, height: 800 }); break; } catch (e) { if (i > 20 || !/closed/.test(e.message)) throw e; await wait(1000); } }
+  let l = await act('tap', await num('Draw with AI')); await wait(500); l = await act('look', {}); ok('says when no model is set', /No AI model is set/.test(l), l.slice(-500)); await act('tap', await num('Close"'));
+  const r = await fetch('http://127.0.0.1:8770/api/ai/add', { method: 'POST', headers: own, body: JSON.stringify({ kind: 'local', name: 'Pretend', model: 'pretend', base: 'http://127.0.0.1:8999/v1' }) }); ok('model added in the Hub', r.ok, await r.text());
+  await act('tap', await num('Draw with AI')); await wait(500); l = await act('look', {}); ok('says where the words go', /Uses Pretend, on this device/.test(l), l.slice(-500));
+  await act('type_text', { ...(await num('What should it draw')), text: 'A sun over a hill' }); ok('nothing is sent before the button', hits === 0, hits); await act('tap', await num('Draw it')); await wait(5000);
+  const s = await call('draw__get_state'); ok('the drawing is there as layers', /"kind":\s*"group"/.test(s) && /A sun over a hill/.test(s), s.slice(0, 900)); ok('the model got the wish', /A sun over a hill/.test(asked) && /800/.test(asked), asked.slice(0, 200));
+} catch (x) { ok('ran to the end', false, x.stack); } finally { model.close(); for (const k of kids) try { process.kill(-k.pid); } catch {} } end();

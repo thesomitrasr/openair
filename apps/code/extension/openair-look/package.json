@@ -1,0 +1,47 @@
+{
+  "name": "openair-look",
+  "displayName": "{{family}} look",
+  "description": "The colors and first settings of {{name}}.",
+  "version": "0.1.0",
+  "publisher": "timidlly",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "OpenAir Light",
+        "label": "{{family}} Light",
+        "uiTheme": "vs",
+        "path": "./themes/light.json"
+      },
+      {
+        "id": "OpenAir Dark",
+        "label": "{{family}} Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark.json"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.colorTheme": "OpenAir Dark",
+      "workbench.preferredDarkColorTheme": "OpenAir Dark",
+      "workbench.preferredLightColorTheme": "OpenAir Light",
+      "window.autoDetectColorScheme": true,
+      "chat.disableAIFeatures": true,
+      "workbench.settings.enableNaturalLanguageSearch": false,
+      "extensions.ignoreRecommendations": true,
+      "workbench.startupEditor": "none",
+      "workbench.tips.enabled": true,
+      "editor.fontSize": 14,
+      "editor.minimap.enabled": false,
+      "editor.smoothScrolling": true,
+      "editor.stickyScroll.enabled": false,
+      "files.autoSave": "afterDelay"
+    }
+  }
+}

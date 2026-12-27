@@ -1,0 +1,7 @@
+#!/bin/sh
+# The first step of the start carries only what a virtual machine needs to find its disc: no server network cards, storage networks or old disk systems.
+[ "$1" = prereqs ] && exit 0
+rm -f "$DESTDIR"/usr/lib/udev/hwdb.bin "$DESTDIR"/lib/udev/hwdb.bin; rm -rf "$DESTDIR"/usr/lib/i386-linux-gnu
+for m in "$DESTDIR"/usr/lib/modules/*/kernel "$DESTDIR"/lib/modules/*/kernel; do [ -d "$m" ] || continue
+  rm -rf "$m"/drivers/net "$m"/drivers/infiniband "$m"/fs/btrfs "$m"/fs/xfs "$m"/fs/nfs "$m"/fs/nfs_common "$m"/fs/lockd "$m"/fs/ceph "$m"/net/ceph "$m"/net/sunrpc "$m"/drivers/block/rbd.ko* "$m"/drivers/scsi/lpfc "$m"/drivers/scsi/qla2xxx "$m"/drivers/scsi/mpt3sas "$m"/drivers/scsi/megaraid "$m"/drivers/scsi/aacraid "$m"/drivers/nvme/target "$m"/drivers/bus/mhi
+done

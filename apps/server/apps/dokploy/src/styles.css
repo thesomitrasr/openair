@@ -1,0 +1,818 @@
+@import "./inter.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+@plugin "fancy-ansi/plugin";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+	--font-title:
+		"Space Grotesk", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-sans:
+		"Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+	--breakpoint-3xl: 1920px;
+
+	--container-2xl: 40rem;
+	--container-8xl: 85rem;
+	--container-9xl: 95rem;
+	--container-10xl: 105rem;
+
+	--animate-caret-blink: caret-blink 1.25s ease-out infinite;
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
+
+	@keyframes caret-blink {
+		0%,
+		70%,
+		100% {
+			opacity: 1;
+		}
+		20%,
+		50% {
+			opacity: 0;
+		}
+	}
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
+}
+
+@utility no-scrollbar {
+	&::-webkit-scrollbar {
+		display: none;
+	}
+	scrollbar-width: none;
+}
+
+@utility custom-logs-scrollbar {
+	scrollbar-width: thin;
+	scrollbar-color: var(--muted-foreground) transparent;
+
+	&::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: color-mix(
+			in srgb,
+			var(--muted-foreground) 30%,
+			transparent
+		);
+		border-radius: 20px;
+	}
+
+	&::-webkit-scrollbar-thumb:hover {
+		background-color: color-mix(
+			in srgb,
+			var(--muted-foreground) 50%,
+			transparent
+		);
+	}
+}
+
+@layer utilities {
+	.xterm-viewport {
+		border-radius: 0.75rem !important;
+	}
+
+	.xterm .xterm-viewport {
+		overflow-y: auto !important;
+	}
+
+	.xterm .xterm-screen {
+		overflow: hidden;
+	}
+
+	.cm-editor {
+		@apply w-full h-full rounded-md overflow-hidden border border-solid border-border outline-hidden;
+	}
+
+	.cm-editor .cm-scroller {
+		font-family: inherit;
+		line-height: inherit;
+	}
+
+	.cm-editor.cm-focused {
+		@apply outline-hidden;
+	}
+
+	/* CodeMirror paints the active line behind the placeholder. */
+	.cm-editor .cm-activeLine:has(.cm-placeholder) {
+		background-color: transparent;
+	}
+
+	.compose-file-editor .cm-editor {
+		@apply min-h-100;
+	}
+
+	.swagger-page .swagger-ui {
+		font-family: var(--font-sans);
+	}
+
+	.swagger-page .swagger-ui .info {
+		margin: 0 !important;
+		padding-top: 1.5rem !important;
+	}
+
+	/* Swagger UI ships no dark theme; inverting keeps its own contrast and hue-rotate restores the method colors. */
+	.dark .swagger-page .swagger-ui {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	/* Code samples are already dark, so invert them back. */
+	.dark .swagger-page .swagger-ui .microlight {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.dark .swagger-page .swagger-ui .dialog-ux .backdrop-ux {
+		background: rgba(255, 255, 255, 0.8) !important;
+	}
+}
+
+/* xterm marks pasted text with these classes and gives it no color of its own. */
+.xterm-bg-257.xterm-fg-257 {
+	background-color: var(--terminal-paste) !important;
+	color: currentColor !important;
+}
+
+.cm-content,
+.cm-lineWrapping {
+	@apply font-mono;
+}
+
+/* HubSpot Widget - Force light color-scheme to prevent white background */
+#hubspot-messages-iframe-container,
+#hubspot-messages-iframe-container * {
+	background-color: transparent !important;
+	color-scheme: light !important;
+}
+
+#hubspot-messages-iframe-container .hs-shadow-container {
+	display: none !important;
+}
+
+#hubspot-conversations-iframe {
+	color-scheme: light !important;
+}
+
+:root {
+	--ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--panel-open-dur: 400ms;
+	--panel-close-dur: 350ms;
+	--panel-translate-x: 32px;
+	--panel-blur: 2px;
+	--panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer components {
+	.t-panel-slide-x {
+		transform: translateX(var(--panel-translate-x));
+		opacity: 0;
+		filter: blur(var(--panel-blur));
+		pointer-events: none;
+		transition:
+			transform var(--panel-close-dur) var(--panel-ease),
+			opacity var(--panel-close-dur) var(--panel-ease),
+			filter var(--panel-close-dur) var(--panel-ease);
+		will-change: transform, opacity, filter;
+	}
+
+	.t-panel-slide-x[data-open="true"] {
+		transform: translateX(0);
+		opacity: 1;
+		filter: blur(0);
+		pointer-events: auto;
+		transition:
+			transform var(--panel-open-dur) var(--panel-ease),
+			opacity var(--panel-open-dur) var(--panel-ease),
+			filter var(--panel-open-dur) var(--panel-ease);
+	}
+
+	.t-panel-track {
+		transition:
+			grid-template-columns var(--panel-open-dur) var(--panel-ease),
+			grid-template-rows var(--panel-open-dur) var(--panel-ease);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.t-panel-slide-x,
+		.t-panel-track {
+			transition: none !important;
+		}
+	}
+}
+
+html {
+	--background: #071814;
+	--foreground: #f1f6f4;
+	--card: rgba(24, 62, 51, 0.52);
+	--card-foreground: #f1f6f4;
+	--popover: #0e2620;
+	--popover-foreground: #f1f6f4;
+	--primary: #5fddaa;
+	--primary-foreground: #06231b;
+	--secondary: rgba(24, 62, 51, 0.7);
+	--secondary-foreground: #f1f6f4;
+	--muted: rgba(18, 48, 39, 0.6);
+	--muted-foreground: #aec2bb;
+	--accent: #123d2f;
+	--accent-foreground: #f1f6f4;
+	--destructive: #fb2c36;
+	--border: #1e3a32;
+	--input: #31544a;
+	--ring: #5fddaa;
+	--radius: 0.875rem;
+	--overlay: rgba(2, 20, 15, 0.6);
+	--sidebar: rgba(11, 32, 27, 0.76);
+	--sidebar-foreground: #f1f6f4;
+	--sidebar-border: #1e3a32;
+	--sidebar-accent: #123d2f;
+	--sidebar-accent-foreground: #5fddaa;
+	--destructive-foreground: #fafafa;
+	--chart-1: #5fddaa;
+	--chart-2: #019961;
+	--chart-3: #aec2bb;
+	--chart-4: #00b877;
+	--chart-5: #31544a;
+	--terminal-paste: rgba(255, 255, 255, 0.2);
+
+	color-scheme: dark;
+	background: var(--background);
+}
+
+html.light {
+	--background: #f4f6f5;
+	--foreground: #0a2922;
+	--card: rgba(255, 255, 255, 0.62);
+	--card-foreground: #0a2922;
+	--popover: #ffffff;
+	--popover-foreground: #0a2922;
+	--primary: #017a4e;
+	--primary-foreground: #ffffff;
+	--secondary: rgba(255, 255, 255, 0.7);
+	--secondary-foreground: #0a2922;
+	--muted: #edf1ef;
+	--muted-foreground: #39524b;
+	--accent: #ddf1e8;
+	--accent-foreground: #0a2922;
+	--destructive: #e7000b;
+	--border: #d9e0dd;
+	--input: #becac5;
+	--ring: #00633f;
+	--overlay: rgba(2, 20, 15, 0.4);
+	--sidebar: rgba(255, 255, 255, 0.76);
+	--sidebar-foreground: #0a2922;
+	--sidebar-border: #d9e0dd;
+	--sidebar-accent: #ddf1e8;
+	--sidebar-accent-foreground: #00633f;
+	--chart-1: #019961;
+	--chart-2: #00633f;
+	--chart-3: #39524b;
+	--chart-4: #14b87a;
+	--chart-5: #becac5;
+	--terminal-paste: rgba(0, 0, 0, 0.2);
+
+	color-scheme: light;
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	body {
+		background: var(--background);
+		color: var(--foreground);
+		font-family: "Inter Variable", sans-serif;
+		font-variant-numeric: tabular-nums;
+	}
+
+	button:not([disabled]),
+	[role="button"]:not([disabled]) {
+		cursor: pointer;
+	}
+
+	::-webkit-scrollbar {
+		width: 0.3125rem;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--border);
+		border-radius: 0.3125rem;
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border) transparent;
+	}
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@utility app-label {
+	font-family: var(--font-sans);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+
+@utility app-error {
+	display: block;
+	position: relative;
+	padding: 0.5rem 0.75rem 0.5rem 2rem;
+	border: 1px solid color-mix(in srgb, var(--destructive) 22%, var(--border));
+	border-radius: 8px;
+	background: var(--card);
+	color: color-mix(in srgb, var(--foreground) 85%, transparent);
+	font-size: 13px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0.6rem;
+		left: 0.75rem;
+		width: 0.875rem;
+		height: 0.875rem;
+		background: var(--destructive);
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' x2='12' y1='8' y2='12'/%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E%3C/svg%3E")
+			center / contain no-repeat;
+	}
+}
+
+@utility app-pulse {
+	animation: app-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes app-pulse {
+	50% {
+		opacity: 0.3;
+	}
+}
+
+/* Reused dashboard components wrap themselves in Card chrome; inside page shells the outermost card becomes a flat section. */
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *) {
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	:is(
+		[data-slot="card-header"],
+		[data-slot="card-content"],
+		[data-slot="card-footer"]
+	):not([data-slot="card"] [data-slot="card"] *) {
+	padding-inline: 0;
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	> div {
+	padding-inline: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-title"]:not([data-slot="card"] [data-slot="card"] *) {
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.4;
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	:is([data-slot="card-title"], [data-slot="card-header"]):not(
+		[data-slot="card"] [data-slot="card"] *
+	)
+	> svg {
+	display: none;
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-description"]:not([data-slot="card"] [data-slot="card"] *) {
+	font-size: 13px;
+	color: var(--muted-foreground);
+}
+
+html
+	:is(.app-flat, aside[aria-label="Service details"])
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-content"]:not([data-slot="card"] [data-slot="card"] *) {
+	border-top-width: 0;
+	padding-top: 0.75rem;
+}
+
+html .app-flat [data-slot="card"]:not([data-slot="card"] *) {
+	padding-block: 0;
+}
+
+html
+	.app-flat
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-header"]:not([data-slot="card"] [data-slot="card"] *) {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+html
+	.app-flat
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-content"]:not([data-slot="card"] [data-slot="card"] *) {
+	padding-bottom: 1rem;
+}
+
+/* A lone reused card repeats the heading of the tab or page it sits in (see useSoloCard). */
+html
+	[data-solo-card]
+	[data-slot="card"]:not([data-slot="card"] *)
+	:is([data-slot="card-title"], [data-slot="card-description"]):not(
+		[data-slot="card"] [data-slot="card"] *
+	) {
+	display: none;
+}
+
+html
+	[data-solo-card]
+	[data-slot="card"]:not([data-slot="card"] *)
+	[data-slot="card-header"]:not([data-slot="card"] [data-slot="card"] *):not(
+		:has(button, a, input, [role="combobox"])
+	) {
+	display: none;
+}
+
+html
+	[data-solo-card]
+	[data-slot="card"]:not([data-slot="card"] *)
+	:is([data-slot="card-header"], header):not(
+		[data-slot="card"] [data-slot="card"] *
+	) {
+	padding-block: 0;
+	justify-content: flex-end;
+}
+
+html [data-solo-card] [data-slot="card"]:not([data-slot="card"] *) > div {
+	padding-top: 0;
+}
+
+html
+	:is(
+		input[data-slot="input"],
+		textarea[data-slot="textarea"],
+		[data-slot="select-trigger"],
+		[data-slot="popover-trigger"][data-variant="outline"][data-size="default"],
+		.app-field
+	) {
+	border-color: var(--input);
+	background-color: var(--background);
+	border-radius: 8px;
+	font-size: 13.5px;
+	box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 3%, transparent);
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s,
+		background-color 0.15s;
+}
+
+html
+	:is(
+		input[data-slot="input"],
+		textarea[data-slot="textarea"],
+		[data-slot="select-trigger"],
+		[data-slot="popover-trigger"][data-variant="outline"][data-size="default"],
+		.app-field
+	):hover:not(:disabled, :focus-visible, :focus-within) {
+	border-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+}
+
+html
+	[data-slot="popover-trigger"][data-variant="outline"][data-size="default"] {
+	font-weight: 400;
+}
+
+html
+	:is(
+		input[data-slot="input"],
+		textarea[data-slot="textarea"],
+		[data-slot="select-trigger"]
+	):focus-visible,
+html .app-field:focus-within {
+	border-color: var(--muted-foreground);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+html
+	:is(
+		input[data-slot="input"],
+		textarea[data-slot="textarea"]
+	)[aria-invalid="true"] {
+	border-color: color-mix(in srgb, var(--destructive) 35%, var(--input));
+	box-shadow: none;
+}
+
+html
+	:is(input[data-slot="input"], textarea[data-slot="textarea"])::placeholder {
+	color: color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+}
+
+html [data-slot="label"] {
+	font-size: 13px;
+	font-weight: 500;
+	color: color-mix(in srgb, var(--foreground) 85%, transparent);
+}
+
+html p[id$="-form-item-message"] {
+	font-size: 12.5px;
+	font-weight: 400;
+	color: color-mix(in srgb, var(--destructive) 55%, var(--muted-foreground));
+}
+
+/* The service panel recedes while a drawer (deployment logs) is stacked on top of it. */
+html .app-stackable {
+	transition:
+		transform 300ms ease-out,
+		filter 300ms ease-out;
+	transform-origin: left center;
+}
+
+html body[data-drawer-stacked] .app-stackable {
+	transform: scale(0.985);
+	filter: brightness(0.55);
+}
+
+html:not(.dark) body[data-drawer-stacked] .app-stackable {
+	filter: brightness(0.94);
+}
+
+/* Settings sections stack many reused cards; their long descriptions turn the page into a wall of text. */
+html
+	[data-settings-section]
+	:is([data-slot="card-description"], [data-slot="form-description"]) {
+	display: none;
+}
+
+/* In settings every reused card becomes its own block, so groups read as separate pieces. */
+html
+	aside[aria-label="Service details"]
+	[data-settings-section]
+	[data-slot="card"]:not([data-slot="card"] *) {
+	gap: 1rem;
+	padding: 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: 0.75rem;
+	background: transparent;
+}
+
+html
+	aside[aria-label="Service details"]
+	[data-settings-section]
+	[data-slot="card"]:not([data-slot="card"] *)
+	> :is(
+		[data-slot="card-header"],
+		[data-slot="card-content"],
+		[data-slot="card-footer"]
+	) {
+	padding: 0;
+}
+
+/* Legacy cards put a decorative icon beside their title; in settings blocks it only adds noise. */
+html
+	[data-settings-section]
+	[data-slot="card"]:not([data-slot="card"] *)
+	> [data-slot="card-header"]
+	svg:not(:is(button, a, [role="combobox"]) *) {
+	display: none;
+}
+
+/* A group with a single card would repeat its name right above the card title. */
+html [data-settings-section]:has(> div > [data-slot="card"]:only-child) > h3 {
+	display: none;
+}
+
+/* Column headers read as quiet labels so the data carries the weight. */
+html [data-slot="table-head"] {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--muted-foreground);
+}
+
+html [data-slot="table-head"] [data-slot="button"] {
+	height: 1.75rem;
+	padding-inline: 0.5rem;
+	margin-left: -0.5rem;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--muted-foreground);
+}
+
+html [data-slot="table-head"] [data-slot="button"] svg {
+	width: 0.75rem;
+	height: 0.75rem;
+	margin-left: 0;
+}
+
+html [data-slot="table-cell"] {
+	padding-block: 0.625rem;
+}
+
+/* Auth pages: a short fade for the card and a slow drift for the service graph behind it. */
+@keyframes auth-card-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+}
+
+@keyframes auth-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes auth-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes auth-drift {
+	50% {
+		transform: translate(8px, -6px);
+	}
+}
+
+html .auth-card {
+	animation: auth-card-in 0.2s ease-out both;
+}
+
+html .auth-graph {
+	animation: auth-drift 30s ease-in-out infinite;
+}
+
+html .auth-node {
+	animation: auth-fade 1.2s ease-out both;
+}
+
+html .auth-edge {
+	animation: auth-draw 2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html :is(.auth-card, .auth-graph, .auth-node, .auth-edge) {
+		animation: none;
+	}
+}
+
+/* ---- TheOpenAir look: one green, clear glass, light and dark ---- */
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("/openair/fonts/space-grotesk-latin-wght-normal.woff2")
+		format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
+:root {
+	--oa-glow-1: rgba(1, 153, 97, 0.42);
+	--oa-glow-2: rgba(1, 153, 97, 0.26);
+	--oa-glow-3: rgba(20, 184, 122, 0.24);
+	--oa-rim: rgba(255, 255, 255, 0.16);
+}
+
+.light {
+	--oa-glow-1: rgba(1, 153, 97, 0.3);
+	--oa-glow-2: rgba(1, 153, 97, 0.18);
+	--oa-glow-3: rgba(95, 221, 170, 0.34);
+	--oa-rim: rgba(255, 255, 255, 0.95);
+}
+
+html body {
+	background:
+		radial-gradient(60% 38% at 8% 4%, var(--oa-glow-1), transparent),
+		radial-gradient(55% 34% at 102% 30%, var(--oa-glow-3), transparent),
+		radial-gradient(70% 40% at 20% 78%, var(--oa-glow-2), transparent),
+		radial-gradient(50% 30% at 96% 100%, var(--oa-glow-1), transparent),
+		var(--background);
+	background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-title);
+	letter-spacing: -0.02em;
+}
+
+/* Page shells let the light through; panels are glass. */
+.oa-shell {
+	background: transparent !important;
+}
+
+.bg-card,
+.bg-sidebar {
+	backdrop-filter: blur(18px) saturate(1.4);
+	box-shadow: inset 0 1px 0 var(--oa-rim);
+}
+
+@media (pointer: coarse) {
+	button:not([role="switch"]):not([role="checkbox"]),
+	[role="tab"],
+	[role="menuitem"] {
+		min-height: 40px;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html body {
+		background: var(--background);
+	}
+	.bg-card,
+	.bg-sidebar {
+		backdrop-filter: none;
+		background: var(--popover);
+	}
+}

@@ -1,0 +1,15 @@
+/* OpenAir's glass: a soft green glow behind the whole editor, with clear panels over it. */
+body{background:#F4F6F5!important}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 6% 4%,rgba(1,153,97,.30),transparent),radial-gradient(50% 40% at 102% 26%,rgba(95,221,170,.34),transparent),radial-gradient(60% 45% at 30% 104%,rgba(1,153,97,.20),transparent)}
+body:has(.monaco-workbench.vs-dark){background:#071814!important}
+body:has(.monaco-workbench.vs-dark)::before{background:radial-gradient(60% 45% at 6% 4%,rgba(1,153,97,.42),transparent),radial-gradient(50% 40% at 102% 26%,rgba(20,184,122,.24),transparent),radial-gradient(60% 45% at 30% 104%,rgba(1,153,97,.26),transparent)}
+.monaco-workbench{background:transparent!important}
+.quick-input-widget,.monaco-menu,.notification-toast,.editor-widget,.monaco-hover,.context-view .monaco-scrollable-element{-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.quick-input-widget,.notification-toast{border-radius:18px!important}
+.monaco-button,.monaco-text-button{border-radius:99px!important}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}.quick-input-widget,.monaco-menu,.notification-toast,.editor-widget,.monaco-hover{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.monaco-workbench .monaco-grid-view,.monaco-workbench .part.titlebar,.monaco-workbench .part.sidebar,.monaco-workbench .part.auxiliarybar,.monaco-workbench .part.panel,.monaco-workbench .part.statusbar,.monaco-workbench .part.activitybar{background-color:transparent!important}
+.monaco-workbench .part.sidebar>.content,.monaco-workbench .part.sidebar .pane{background-color:transparent!important}
+.monaco-workbench .part.sidebar,.monaco-workbench .part.auxiliarybar,.monaco-workbench .part.panel{background-color:rgba(255,255,255,.5)!important}
+.monaco-workbench.vs-dark .part.sidebar,.monaco-workbench.vs-dark .part.auxiliarybar,.monaco-workbench.vs-dark .part.panel{background-color:rgba(14,38,32,.45)!important}
+[id="chat.statusBarEntry"]{display:none!important}

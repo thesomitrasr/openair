@@ -1,0 +1,11 @@
+# Only for trying it on this computer, at http://localhost:8783. windows.ps1 uses it together with compose.yml.
+services:
+  calls:
+    command: ["--node-ip", "${NODE_IP}", "--config-body", "{port: 7880, rtc: {tcp_port: 7881, udp_port: 7882, use_external_ip: false}, webhook: {api_key: '${LIVEKIT_API_KEY}', urls: ['http://backend:8000/api/v1.0/rooms/webhooks-livekit/']}}"]
+  gateway:
+    # The AI models picked in TheOpenAir Hub on this computer do the translation, unless AI_URL is set in .env
+    environment: { TRUST_PROXY: "false", OPENAIR_HUB: "http://host.docker.internal:8770" }
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8783:8783"]
+  https:
+    profiles: [server]

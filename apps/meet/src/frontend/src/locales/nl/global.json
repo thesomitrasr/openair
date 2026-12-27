@@ -1,0 +1,83 @@
+{
+  "backToHome": "Terug naar het hoofdscherm",
+  "cancel": "Annuleren",
+  "closeDialog": "Sluit het dialoogvenster",
+  "error": {
+    "heading": "Er is een fout opgetreden bij het laden van de pagina"
+  },
+  "feedback": {
+    "context": "Uw feedback vormt het product!",
+    "cta": "Deel uw feedback - nieuw tabblad"
+  },
+  "forbidden": {
+    "heading": "U hebt geen toestemming om deze pagina te bekijken"
+  },
+  "loading": "Laden ...",
+  "loggedInUserTooltip": "Ingelogd als ",
+  "login": {
+    "buttonLabel": "Log in"
+  },
+  "logout": "Uitloggen",
+  "notFound": {
+    "heading": "Pagina niet gevonden"
+  },
+  "selected": "geselecteerd",
+  "settingsButtonLabel": "Instellingen",
+  "submit": "OK",
+  "support": {
+    "buttonLabel": "Contact ondersteuning",
+    "openError": "Het contactformulier kon niet worden geopend. Probeer het later opnieuw.",
+    "sent": {
+      "title": "Bericht verzonden",
+      "body": "Het supportteam heeft je bericht ontvangen.",
+      "close": "Sluiten"
+    }
+  },
+  "footer": {
+    "about": "About and licenses",
+    "connectionTest": "Test je configuratie"
+  },
+  "loginHint": {
+    "title": "Log in met je account",
+    "body": "In plaats van te wachten, log in met je account.",
+    "button": {
+      "ariaLabel": "Sluit de suggestie",
+      "label": "OK"
+    }
+  },
+  "skipLink": "Naar de hoofdinhoud gaan",
+  "clipboardContent": {
+    "url": "Klik op deze link om deel te nemen aan de videoconferentie: {{roomUrl}}",
+    "numberAndPin": "Bel {{phoneNumber}} en voer deze code in om telefonisch deel te nemen: {{pinCode}}"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "Use the email and password of your {{app}} account.",
+    "firstTitle": "Set up your meetings",
+    "firstIntro": "Make the first account. It belongs to the owner, who can start meetings and let others in.",
+    "submit": "Sign in",
+    "firstSubmit": "Make my account",
+    "code": "Setup code, shown where you started the server",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "errors": {
+      "wrong": "That email and password don’t match an account here.",
+      "code": "That setup code isn’t right. It is shown where you started the server.",
+      "taken": "This server already has an owner. Reload the page and sign in.",
+      "slowDown": "Too many tries. Wait a minute, then try again.",
+      "check": "Check the email, and use a longer password that is hard to guess.",
+      "other": "It didn’t work. Check the connection and try again."
+    }
+  },
+  "about": {
+    "title": "About and licenses",
+    "maker": "{{app}} is made by {{maker}}.",
+    "basedOn": "{{app}} is based on {{name}}, by DINUM, the digital department of the French government. It is not made or endorsed by the {{name}} project.",
+    "engine": "Calls run on LiveKit, by LiveKit, Inc., under the Apache License 2.0.",
+    "icons": "The small icons are Remix Icon. The letters are Inter and Space Grotesk, under the SIL Open Font License.",
+    "all": "All other parts and their licenses",
+    "license": "License of {{name}}"
+  }
+}

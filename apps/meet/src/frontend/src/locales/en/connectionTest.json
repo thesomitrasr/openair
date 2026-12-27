@@ -1,0 +1,73 @@
+{
+  "title": "Test your configuration",
+  "runTest": "Run test",
+  "runAgain": "Run again",
+  "cancel": "Cancel",
+  "detailsFor": "Details for {{step}}",
+  "downloadReport": "Download report",
+  "homeLink": "Test your configuration",
+  "progress": "{{done}}/{{total}}",
+  "progressLabel": "Connection test progress",
+  "groups": {
+    "local": "Browser and devices",
+    "network": "Server connectivity"
+  },
+  "steps": {
+    "browser": "Browser",
+    "microphone": "Microphone",
+    "camera": "Camera",
+    "devices": "Media devices",
+    "websocket": "WebSocket",
+    "webrtc": "WebRTC",
+    "turn": "TURN",
+    "reconnect": "Reconnect",
+    "selectedCandidate": "Selected route",
+    "publishAudio": "Audio publishing",
+    "publishVideo": "Video publishing"
+  },
+  "status": {
+    "pending": "Pending",
+    "running": "Running…",
+    "success": "Passed",
+    "warning": "Not optimal",
+    "failed": "Failed",
+    "skipped": "Skipped"
+  },
+  "counts": {
+    "passed": "passed",
+    "warnings": "not optimal",
+    "failed": "failed",
+    "skipped": "skipped"
+  },
+  "summary": {
+    "idle": "Ready to test",
+    "idleHint": "The test takes about a minute. Your camera and microphone are only used while it runs.",
+    "running": "Testing…",
+    "runningHint": "Keep this page open until every check has finished.",
+    "passed": "Everything works",
+    "passedHint": "Your browser, your devices and your network are ready for a meeting.",
+    "partial": "Partially tested",
+    "partialHint": "Some checks were skipped. Allow access to your camera and microphone to test them.",
+    "warning": "Suboptimal connection",
+    "warningHint": "You can join your meetings, but video and audio quality may be reduced because of your network settings. Your IT department can improve this.",
+    "warningDocLink": "Network requirements for your IT department",
+    "warningDocLinkAriaLabel": "Open the network requirements for your IT department - opens in new window",
+    "failed_one": "{{count}} check failed",
+    "failed_other": "{{count}} checks failed",
+    "failedHint": "Open the failed checks below for details, then send the report to your IT department."
+  },
+  "results": {
+    "complete": "Check complete: {{results}}.",
+    "passed_one": "{{count}} passed",
+    "passed_other": "{{count}} passed",
+    "warnings_one": "{{count}} not optimal",
+    "warnings_other": "{{count}} not optimal",
+    "skipped_one": "{{count}} skipped",
+    "skipped_other": "{{count}} skipped",
+    "failed_one": "{{count}} failed ({{steps}})",
+    "failed_other": "{{count}} failed ({{steps}})"
+  },
+  "help": {
+    "firewall": "If network tests fail, check your browser permissions and network filtering rules (WebRTC, WebSocket, TURN) with your IT department."
+  }
+}

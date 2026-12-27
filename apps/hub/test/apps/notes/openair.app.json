@@ -1,0 +1,1 @@
+{"slug":"notes","name":"TheOpenAir Notes","about":"A tiny app that only tests the Hub.","version":"0.1.0","web":"web","port":8799,"opens":[".txt"],"tools":[{"name":"save_note","description":"Save a note as a text file.","inputSchema":{"type":"object","properties":{"text":{"type":"string"},"name":{"type":"string"}},"required":["text"]},"annotations":{"readOnlyHint":false}}]}

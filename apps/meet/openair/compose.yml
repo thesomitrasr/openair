@@ -1,0 +1,84 @@
+# TheOpenAir Meet on your own server, with Docker.
+#   openair/setup.sh meet.example.com
+#   docker compose -f openair/compose.yml up -d --build
+# Captions and translation are off until you pick who does them: see README.md.
+# Open the ports 80, 443, 7881 (TCP) and 7882 (UDP).
+name: openair-meet
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_DB: openair_meet, POSTGRES_USER: openair, POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U openair openair_meet"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  calls:
+    image: livekit/livekit-server:v1.14.1
+    restart: unless-stopped
+    command: ["--config-body", "{port: 7880, rtc: {tcp_port: 7881, udp_port: 7882, use_external_ip: true}, webhook: {api_key: '${LIVEKIT_API_KEY}', urls: ['http://backend:8000/api/v1.0/rooms/webhooks-livekit/']}}"]
+    environment: { LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}" }
+    ports: ["7881:7881/tcp", "7882:7882/udp"]
+  backend:
+    build: { context: .., dockerfile: Dockerfile, target: backend-production, args: { DOCKER_USER: "1000" } }
+    restart: unless-stopped
+    command: ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn -c /usr/local/etc/gunicorn/meet.py meet.wsgi:application"]
+    env_file: [app.env, .env]
+    environment:
+      DB_HOST: db
+      REDIS_URL: redis://redis:6379/1
+      LIVEKIT_API_URL: http://calls:7880
+      DJANGO_ALLOWED_HOSTS: "${DOMAIN},backend"
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  gateway:
+    build: { context: .., dockerfile: openair/Dockerfile.gateway }
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      LIVEKIT_INTERNAL_URL: http://calls:7880
+      PUBLIC_HOSTS: "${DOMAIN}"
+      TRUST_PROXY: "true"
+      OPENAIR_MEET_TOKEN: "${OPENAIR_MEET_TOKEN}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET}"
+      SPEECH_URL: "${SPEECH_URL:-}"
+      SPEECH_NAME: "${SPEECH_NAME:-}"
+      AI_URL: "${AI_URL:-}"
+      AI_KEY: "${AI_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      AI_NAME: "${AI_NAME:-}"
+    depends_on: [backend, calls]
+  # Captions: a helper that joins a call while somebody has them on. Runs with COMPOSE_PROFILES=captions in .env.
+  captions:
+    profiles: [captions]
+    build: { context: ../src/agents, dockerfile: Dockerfile, target: production, args: { DOCKER_USER: "1000" } }
+    restart: unless-stopped
+    environment:
+      LIVEKIT_URL: ws://calls:7880
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET}"
+      SPEECH_URL: "${SPEECH_URL:-}"
+      SPEECH_KEY: "${SPEECH_KEY:-}"
+      SPEECH_MODEL: "${SPEECH_MODEL:-}"
+    depends_on: [calls]
+  # Speech recognition on this computer itself, so no speech leaves it. Runs with COMPOSE_PROFILES=captions,whisper.
+  whisper:
+    profiles: [whisper]
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    restart: unless-stopped
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        f="/models/ggml-$$MODEL.bin"
+        if [ ! -s "$$f" ]; then rm -rf /models/new && mkdir -p /models/new && ./models/download-ggml-model.sh "$$MODEL" /models/new && mv "/models/new/ggml-$$MODEL.bin" "$$f" || exit 1; fi
+        exec whisper-server -m "$$f" --host 0.0.0.0 --port 8080 -l auto --inference-path /v1/audio/transcriptions
+    environment: { MODEL: "${WHISPER_MODEL:-small}" }
+    volumes: ["whisper:/models"]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN}", "--to", "gateway:8783"]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["certs:/data"]
+    depends_on: [gateway]
+volumes: { db: {}, certs: {}, whisper: {} }

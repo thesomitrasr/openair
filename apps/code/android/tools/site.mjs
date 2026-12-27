@@ -1,0 +1,13 @@
+// Puts the finished page edition into the Android app: node tools/site.mjs <built vscode-web folder> <new empty folder>
+import fs from 'node:fs'; import path from 'node:path';
+const [web, out] = process.argv.slice(2).map(p => path.resolve(p)), here = path.join(import.meta.dirname, '..'); if (!out || fs.existsSync(out) && fs.readdirSync(out).length) throw new Error('Give the built folder and a new, empty one');
+const leave = new Set(['serve.mjs', 'start.bat', 'openair.app.json', 'package.json', 'manifest.json'].map(f => path.join(web, f))); fs.cpSync(web, out, { recursive: true, filter: f => !leave.has(f) && !f.endsWith('.map') });
+fs.cpSync(path.join(here, 'device'), path.join(out, 'openair-device'), { recursive: true }); for (const f of ['phone.js', 'phone.css']) fs.copyFileSync(path.join(here, f), path.join(out, f));
+const page = path.join(out, 'index.html'), put = (s, a, b) => { if (!s.includes(a)) throw new Error('index.html changed: ' + a); return s.replace(a, b); }; let s = fs.readFileSync(page, 'utf8');
+s = put(s, '<link rel="manifest" href="/manifest.json">', ''); s = put(s, '</head>', '<link rel="stylesheet" href="/phone.css">\n</head>'); s = put(s, 'user-scalable=no', 'user-scalable=no, interactive-widget=resizes-content');
+s = put(s, '<script src="/bridge.js"></script>', '<div id="work"></div>\n<nav id="keys" aria-label="Keys"></nav>\n<script src="/phone.js"></script>\n<script src="/bridge.js"></script>'); fs.writeFileSync(page, s);
+// Two sizes in the finished editor: beside an open side bar the text may be a narrow edge on a phone, and the editor keeps above our row of keys on a full screen.
+const code = path.join(out, 'out/vs/workbench/workbench.web.main.internal.js'); let c = fs.readFileSync(code, 'utf8'); const swap = (re, to) => { const n = c.match(new RegExp(re, 'g'))?.length; if (n !== 1) throw new Error('The editor changed: ' + re + ' ' + n); c = c.replace(new RegExp(re), to); };
+swap('new ([\\w$]+)\\(220,70\\)', 'new $1(innerWidth<700?36:220,70)'); swap('this\\.state\\.runtime\\.mainWindowFullscreen\\?[\\w$]+\\.document\\.body:this\\.parent', 'this.parent'); fs.writeFileSync(code, c);
+// Android's packer leaves out names that start with a dot and folders that start with an underscore, so none may matter.
+const odd = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (/^\.|~$/.test(e.name) || e.isDirectory() && e.name.startsWith('_')) odd.push(path.relative(out, f)); else if (e.isDirectory()) walk(f); } })(out); if (odd.length) console.log('Left out by Android:', odd.join(', '));

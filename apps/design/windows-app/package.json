@@ -1,0 +1,10 @@
+{
+ "name": "openair-design",
+ "productName": "TheOpenAir Design",
+ "version": "0.1.0",
+ "description": "Design apps, websites and posts on your own device, and try them with working links.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

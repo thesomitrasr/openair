@@ -1,0 +1,10 @@
+html,body{height:100%;margin:0;overflow:hidden}body{display:flex;flex-direction:column}#work{position:relative;flex:1;min-height:0}
+#keys{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:rgba(255,255,255,.76);scrollbar-width:none}#keys button{flex:none;min-height:40px;min-width:48px;padding:0 14px;border:0;border-radius:99px;background:rgba(1,153,97,.10);color:#0A2922;font:600 14px Inter,system-ui,sans-serif}#keys button[aria-pressed=true]{background:#017A4E;color:#fff}
+@media(prefers-color-scheme:dark){#keys{background:rgba(11,32,27,.9)}#keys button{background:rgba(95,221,170,.14);color:#F1F6F4}#keys button[aria-pressed=true]{background:#5FDDAA;color:#06231B}}
+@media(min-width:900px) and (pointer:fine){#keys{display:none}}
+[id="status.workbench.keyboardLayout"],[id="status.problems"]{display:none!important}
+@media(max-width:699px){.monaco-dialog-box{min-width:0!important;width:calc(100vw - 32px)!important;max-width:calc(100vw - 32px)!important}.monaco-dialog-box .dialog-buttons-row{flex-wrap:wrap}.quick-input-widget{left:12px!important;right:12px!important;width:auto!important;margin:0!important}}
+/* Shown when Android's WebView is too old for the editor */
+#old { position: fixed; z-index: 99; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 32px; top: 0; right: 0; bottom: 0; left: 0; background: #071814; color: #f1f6f4; font: 17px/1.5 sans-serif; text-align: center; }
+/* A finger can't hover, so New file and New folder stay in sight on a touch screen */
+@media(hover:none){.monaco-pane-view .pane>.pane-header.expanded>.actions{display:initial!important}}

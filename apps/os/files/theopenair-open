@@ -1,0 +1,5 @@
+#!/bin/sh
+# A file from the file window, the browser or a download: the shell shows what it is and asks before anything runs.
+for f in "$@"; do case $f in file://*) f=$(python3 -c 'import sys,urllib.parse as u;print(u.unquote(u.urlparse(sys.argv[1]).path))' "$f");; esac
+  printf %s "$(readlink -f -- "$f")" | curl -fsS -m 60 -H "Authorization: Bearer $(cat "$HOME/.config/theopenair-os/key")" --data-binary @- http://127.0.0.1:8786/open >/dev/null
+done

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TheOpenAir Voice by Timidlly</title>
+  <link rel="icon" href="/brand/openair-icon.svg"><meta name="theme-color" content="#019961">
+  <link rel="stylesheet" href="/ui/openair.css"><link rel="stylesheet" href="/style.css">
+</head>
+<body class="oa">
+  <openair-bar app="voice" name="Voice" icon="/brand/openair-icon.svg"></openair-bar>
+  <main>
+    <div id="engine" class="oa-note" hidden></div>
+    <nav class="oa-tabs" role="tablist" aria-label="Pages">
+      <button role="tab" id="t-speak" aria-controls="speak" aria-selected="true">Speak</button>
+      <button role="tab" id="t-voices" aria-controls="voices" aria-selected="false">Voices</button>
+      <button role="tab" id="t-check" aria-controls="check" aria-selected="false">Check a sound</button>
+    </nav>
+
+    <section id="speak" role="tabpanel" aria-labelledby="t-speak">
+      <div id="none" class="oa-card start" hidden>
+        <h1>Hear any text in your own voice</h1>
+        <p class="oa-muted">Read a short text aloud once. After that, type anything and your voice says it, in 23 languages. Your recording stays on this computer.</p>
+        <button class="oa-btn" data-go="voices">Add my voice</button>
+      </div>
+      <form id="say" class="oa-card" hidden>
+        <label class="oa-label">What should it say?<textarea id="text" class="oa-field" rows="5" placeholder="Good morning. The shop opens at nine today."></textarea></label>
+        <small id="count" class="oa-muted"></small>
+        <div class="two">
+          <label class="oa-label">Voice<select id="voice" class="oa-field"></select></label>
+          <label class="oa-label" id="langbox">Language<select id="language" class="oa-field"></select></label>
+        </div>
+        <div id="feelbox"><span class="oa-label" id="feel-l">Feeling</span>
+          <div class="oa-tabs" role="group" aria-labelledby="feel-l" id="feeling"><button type="button" value="calm" aria-pressed="false">Calm</button><button type="button" value="normal" aria-pressed="true">Normal</button><button type="button" value="strong" aria-pressed="false">Strong</button></div></div>
+        <button class="oa-btn" id="make">Make the sound</button>
+      </form>
+      <div id="job" class="oa-card" role="status" hidden><div class="oa-row"><b class="oa-grow" id="job-text"></b><button class="oa-btn quiet small" id="stop">Stop</button></div><progress class="oa-progress" id="job-bar" aria-label="Progress"></progress></div>
+      <div id="clipbox" hidden><h2>Your clips</h2><p class="oa-muted small">Every clip is marked inside as made with AI. When you share one, say so.</p><ul id="clips"></ul></div>
+    </section>
+
+    <section id="voices" role="tabpanel" aria-labelledby="t-voices" hidden>
+      <div class="oa-row"><h1 class="oa-grow">Voices</h1><button class="oa-btn small" id="add">Add a voice</button></div>
+      <p class="oa-muted">Only the owner of a voice can add it, by reading a text aloud here. A recording from a file or a video does not work.</p>
+      <div id="new" class="oa-card" hidden></div>
+      <ul id="voicelist"></ul>
+    </section>
+
+    <section id="check" role="tabpanel" aria-labelledby="t-check" hidden>
+      <h1>Was this made here?</h1>
+      <p class="oa-muted">Pick a sound file. The app looks for a clip that it made, and for the hidden mark that the voice engine puts in.</p>
+      <div class="oa-drop" id="drop"><b>Drop a sound here</b><span class="oa-muted">or</span><label class="oa-btn quiet small" for="pick">Choose a file</label><input type="file" id="pick" accept="audio/*" class="hide" aria-label="Choose a sound file"></div>
+      <div id="found" class="oa-note" role="status" hidden></div>
+    </section>
+    <footer><button id="about" class="link">About and licenses</button></footer>
+  </main>
+  <script src="/connect/openair-app.js"></script><script src="/ui/openair-ui.js"></script><script type="module" src="/app.js"></script>
+</body>
+</html>

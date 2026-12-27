@@ -1,0 +1,10 @@
+{
+  "manifest_version": 2,
+  "name": "TheOpenAir Browser",
+  "version": "0.2.0",
+  "description": "The part of TheOpenAir Browser that works inside pages: switches, developer tools, Test lab. It is in the app and talks only to it.",
+  "browser_specific_settings": { "gecko": { "id": "inside@browser.openair.timidlly.com" } },
+  "background": { "page": "background.html", "persistent": true },
+  "permissions": ["<all_urls>", "webRequest", "webRequestBlocking", "cookies", "tabs", "storage", "nativeMessaging", "geckoViewAddons"],
+  "incognito": "spanning"
+}

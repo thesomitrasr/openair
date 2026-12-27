@@ -1,0 +1,19 @@
+#!/bin/sh
+# Installs or removes one program of the person's choice. The screen has asked them first.
+set -eu
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+case ${1:-} in
+  install) f=$(readlink -f -- "${2:?}"); [ -f "$f" ]; dpkg-deb -I "$f" >/dev/null
+    ls /var/lib/apt/lists/*Packages* >/dev/null 2>&1 || apt-get update -qq || true
+    # parts that were made smaller to fit in the image come back whole when a program asks for them
+    d=$(mktemp -d); chmod 755 "$d"; cp -- "$f" "$d/p.deb"; chmod 644 "$d/p.deb"; back=
+    if [ -s /usr/share/theopenair/trimmed ]; then
+      want=$(dpkg-deb -f "$d/p.deb" Depends Pre-Depends | sed 's/^[A-Za-z-]*: //' | tr ',|' '\n\n' | sed 's/(.*//;s/ //g;/^$/d'); all=$(printf '%s\n' $want; [ -z "$want" ] || apt-cache depends --recurse --installed --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances $want 2>/dev/null | sed -n 's/^\([a-z0-9][^ ]*\)$/\1/p')
+      while read -r p; do printf '%s\n' "$all" | grep -qxF -e "$p" -e "${p%:amd64}" && back="$back $p"; done < /usr/share/theopenair/trimmed
+    fi
+    [ -z "$back" ] || { apt-get install -y -qq --reinstall $back; for p in $back; do sed -i "/^$p\$/d" /usr/share/theopenair/trimmed; done; }
+    apt-get install -y -qq --no-install-recommends "$d/p.deb"; rm -r "$d";;
+  remove) case ${2:?} in *[!a-z0-9.+-]*) exit 2;; esac
+    grep -qxF -- "$2" /usr/share/theopenair/base && { echo "It is part of the system" >&2; exit 3; }; apt-get remove -y -qq -- "$2";;
+  *) exit 2;;
+esac

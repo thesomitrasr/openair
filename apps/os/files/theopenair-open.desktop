@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Open a program or packed files
+Exec=theopenair-open %F
+Icon=application-x-executable
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-dosexec;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/x-bat;application/x-ms-shortcut;application/vnd.debian.binary-package;application/x-deb;application/x-debian-package;application/vnd.appimage;application/x-iso9660-appimage;application/x-executable;application/x-pie-executable;application/x-sharedlib;application/x-shellscript;application/x-rpm;application/x-redhat-package-manager;application/vnd.android.package-archive;application/x-apple-diskimage;application/vnd.snap;application/vnd.flatpak.ref;application/vnd.flatpak;application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;application/x-tar;application/x-compressed-tar;application/x-xz-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/x-zstd-compressed-tar;application/gzip;application/x-xz;application/x-bzip;application/x-bzip2;application/zstd;

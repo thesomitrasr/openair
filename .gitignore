@@ -9,3 +9,8 @@
 .DS_Store
 # The app that people download is the one exception
 !android/download/*.apk
+# Settings files that hold no secret, only empty or example values
+!apps/**/.env.example
+!apps/**/.env.production
+!apps/**/.env.development
+!apps/**/.env.production.example

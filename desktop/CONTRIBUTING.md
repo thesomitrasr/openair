@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. [AGENTS.md](AGENTS.md) shows which file does what. A few rules keep this project safe to run on people's machines.
+Thanks for helping. [CODE.md](CODE.md) shows which file does what. A few rules keep this project safe to run on people's machines.
 
 ## Setup
 

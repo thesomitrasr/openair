@@ -1,0 +1,12 @@
+#!/bin/sh
+# TheOpenAir OS session: wallpaper, sound of the screen readers, the Hub, the shell, and the window frames last.
+export XDG_CURRENT_DESKTOP=TheOpenAir GTK_MODULES=gail:atk-bridge ACCESSIBILITY_ENABLED=1
+H=$HOME/.config; rm -f "$H"/theopenair-*/Singleton*; mkdir -p "$HOME/Desktop" "$HOME/Downloads" "$HOME/TheOpenAir"
+# shadows and round corners. The shell stops it when they change, and it comes back with the new ones
+(while :; do P=$H/picom.conf; [ -f "$P" ] || P=/etc/theopenair/picom.conf; picom --legacy-backends --backend xrender --config "$P"; sleep .3; done) &
+/usr/libexec/at-spi-bus-launcher --launch-immediately &
+W=$H/theopenair-os/wallpaper.png; [ -f "$W" ] || W=/etc/theopenair/wallpaper.png; feh --no-fehbg --bg-fill "$W"
+xcape -e 'Super_L=Alt_L|F1' &
+# if one of these ever stops, it starts again
+for x in hub shell; do (while :; do /opt/theopenair/start-$x; sleep 2; done) & done
+while :; do xfwm4 --compositor=off --sm-client-disable; sleep 1; done

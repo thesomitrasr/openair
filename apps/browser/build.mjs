@@ -1,0 +1,11 @@
+// node build.mjs : makes app/ ready to run or to package. EDITION=name picks editions/name.json, the list of features that go in.
+import { build } from 'esbuild'; import { FiltersEngine } from '@ghostery/adblocker'; import { readFileSync, writeFileSync, mkdirSync, cpSync } from 'node:fs'; import { BLUR } from './src/features/privacy.mjs';
+const edition = process.env.EDITION || 'personal', features = JSON.parse(readFileSync(`editions/${edition}.json`, 'utf8')); if (!features.every(f => /^[\w-]+$/.test(f))) throw new Error('A feature has a wrong name.');
+mkdirSync('app', { recursive: true });
+const list = { name: 'edition', setup(b) { b.onResolve({ filter: /^edition$/ }, () => ({ path: 'edition', namespace: 'edition' })); b.onLoad({ filter: /.*/, namespace: 'edition' }, () => ({ resolveDir: process.cwd(), contents: features.map((f, i) => `import f${i} from './src/features/${f}.mjs';`).join('\n') + `\nexport const EDITION=${JSON.stringify(edition)},FEATURES=[${features.map((_, i) => 'f' + i)}];` })); } };
+await build({ entryPoints: ['src/main.mjs'], bundle: true, platform: 'node', format: 'cjs', target: 'node22', outfile: 'app/main.cjs', external: ['electron'], legalComments: 'eof', logLevel: 'warning', plugins: [list], define: { 'import.meta.url': 'undefined' } });
+const engine = FiltersEngine.parse(readFileSync('lists/easylist.txt', 'utf8') + '\n' + readFileSync('lists/easyprivacy.txt', 'utf8'), { enableCompression: true });
+writeFileSync('app/shield.bin', engine.serialize());
+cpSync('ui', 'app/ui', { recursive: true }); cpSync('shared/ui', 'app/ui/shared', { recursive: true }); cpSync('shared/connect/openair-app.js', 'app/control.js'); cpSync('src/preload-ui.cjs', 'app/preload-ui.cjs'); writeFileSync('app/preload-web.cjs', readFileSync('src/preload-web.cjs', 'utf8').replace('__BLUR__', () => `seed => { const BLUR = ${BLUR.toString()}; BLUR(seed); }`));
+const p = JSON.parse(readFileSync('package.json', 'utf8')); writeFileSync('app/package.json', JSON.stringify({ name: 'theopenair-browser', productName: 'TheOpenAir Browser', version: p.version, main: 'main.cjs', description: p.description, author: p.author, homepage: p.homepage }, null, 1));
+cpSync('icons/icon.png', 'app/icon.png'); console.log(`app/ is ready: the ${edition} edition, with ${features.join(', ')}`);

@@ -1,0 +1,31 @@
+{
+  "name": "openair-pdf",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@fontsource/caveat": "6.0.0",
+    "@fontsource/dancing-script": "6.0.0",
+    "@fontsource/inter": "6.0.0",
+    "@fontsource/space-grotesk": "6.0.0",
+    "@sparticuz/chromium": "158.0.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  },
+  "description": "TheOpenAir PDF by Timidlly",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/core.mjs && sh test/ui.sh edit lock sign && sh test/ui.sh desk more && node test/hub.mjs && node test/ai.mjs web",
+    "desktop": "node pack.mjs && electron build/app",
+    "windows": "node pack.mjs && electron-builder --win -c electron-builder.config.mjs && sh desktop/setup-windows.sh",
+    "linux": "node pack.mjs && electron-builder --linux -c electron-builder.config.mjs",
+    "mac": "node pack.mjs && electron-builder --mac -c electron-builder.config.mjs"
+  }
+}

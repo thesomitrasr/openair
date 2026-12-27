@@ -1,0 +1,20 @@
+{
+  "slug": "voice",
+  "name": "TheOpenAir Voice",
+  "about": "Make a copy of your own voice, and let it read any text aloud. Everything stays on your computer.",
+  "version": "0.1.0",
+  "icon": "openair/brand/openair-icon.svg",
+  "category": "Talk",
+  "url": "http://127.0.0.1:8784",
+  "mcp": { "url": "http://127.0.0.1:8784/mcp", "tokenFile": "~/.openair/voice/key" },
+  "opens": [".wav", ".mp3", ".m4a", ".ogg"],
+  "basedOn": { "name": "Chatterbox", "url": "https://github.com/resemble-ai/chatterbox", "commit": "cc812d31d4a9b05452a1b906b086f5417a4cbd4a", "license": "MIT" },
+  "tools": [
+    { "name": "list_voices", "description": "The voices this assistant may use, and the languages they speak. A new voice can only be made by the person themselves, by reading aloud in the app.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": true } },
+    { "name": "speak", "description": "Turn text into speech in one of the person's voices. It is saved as a clip, marked as made with AI. It is not sent to anyone.", "inputSchema": { "type": "object", "properties": { "text": { "type": "string", "description": "What to say, up to 2000 characters" }, "voice": { "type": "string", "description": "A name from list_voices. Leave it out if there is only one." }, "language": { "type": "string", "description": "A language code, such as en or hi. English if left out." }, "feeling": { "type": "string", "enum": ["calm", "normal", "strong"] } }, "required": ["text"] }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "list_clips", "description": "The clips made so far, newest first: what they say, the voice, and the address of the sound.", "inputSchema": { "type": "object", "properties": { "last": { "type": "integer", "minimum": 1, "maximum": 100 } } }, "annotations": { "readOnlyHint": true } },
+    { "name": "play_clip", "description": "Play a clip aloud on the person's computer. The app must be open.", "inputSchema": { "type": "object", "properties": { "clip": { "type": "string", "description": "The id from list_clips or speak" } }, "required": ["clip"] }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "save_clip", "description": "Put a clip in the shared TheOpenAir folder, so the other apps, such as Video, can use it.", "inputSchema": { "type": "object", "properties": { "clip": { "type": "string" } }, "required": ["clip"] }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "delete_clip", "description": "Delete a clip for good.", "inputSchema": { "type": "object", "properties": { "clip": { "type": "string" } }, "required": ["clip"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } }
+  ]
+}

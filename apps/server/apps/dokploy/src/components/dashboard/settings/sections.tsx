@@ -1,0 +1,44 @@
+import type { ComponentType } from "react";
+import { AiForm } from "./ai-form";
+import { ShowCertificates } from "./certificates/show-certificates";
+import { ShowRegistry } from "./cluster/registry/show-registry";
+import { ShowDestinations } from "./destination/show-destinations";
+import { ShowDnsProviders } from "./dns/show-dns-providers";
+import { ShowGitProviders } from "./git/show-git-providers";
+import { ShowNotifications } from "./notifications/show-notifications";
+import { SETTINGS_SECTION_META } from "./section-meta";
+import { BuildsSection } from "./sections/builds-section";
+import { LogsAndMetricsSection } from "./sections/logs-and-metrics-section";
+import { ProfileSection } from "./sections/profile-section";
+import { SessionsSection } from "./sections/sessions-section";
+import { UsersSection } from "./sections/users-section";
+import { WebServerSection } from "./sections/web-server-section";
+import { ShowDestinations as ShowSshKeys } from "./ssh-keys/show-ssh-keys";
+import { TagManager } from "./tags/tag-manager";
+import { ShowVaultProviders } from "./vault/show-vault-providers";
+
+export { SETTINGS_GROUPS } from "./section-meta";
+
+const SECTION_COMPONENTS: Record<string, ComponentType> = {
+	profile: ProfileSection,
+	sessions: SessionsSection,
+	users: UsersSection,
+	tags: TagManager,
+	"git-providers": ShowGitProviders,
+	registry: ShowRegistry,
+	dns: ShowDnsProviders,
+	destinations: ShowDestinations,
+	notifications: ShowNotifications,
+	ai: AiForm,
+	"logs-and-metrics": LogsAndMetricsSection,
+	secrets: ShowVaultProviders,
+	"ssh-keys": ShowSshKeys,
+	certificates: ShowCertificates,
+	server: WebServerSection,
+	deployments: BuildsSection,
+};
+
+export const SETTINGS_SECTIONS = SETTINGS_SECTION_META.map((section) => ({
+	...section,
+	component: SECTION_COMPONENTS[section.key] as ComponentType,
+}));

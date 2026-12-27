@@ -1,0 +1,20 @@
+header{display:flex;align-items:center;gap:12px;padding:18px 20px 0;max-width:920px;margin:auto}header b{font:600 20px/1.1 var(--oa-title);letter-spacing:-.02em;display:block}header small{color:var(--oa-ink2);font-size:13px}header button{flex:none}header div{margin-right:auto}
+.small{min-height:44px;padding:0 16px;font-size:15px}
+main{max-width:920px;margin:auto;padding:0 20px 60px}h1{font-size:clamp(27px,6vw,40px);margin:34px 0 16px}h2{font-size:19px;margin:0 0 8px}
+#apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:24px 0 30px}
+.app{position:relative;display:flex;align-items:center;border-radius:24px;background:var(--oa-glass);box-shadow:var(--oa-shadow);transition:transform var(--oa-spring)}@media(hover:hover){.app:hover{transform:translateY(-2px)}}.app>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;color:inherit;font:600 17px/1.25 var(--oa-title);letter-spacing:-.01em;cursor:pointer;padding:12px 0 12px 12px;text-align:left;border-radius:24px}
+.app img{width:52px;height:52px;flex:none;border-radius:16px}.app small{display:block;font:400 13px/1.35 var(--oa-font);letter-spacing:0;color:var(--oa-ink2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.app .on{display:block;font-family:var(--oa-font);letter-spacing:0;font-size:12px;color:var(--oa-text);font-weight:600;margin-top:2px}
+.more{border:0;background:none;color:var(--oa-text);font:600 13px var(--oa-font);min-height:44px;padding:0 14px;cursor:pointer;border-radius:99px}
+.card{padding:18px 20px;margin-bottom:16px}.card p{margin:0 0 10px;overflow-wrap:anywhere}.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ul,ol{list-style:none;margin:0;padding:0}#files li,#log li{display:flex;gap:10px;align-items:center;min-height:52px;border-top:1px solid var(--oa-deep)}#files span:first-child,#log span:first-child{flex:1;min-width:0;overflow-wrap:anywhere;padding:8px 0}#files small,#log small{color:var(--oa-ink2);font-size:13px;white-space:nowrap}
+dialog{border:0;color:inherit;max-width:min(440px,calc(100vw - 32px));padding:24px;background:var(--oa-surface)}dialog::backdrop{background:rgba(2,20,15,.45);backdrop-filter:blur(6px)}dialog h2{font-size:23px}label{display:block;font-weight:600;font-size:14px;color:var(--oa-ink2);margin:12px 0}label input{margin-top:6px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--oa-ink);color:var(--oa-bg);padding:12px 18px;border-radius:22px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 40px)}#toast.on{opacity:1}
+/* as the home screen of TheOpenAir OS: the bar at the top is another window, and the wallpaper shows through */
+.home body.oa{background:transparent}.home header{padding-top:8px}.home header img,.home header>div{visibility:hidden}.home ::-webkit-scrollbar{width:0}
+/* AI models */
+#ai{width:560px;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}#ai h3{font-size:16px;margin:22px 0 4px}#ai li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:60px;padding:8px 0;border-top:1px solid var(--oa-deep)}#ai li>span{flex:1;min-width:150px;overflow-wrap:anywhere;font-weight:600}#ai li small{display:block;font-weight:400;color:var(--oa-ink2);font-size:13px}#ai select{margin-top:6px}#aiapps select{margin:0;width:auto;max-width:240px;min-height:44px}#aihint{margin:0}.oa-bad{color:#B3261E;font-weight:600}@media(prefers-color-scheme:dark){.oa-bad{color:#FFB4AB}}
+@media(max-width:520px){header{flex-wrap:wrap}header div{flex:1}}
+[hidden]{display:none!important}
+dialog{box-sizing:border-box}#toast{margin:0;border:0;inset:auto auto 24px 50%}
+dialog.oa-glass{background:color-mix(in srgb,var(--oa-surface) 92%,transparent)}

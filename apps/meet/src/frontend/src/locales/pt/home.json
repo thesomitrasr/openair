@@ -1,0 +1,45 @@
+{
+  "createMeeting": "Criar uma reunião",
+  "heading": "Videoconferência Simples e Segura",
+  "intro": "Comunique-se e trabalhe com facilidade, sem comprometer sua soberania",
+  "joinInputError": "Use um link ou código de reunião. Exemplos:",
+  "joinInputExample": "URL ou código de 10 letras",
+  "joinInputLabel": "Link da reunião",
+  "joinInputSubmit": "Entrar na reunião",
+  "joinMeeting": "Entrar em uma reunião",
+  "joinMeetingTipContent": "Você pode entrar em uma reunião colando o link completo na barra de endereços do navegador.",
+  "joinMeetingTipHeading": "Você sabia?",
+  "loginToCreateMeeting": "Faça login para criar uma reunião",
+  "connectionTestLink": "Testar sua configuração",
+  "createMenu": {
+    "laterOption": "Criar uma reunião para depois",
+    "instantOption": "Iniciar uma reunião instantânea"
+  },
+  "laterMeetingDialog": {
+    "heading": "Seus dados de conexão",
+    "description": "Compartilhe essas informações com os convidados. Eles poderão entrar na reunião sem precisar se autenticar. Esta reunião é permanente e pode ser reutilizada.",
+    "permissions": "Pessoas com este link não precisam de sua permissão para entrar nesta reunião.",
+    "copy": "Copiar informações",
+    "copied": "Informações copiadas para a área de transferência",
+    "copyUrl": "Copiar o link da reunião",
+    "phone": {
+      "call": "Ligar:",
+      "pinCode": "Código:"
+    }
+  },
+  "points": {
+    "link": {
+      "title": "One link",
+      "body": "Send it to anyone. Guests need no account."
+    },
+    "yours": {
+      "title": "Your own server",
+      "body": "Calls go through your server, not a big company’s."
+    },
+    "openair": {
+      "title": "Your assistant can help",
+      "body": "Ask it to start a meeting, mute you, or read and answer the chat."
+    }
+  },
+  "joinInputShort": "Meeting code or link"
+}

@@ -1,0 +1,26 @@
+What is inside the Windows app of TheOpenAir Meet, besides our own code. December 2026.
+
+TheOpenAir Meet is based on LaSuite Meet (MIT, see LICENSE.md). It is not made or endorsed by that project.
+
+Program                     Version   License                         Source
+LiveKit server              1.14.1    Apache-2.0                      github.com/livekit/livekit (license in runtime\livekit)
+PostgreSQL                  16.16     PostgreSQL License              postgresql.org, as packed by github.com/leinelissen/embedded-postgres (MIT)
+  with ICU (Unicode License), OpenSSL (Apache-2.0), libiconv and gettext's libintl (LGPL-2.1), libxml2 and libxslt (MIT), LZ4 and Zstandard (BSD), zlib
+Python                      3.14.6    Python License                  python.org, as packed by github.com/astral-sh/python-build-standalone (license in runtime\py)
+Electron and Chromium       45.8.2    MIT, BSD and others             electronjs.org (LICENSE.electron.txt and LICENSES.chromium.html)
+Python packages                       MIT, BSD, Apache-2.0, ISC, ZPL, MPL-2.0 and LGPL-3.0
+                                      Each has its license in its .dist-info folder under runtime\py-site and runtime\agents-site.
+  psycopg (LGPL-3.0) and the LGPL libraries above are separate files that you can replace with your own build.
+Remix Icon                            Remix Icon License 1.0          remixicon.com
+
+PyAV, FFmpeg, x264 and x265 are not in it: see openair\desktop\no_av.py.
+PostgreSQL is Copyright (c) 1996-2026, The PostgreSQL Global Development Group, and Portions Copyright (c) 1994, The Regents of the
+University of California. Permission to use, copy, modify, and distribute this software and its documentation for any purpose, without fee,
+and without a written agreement is hereby granted, provided that the above copyright notice and this paragraph and the following two
+paragraphs appear in all copies.
+IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+INCLUDING LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED
+OF THE POSSIBILITY OF SUCH DAMAGE.
+THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO
+OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.

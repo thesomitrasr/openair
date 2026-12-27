@@ -1,0 +1,16 @@
+{
+ "name": "theopenair-pdf",
+ "productName": "TheOpenAir PDF",
+ "desktopName": "theopenair-pdf.desktop",
+ "version": "0.3.0",
+ "description": "Open, change, fill in and sign PDF files on your own device.",
+ "author": {
+  "name": "Timidlly",
+  "email": "sayhello@timidlly.com"
+ },
+ "homepage": "https://timidlly.com",
+ "license": "UNLICENSED",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

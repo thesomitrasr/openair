@@ -1,0 +1,628 @@
+{
+ "slug": "draw",
+ "name": "TheOpenAir Draw",
+ "about": "Draw logos, posters and pictures on your own device.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8777,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".gdd",
+  ".graphite",
+  ".svg",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp"
+ ],
+ "basedOn": {
+  "name": "Graphite",
+  "url": "https://github.com/GraphiteEditor/Graphite",
+  "commit": "51449e5",
+  "license": "MIT OR Apache-2.0"
+ },
+ "tools": [
+  {
+   "name": "new_drawing",
+   "description": "Start a new drawing. Give width and height in pixels for a page of that size (1080 x 1080 suits a social post, 794 x 1123 is A4), or leave both out for an endless canvas.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number"
+     },
+     "height": {
+      "type": "number"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "get_state",
+   "description": "The open drawing: its size, and every layer from the top down with its id, name, kind, place and size, and which are selected.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "list_fonts",
+   "description": "The fonts you can use in add_text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_file",
+   "description": "Open a file from the shared TheOpenAir folder: a saved drawing (.gdd or .graphite), or an SVG, PNG, JPG or WebP picture as a new drawing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Put a picture (SVG, PNG, JPG or WebP) from the shared TheOpenAir folder into the open drawing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_shape",
+   "description": "Add a shape. x and y are its top left corner on the page. Colors look like #019961, or none.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string",
+      "enum": [
+       "rectangle",
+       "ellipse",
+       "triangle",
+       "star",
+       "polygon",
+       "line",
+       "arrow",
+       "heart"
+      ]
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "width": {
+      "type": "number"
+     },
+     "height": {
+      "type": "number"
+     },
+     "fill": {
+      "type": "string"
+     },
+     "stroke": {
+      "type": "string"
+     },
+     "stroke_width": {
+      "type": "number"
+     },
+     "corners": {
+      "type": "number",
+      "description": "Round corners of a rectangle, in pixels"
+     },
+     "sides": {
+      "type": "number",
+      "description": "Sides of a polygon, or points of a star"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "shape",
+     "x",
+     "y",
+     "width",
+     "height"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_path",
+   "description": "Draw any shape with SVG path data, such as \"M10 10 C 20 40, 60 40, 90 10 Z\", in page pixels.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "d": {
+      "type": "string"
+     },
+     "fill": {
+      "type": "string"
+     },
+     "stroke": {
+      "type": "string"
+     },
+     "stroke_width": {
+      "type": "number"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "d"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_svg",
+   "description": "Add a whole SVG drawing you wrote, with gradients and many shapes. It lands as a group of layers that can still be changed.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "svg": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "svg"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_text",
+   "description": "Add words. They stay editable. x and y are the top left corner. Hindi works with Poppins, Hind, Noto Sans Devanagari or Tiro Devanagari Hindi.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "size": {
+      "type": "number"
+     },
+     "font": {
+      "type": "string"
+     },
+     "bold": {
+      "type": "boolean"
+     },
+     "color": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "x",
+     "y"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_style",
+   "description": "Change the fill, the outline or how see-through layers are (opacity 0 to 100).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Layer ids from get_state"
+     },
+     "fill": {
+      "type": "string"
+     },
+     "stroke": {
+      "type": "string"
+     },
+     "stroke_width": {
+      "type": "number"
+     },
+     "opacity": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "place",
+   "description": "Move, resize or turn layers. Leave out what should stay. With only a width or only a height, the shape keeps its proportions.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "width": {
+      "type": "number"
+     },
+     "height": {
+      "type": "number"
+     },
+     "rotate": {
+      "type": "number",
+      "description": "Degrees, clockwise"
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "select",
+   "description": "Select layers, or nothing with an empty list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "rename_layer",
+   "description": "Give a layer another name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "layer",
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "hide_or_show",
+   "description": "Hide the layers that show, and show the ones that are hidden.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "order",
+   "description": "Bring layers to the front or the back, or one step up or down.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "front",
+       "back",
+       "up",
+       "down"
+      ]
+     }
+    },
+    "required": [
+     "layers",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "align",
+   "description": "Line layers up with each other.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right",
+       "top",
+       "middle",
+       "bottom"
+      ]
+     }
+    },
+    "required": [
+     "layers",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "group",
+   "description": "Put layers into one group.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "duplicate",
+   "description": "Copy layers.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_layers",
+   "description": "Take layers out of the drawing. undo brings them back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "layers"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last change.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the change again that undo took back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "fit_view",
+   "description": "Show the whole drawing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "export",
+   "description": "Save the drawing as a picture in the shared TheOpenAir folder. scale 2 makes PNG, JPG and WebP twice as large.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "png",
+       "jpg",
+       "webp",
+       "svg",
+       "pdf"
+      ]
+     },
+     "scale": {
+      "type": "number"
+     },
+     "only_selected": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "format"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

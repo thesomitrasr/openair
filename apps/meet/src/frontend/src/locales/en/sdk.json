@@ -1,0 +1,23 @@
+{
+  "createMeeting": {
+    "createButton": "Create",
+    "joinButton": "Join with {{app}}",
+    "copyLinkTooltip": "Copy link",
+    "copyInfoTooltip": "Copy information",
+    "resetLabel": "Reset",
+    "participantLimit": "Up to 150 participants.",
+    "popupBlocked": "Popup was blocked. Please allow popups for this site.",
+    "settingsTooltip": "Meeting settings",
+    "phone": {
+      "call": "Call:",
+      "pinCode": "Code:"
+    }
+  },
+  "roomSettings": {
+    "title": "Meeting settings",
+    "description": "Configure the meeting {{roomSlug}}.",
+    "notAllowed": "You don't have permission to modify this meeting's settings.",
+    "error": "Unable to load meeting settings.",
+    "closeButton": "Close"
+  }
+}

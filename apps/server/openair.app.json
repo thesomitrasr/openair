@@ -1,0 +1,2191 @@
+{
+ "slug": "server",
+ "name": "TheOpenAir Server",
+ "about": "Put your websites, apps and databases online on your own server.",
+ "version": "0.1.0",
+ "icon": "apps/dokploy/public/openair/openair-icon.svg",
+ "category": "Servers",
+ "url": "http://127.0.0.1:8782",
+ "opens": [],
+ "tools": [
+  {
+   "name": "organization-active",
+   "description": "Get the organization this connection works in",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "project-all",
+   "description": "List projects with their environments and services. Start here to find ids",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "project-one",
+   "description": "Get a project",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "projectId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "project-create",
+   "description": "Create a project. It comes with a production environment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "environment-byProjectId",
+   "description": "List a project's environments",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "environment-create",
+   "description": "Create an environment in a project",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "name",
+     "projectId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "server-all",
+   "description": "List remote servers. Services without a serverId run on TheOpenAir Server",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-create",
+   "description": "Create an application. Set its source and build type before deploying it",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "github",
+       "docker",
+       "git",
+       "gitlab",
+       "bitbucket",
+       "gitea",
+       "azure-devops",
+       "drop"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "environmentId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-one",
+   "description": "Get an application's configuration",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-update",
+   "description": "Change an application. To run a Docker image set sourceType to docker and dockerImage",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "memoryReservation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "memoryLimit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "cpuReservation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "cpuLimit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "command": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "args": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "github",
+       "docker",
+       "git",
+       "gitlab",
+       "bitbucket",
+       "gitea",
+       "azure-devops",
+       "drop"
+      ]
+     },
+     "autoDeploy": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "dockerImage": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "replicas": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-saveGithubProvider",
+   "description": "Deploy an application from a connected GitHub repository",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string"
+     },
+     "repository": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "buildPath": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "githubId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "branch": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+     },
+     "triggerType": {
+      "default": "push",
+      "type": "string",
+      "enum": [
+       "push",
+       "tag"
+      ]
+     },
+     "enableSubmodules": {
+      "type": "boolean"
+     },
+     "watchPaths": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "triggerTags": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "applicationId",
+     "repository",
+     "owner",
+     "buildPath",
+     "githubId",
+     "branch",
+     "triggerType"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-saveGitProvider",
+   "description": "Deploy an application from any Git URL",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string"
+     },
+     "customGitBuildPath": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "customGitUrl": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "watchPaths": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "enableSubmodules": {
+      "type": "boolean"
+     },
+     "customGitBranch": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+     },
+     "customGitSSHKeyId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "applicationId",
+     "customGitBuildPath",
+     "customGitUrl",
+     "watchPaths",
+     "customGitBranch"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-saveBuildType",
+   "description": "Set how an application is built",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string"
+     },
+     "buildType": {
+      "type": "string",
+      "enum": [
+       "dockerfile",
+       "heroku_buildpacks",
+       "paketo_buildpacks",
+       "nixpacks",
+       "static",
+       "railpack"
+      ]
+     },
+     "dockerfile": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "dockerContextPath": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "dockerBuildStage": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "herokuVersion": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "railpackVersion": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "publishDirectory": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "isStaticSpa": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "applicationId",
+     "buildType",
+     "dockerfile",
+     "dockerContextPath",
+     "dockerBuildStage",
+     "herokuVersion",
+     "railpackVersion"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-setEnvironment",
+   "description": "Add, change or remove an application's environment variables. Others are kept. Redeploy to apply",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "set": {
+      "default": {},
+      "description": "Variables to add or change",
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[A-Za-z_][\\w.-]*$"
+      },
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "unset": {
+      "default": [],
+      "description": "Variable names to remove",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-deploy",
+   "description": "Deploy an application. Returns before it ends: follow it with deployment-allByType",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-redeploy",
+   "description": "Rebuild an application without fetching its source again",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-start",
+   "description": "Start an application",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "application-stop",
+   "description": "Stop an application",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  },
+  {
+   "name": "application-readLogs",
+   "description": "Read an application's runtime logs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tail": {
+      "default": 100,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "since": {
+      "default": "all",
+      "type": "string",
+      "pattern": "^(all|\\d+[smhd])$"
+     },
+     "search": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9 ._-]{0,500}$"
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-create",
+   "description": "Create a Docker Compose service. Use sourceType raw with composeFile for inline content",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "composeType": {
+      "type": "string",
+      "enum": [
+       "docker-compose",
+       "stack"
+      ]
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "composeFile": {
+      "type": "string"
+     },
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "git",
+       "github",
+       "gitlab",
+       "bitbucket",
+       "gitea",
+       "azure-devops",
+       "raw"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "environmentId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-one",
+   "description": "Get a Compose service's configuration",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-update",
+   "description": "Change a Compose service",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "composeFile": {
+      "type": "string"
+     },
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "git",
+       "github",
+       "gitlab",
+       "bitbucket",
+       "gitea",
+       "azure-devops",
+       "raw"
+      ]
+     },
+     "repository": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "owner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "branch": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "autoDeploy": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "customGitUrl": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "customGitBranch": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "composePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9._@+][a-zA-Z0-9._@+/-]*$"
+     },
+     "githubId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-setEnvironment",
+   "description": "Add, change or remove a Compose service's environment variables. Others are kept. Redeploy to apply",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "set": {
+      "default": {},
+      "description": "Variables to add or change",
+      "type": "object",
+      "propertyNames": {
+       "type": "string",
+       "pattern": "^[A-Za-z_][\\w.-]*$"
+      },
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "unset": {
+      "default": [],
+      "description": "Variable names to remove",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-deploy",
+   "description": "Deploy a Compose service. Returns before it ends: follow it with deployment-allByType",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-redeploy",
+   "description": "Redeploy a Compose service without fetching its source again",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-start",
+   "description": "Start a Compose service",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-stop",
+   "description": "Stop a Compose service",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  },
+  {
+   "name": "docker-getContainersByAppNameMatch",
+   "description": "List a Compose service's containers by its appName, to get a containerId for compose-readLogs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appType": {
+      "type": "string",
+      "enum": [
+       "stack",
+       "docker-compose"
+      ]
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9.\\-_]+$"
+     },
+     "serverId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appName"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-readLogs",
+   "description": "Read the runtime logs of one container of a Compose service",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "containerId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9.\\-_]+$"
+     },
+     "tail": {
+      "default": 100,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "since": {
+      "default": "all",
+      "type": "string",
+      "pattern": "^(all|\\d+[smhd])$"
+     },
+     "search": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9 ._-]{0,500}$"
+     }
+    },
+    "required": [
+     "composeId",
+     "containerId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "template-search",
+   "description": "Search ready-made apps to create with compose-deployTemplate",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name, tag or description"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "compose-deployTemplate",
+   "description": "Create a Compose service from a template. Deploy it afterwards with compose-deploy",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "environmentId": {
+      "type": "string"
+     },
+     "serverId": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "environmentId",
+     "id"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "postgres-create",
+   "description": "Create a PostgreSQL database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "databaseName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databaseUser": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databasePassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "dockerImage": {
+      "default": "postgres:18",
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "databaseName",
+     "databaseUser",
+     "databasePassword",
+     "environmentId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "mysql-create",
+   "description": "Create a MySQL database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "dockerImage": {
+      "default": "mysql:8",
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "databaseName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databaseUser": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databasePassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "databaseRootPassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "environmentId",
+     "databaseName",
+     "databaseUser",
+     "databasePassword"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "mariadb-create",
+   "description": "Create a MariaDB database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "dockerImage": {
+      "default": "mariadb:6",
+      "type": "string"
+     },
+     "databaseRootPassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "databaseName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databaseUser": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databasePassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "environmentId",
+     "databaseName",
+     "databaseUser",
+     "databasePassword"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "mongo-create",
+   "description": "Create a MongoDB database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "dockerImage": {
+      "default": "mongo:15",
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "databaseUser": {
+      "type": "string",
+      "minLength": 1
+     },
+     "databasePassword": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "replicaSets": {
+      "anyOf": [
+       {
+        "default": false,
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "environmentId",
+     "databaseUser",
+     "databasePassword"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redis-create",
+   "description": "Create a Redis database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z0-9._-]+$"
+     },
+     "databasePassword": {
+      "type": "string"
+     },
+     "dockerImage": {
+      "default": "redis:8",
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serverId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "databasePassword",
+     "environmentId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "database-one",
+   "description": "Get a database's configuration",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "postgres",
+       "mysql",
+       "mariadb",
+       "mongo",
+       "redis"
+      ]
+     },
+     "databaseId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type",
+     "databaseId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "database-deploy",
+   "description": "Deploy a database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "postgres",
+       "mysql",
+       "mariadb",
+       "mongo",
+       "redis"
+      ]
+     },
+     "databaseId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type",
+     "databaseId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "database-start",
+   "description": "Start a database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "postgres",
+       "mysql",
+       "mariadb",
+       "mongo",
+       "redis"
+      ]
+     },
+     "databaseId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type",
+     "databaseId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "database-stop",
+   "description": "Stop a database",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "postgres",
+       "mysql",
+       "mariadb",
+       "mongo",
+       "redis"
+      ]
+     },
+     "databaseId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type",
+     "databaseId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  },
+  {
+   "name": "database-readLogs",
+   "description": "Read a database's logs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "postgres",
+       "mysql",
+       "mariadb",
+       "mongo",
+       "redis"
+      ]
+     },
+     "databaseId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tail": {
+      "default": 100,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     }
+    },
+    "required": [
+     "type",
+     "databaseId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-byApplicationId",
+   "description": "List an application's domains",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "applicationId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "applicationId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-byComposeId",
+   "description": "List a Compose service's domains",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "composeId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "composeId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-generateDomain",
+   "description": "Suggest a free test domain. It is not saved: pass it to domain-create",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "appName": {
+      "type": "string"
+     },
+     "serverId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "appName"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-create",
+   "description": "Add a domain to an application or to a Compose service (with its serviceName)",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "host": {
+      "type": "string",
+      "minLength": 1
+     },
+     "path": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(\\/[^`\\s$]*)?$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "port": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 65535
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "customEntrypoint": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "https": {
+      "type": "boolean"
+     },
+     "applicationId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "certificateType": {
+      "type": "string",
+      "enum": [
+       "letsencrypt",
+       "none",
+       "custom"
+      ]
+     },
+     "customCertResolver": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "composeId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serviceName": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "domainType": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "compose",
+         "application",
+         "preview"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "previewDeploymentId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "internalPath": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^(\\/[^`\\s$]*)?$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "stripPath": {
+      "type": "boolean"
+     },
+     "middlewares": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "forwardAuthEnabled": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "host"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-update",
+   "description": "Change a domain",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "host": {
+      "type": "string",
+      "minLength": 1
+     },
+     "path": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(\\/[^`\\s$]*)?$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "port": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 65535
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "customEntrypoint": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "https": {
+      "type": "boolean"
+     },
+     "certificateType": {
+      "type": "string",
+      "enum": [
+       "letsencrypt",
+       "none",
+       "custom"
+      ]
+     },
+     "customCertResolver": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "serviceName": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "domainType": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "compose",
+         "application",
+         "preview"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "internalPath": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^(\\/[^`\\s$]*)?$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "stripPath": {
+      "type": "boolean"
+     },
+     "middlewares": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "forwardAuthEnabled": {
+      "type": "boolean"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "domainId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "host",
+     "domainId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "domain-delete",
+   "description": "Delete a domain",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "domainId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "domainId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  },
+  {
+   "name": "deployment-allByType",
+   "description": "List the deployments of a service, newest first, with their status",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "application",
+       "compose",
+       "server",
+       "schedule",
+       "previewDeployment",
+       "backup",
+       "volumeBackup"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "deployment-readLogs",
+   "description": "Read a deployment's build log",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "deploymentId": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tail": {
+      "default": 100,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     }
+    },
+    "required": [
+     "deploymentId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "github-githubProviders",
+   "description": "List connected GitHub accounts",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "github-getGithubRepositories",
+   "description": "List a connected GitHub account's repositories",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "githubId": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "githubId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "github-getGithubBranches",
+   "description": "List a GitHub repository's branches",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "repo": {
+      "type": "string",
+      "minLength": 1
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 1
+     },
+     "githubId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "repo",
+     "owner"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

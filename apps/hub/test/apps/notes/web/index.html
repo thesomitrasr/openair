@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>TheOpenAir Notes</title>
+<main style="font:16px system-ui;padding:20px"><h1>Notes</h1><label>Note <input id=n></label> <label>PIN <input id=pin name=pin type=password value=4321></label> <label>Size <select id=s><option>Small<option>Large</select></label> <button id=b>Add</button><ul id=l></ul><div style="height:2000px"></div><button>Far down</button></main>
+<script src=/openair-app.js></script><script>
+b.onclick=()=>{const i=document.createElement('li');i.textContent=n.value+' '+s.value;l.append(i)};window.touches=0;document.body.addEventListener('click',e=>{if(e.isTrusted)touches++});
+OpenAir.connect('notes',{save_note:async({text,name})=>'Saved '+await OpenAir.save(name||'note.txt',new Blob([text]))});</script>

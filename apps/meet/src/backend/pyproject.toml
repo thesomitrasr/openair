@@ -1,0 +1,162 @@
+#
+# Meet package
+#
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "meet"
+version = "1.42.0"
+authors = [{ "name" = "DINUM", "email" = "dev@mail.numerique.gouv.fr" }]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Django",
+    "Framework :: Django :: 6",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+]
+description = "A simple video and phone conferencing tool, powered by LiveKit"
+keywords = ["Django", "Contacts", "Templates", "RBAC"]
+license = "MIT"
+requires-python = ">=3.15"
+dependencies = [
+    "boto3==1.43.118",
+    "Brotli==1.2.1",
+    "brevo-python==1.2.0",
+    "celery[redis]==5.6.3",
+    "dj-database-url==3.1.2",
+    "django-configurations==2.5.1",
+    "django-cors-headers==4.9.0",
+    "django-countries==9.1.0",
+    "django-filter==26.2",
+    "django-lasuite[all]==1.4.0",
+    "django-parler==2.4",
+    "redis==5.2.1",
+    "django-redis==7.0.0",
+    "django-storages[s3]==1.14.6",
+    "django-timezone-field>=5.1",
+    "django-pydantic-field==0.5.6",
+    "django==6.1.4",
+    "djangorestframework==3.18.3",
+    "drf_spectacular==0.30.0",
+    "dockerflow==2026.3.4",
+    "easy_thumbnails==2.10.1",
+    "factory_boy==3.3.3",
+    "gunicorn==26.2.0",
+    "jsonschema==4.26.0",
+    "markdown==3.11.2",
+    "menshen-client==0.5.0",
+    "nested-multipart-parser==1.6.0",
+    "posthog==7.75.11",
+    "psycopg[binary,pool]==3.3.6",
+    "pydantic==2.14.1",
+    "PyJWT==2.15.1",
+    "python-frontmatter==1.3.0",
+    "python-magic==0.4.27",
+    "requests==2.34.2",
+    "sentry-sdk==2.73.0",
+    "whitenoise==6.12.0",
+    "mozilla-django-oidc==5.0.2",
+    "livekit-api==1.2.2",
+    "aiohttp==3.14.5",
+    "urllib3==2.8.0",
+    "phonenumbers==9.0.41",
+    "cryptography==50.0.2", # CVE-2026-69247
+    "pillow==13.0.0", # CVE-2026-112403
+]
+
+[project.urls]
+"Bug Tracker" = "https://github.com/suitenumerique/meet/issues/new"
+"Changelog" = "https://github.com/suitenumerique/meet/blob/main/CHANGELOG.md"
+"Homepage" = "https://github.com/suitenumerique/meet"
+"Repository" = "https://github.com/suitenumerique/meet"
+
+[dependency-groups]
+dev = [
+    "django-extensions==4.1",
+    "drf-spectacular-sidecar==2026.10.1",
+    "freezegun==1.5.5",
+    "httpx2-pytest==2.0.0",
+    "ipdb==0.13.13",
+    "ipython==9.17.1",
+    "pyfakefs==6.2.0",
+    "pylint-django==2.8.0",
+    "pylint==4.1.3",
+    "pytest-cov==7.1.0",
+    "pytest-django==4.14.0",
+    "pytest==9.1.1",
+    "pytest-icdiff==0.9",
+    "pytest-xdist==3.8.0",
+    "responses==0.26.3",
+    "ruff==0.17.2",
+    "types-requests==2.33.0.20261006",
+]
+
+[tool.uv.build-backend]
+module-name = [
+    "core",
+    "demo",
+    "meet"
+]
+module-root = ""
+source-exclude = [
+    "**/tests/**",
+    "**/test_*.py",
+    "**/tests.py",
+]
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".venv",
+    "build",
+    "venv",
+    "__pycache__",
+    "*/migrations/*",
+]
+line-length = 88
+
+
+[tool.ruff.lint]
+select = [
+    "B", # flake8-bugbear
+    "BLE", # flake8-blind-except
+    "C4", # flake8-comprehensions
+    "DJ", # flake8-django
+    "I", # isort
+    "PLC", # pylint-convention
+    "PLE", # pylint-error
+    "PLR", # pylint-refactoring
+    "PLW", # pylint-warning
+    "RUF100", # Ruff unused-noqa
+    "RUF200", # Ruff check pyproject.toml
+    "S", # flake8-bandit
+    "SLF", # flake8-self
+    "T20", # flake8-print
+    "UP", # pyupgrade
+]
+ignore= ["DJ001", "PLR2004"]
+
+[tool.ruff.lint.isort]
+section-order = ["future","standard-library","django","third-party","meet","first-party","local-folder"]
+sections = { meet=["core"], django=["django"] }
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S", "SLF"]
+
+[tool.pytest.ini_options]
+addopts = [
+    "-v",
+    "--cov-report",
+    "term-missing",
+    # Allow test files to have the same name in different directories.
+    "--import-mode=importlib",
+]
+python_files = [
+    "test_*.py",
+    "tests.py",
+]

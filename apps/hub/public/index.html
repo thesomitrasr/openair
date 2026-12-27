@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheOpenAir</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
+<link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="openair.css"><link rel="stylesheet" href="hub.css">
+</head>
+<body class="oa">
+<header>
+  <img src="openair.svg" alt="" width="44" height="44"><div><b>TheOpenAir</b><small>by Timidlly</small></div>
+  <button class="oa-btn quiet small" id="aib">AI models</button><button class="oa-btn quiet small" id="connect">Connect my AI</button>
+</header>
+<main>
+  <h1>What do you want to do?</h1>
+  <input class="oa-field" id="find" type="search" placeholder="Find an app or a file" autocomplete="off" aria-label="Find an app or a file">
+  <section aria-label="Apps"><div id="apps"></div><p id="none" class="oa-muted" hidden></p></section>
+  <section class="oa-glass card" id="filesbox"><h2>Files</h2><p class="oa-muted" id="folder"></p><ul id="files"></ul></section>
+  <section class="oa-glass card" id="work" hidden><div class="head"><h2>What your AI did</h2><button class="oa-btn small" id="stop">Stop</button></div><ol id="log"></ol></section>
+</main>
+<dialog id="key" class="oa-glass"><h2>Connect my AI</h2>
+  <p>Give these two to your OpenAir assistant or to another AI agent that speaks MCP. It can then use the apps for you.</p>
+  <label>Address<input class="oa-field" id="url" readonly></label>
+  <label>Key<input class="oa-field" id="secret" type="password" readonly autocomplete="off"></label>
+  <p class="oa-muted">Whoever has the key can use your TheOpenAir apps on this computer. Share it only with your own AI.</p>
+  <div class="row"><button class="oa-btn" id="copy">Copy both</button><button class="oa-btn quiet" id="close">Close</button></div></dialog>
+<dialog id="ai" class="oa-glass"><h2>AI models</h2>
+  <p class="oa-muted" id="aihow"></p><ul id="ailist"></ul>
+  <form id="aiform" hidden><label>What kind<select class="oa-field" name="kind"></select></label><p class="oa-muted" id="aihint"></p>
+    <label data-f="base">Address<input class="oa-field" name="base" type="url" autocomplete="off" spellcheck="false"></label>
+    <label data-f="key"><span>Key</span><input class="oa-field" name="key" type="password" autocomplete="off"></label>
+    <label data-f="model">Model<input class="oa-field" name="model" list="ainames" autocomplete="off" spellcheck="false"></label><datalist id="ainames"></datalist>
+    <p class="oa-bad" id="aierr" role="alert" hidden></p><div class="row"><button class="oa-btn">Add</button><button class="oa-btn quiet" type="button" id="aicancel">Cancel</button></div></form>
+  <div class="row" id="airow"><button class="oa-btn" id="ainew">Add a model</button><button class="oa-btn quiet" id="aiclose">Close</button></div>
+  <section id="aiapps" hidden><h3>For each app</h3><ul></ul></section></dialog>
+<dialog id="info" class="oa-glass"><h2></h2><p id="what"></p><p id="based" class="oa-muted"></p><div class="row"><button class="oa-btn" id="go">Open</button><button class="oa-btn quiet" id="done">Close</button></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="hub.js"></script>
+</body></html>

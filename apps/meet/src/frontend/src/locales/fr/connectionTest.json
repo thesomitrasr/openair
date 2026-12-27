@@ -1,0 +1,73 @@
+{
+  "title": "Tester votre configuration",
+  "runTest": "Lancer le test",
+  "runAgain": "Relancer",
+  "cancel": "Annuler",
+  "detailsFor": "Détails de l'étape {{step}}",
+  "downloadReport": "Télécharger le rapport",
+  "homeLink": "Tester votre configuration",
+  "progress": "{{done}}/{{total}}",
+  "progressLabel": "Progression du test de connexion",
+  "groups": {
+    "local": "Navigateur et périphériques",
+    "network": "Connexion au serveur"
+  },
+  "steps": {
+    "browser": "Navigateur",
+    "microphone": "Microphone",
+    "camera": "Caméra",
+    "devices": "Périphériques médias",
+    "websocket": "WebSocket",
+    "webrtc": "WebRTC",
+    "turn": "TURN",
+    "reconnect": "Reconnexion",
+    "selectedCandidate": "Route sélectionnée",
+    "publishAudio": "Publication audio",
+    "publishVideo": "Publication vidéo"
+  },
+  "status": {
+    "pending": "En attente",
+    "running": "En cours…",
+    "success": "Réussi",
+    "warning": "Non optimal",
+    "failed": "Échec",
+    "skipped": "Ignoré"
+  },
+  "counts": {
+    "passed": "réussis",
+    "warnings": "non optimaux",
+    "failed": "en échec",
+    "skipped": "ignorés"
+  },
+  "summary": {
+    "idle": "Prêt à tester",
+    "idleHint": "Le test dure environ une minute. Votre caméra et votre microphone ne sont utilisés que pendant le test.",
+    "running": "Test en cours…",
+    "runningHint": "Gardez cette page ouverte jusqu'à la fin des vérifications.",
+    "passed": "Tout fonctionne",
+    "passedHint": "Votre navigateur, vos périphériques et votre réseau sont prêts pour une réunion.",
+    "partial": "Test partiel",
+    "partialHint": "Certaines vérifications ont été ignorées. Autorisez l'accès à votre caméra et à votre microphone pour les tester.",
+    "warning": "Connexion non optimale",
+    "warningHint": "Vous pouvez participer à vos réunions, mais la qualité de l'image et du son risque d'être réduite à cause des réglages de votre réseau. Votre service informatique peut améliorer la situation.",
+    "warningDocLink": "Prérequis réseau à transmettre à votre service informatique",
+    "warningDocLinkAriaLabel": "Ouvrir les prérequis réseau à transmettre à votre service informatique - ouvre dans une nouvelle fenêtre",
+    "failed_one": "{{count}} vérification en échec",
+    "failed_other": "{{count}} vérifications en échec",
+    "failedHint": "Ouvrez les vérifications en échec pour voir le détail, puis transmettez le rapport à votre service informatique."
+  },
+  "results": {
+    "complete": "Vérification terminée : {{results}}.",
+    "passed_one": "{{count}} réussie",
+    "passed_other": "{{count}} réussies",
+    "warnings_one": "{{count}} non optimale",
+    "warnings_other": "{{count}} non optimales",
+    "skipped_one": "{{count}} ignorée",
+    "skipped_other": "{{count}} ignorées",
+    "failed_one": "{{count}} en échec ({{steps}})",
+    "failed_other": "{{count}} en échec ({{steps}})"
+  },
+  "help": {
+    "firewall": "En cas d'échec des tests réseau, vérifiez vos permissions navigateur et les règles de filtrage réseau (WebRTC, WebSocket, TURN) auprès de votre service informatique."
+  }
+}

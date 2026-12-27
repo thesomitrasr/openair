@@ -30,7 +30,7 @@ Two apps come from the same code. **OpenAir Test** runs tasks straight through a
 | `tools/` | Fetches Google's SDK parts and builds the app without Gradle. |
 | `download/` | The app to install. |
 | `docs/DESIGN.md` | How it all works and why. |
-| `AGENTS.md` | What an AI agent has to know before it changes the code. |
+| `CODE.md` | What to know before you change the code. |
 
 ## Test and build
 
@@ -66,4 +66,4 @@ There is no OpenAir server and no tracking. What a task needs from the screen go
 
 ## Licences
 
-The code belongs to Timidlly. No open source licence has been chosen for it. The parts that others wrote or inspired, with their licences, are in `THIRD_PARTY_NOTICES.txt`, and those notices have to stay.
+The code is under the MIT License, see [LICENSE](LICENSE). The parts that others wrote or inspired, with their licences, are in `THIRD_PARTY_NOTICES.txt`, and those notices have to stay. The OpenAir and Timidlly names and logos are not covered by it.

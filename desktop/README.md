@@ -81,7 +81,7 @@ It needs Rust 1.95 or newer and Python 3.11 or newer. On Linux with X11 it also 
 | `design/` | Colors, logo and the icon script |
 | `tests/` | The brain's tests; each app keeps its own beside its code |
 
-More to read: [the guide](docs/GUIDE.md) (commands, models, privacy, safety), [AGENTS.md](AGENTS.md) for AI agents and anyone changing the code, [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+More to read: [the guide](docs/GUIDE.md) (commands, models, privacy, safety), [CODE.md](CODE.md) for anyone changing the code, [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ### Voice that stays on your Mac
 

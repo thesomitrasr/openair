@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+
+// The engine is Mozilla's GeckoView, unchanged. Newest: https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/maven-metadata.xml
+def gecko = project.findProperty('gecko') ?: '162.+'
+
+android {
+    namespace 'com.timidlly.openair.browser'
+    compileSdk { version = release(37) { minorApiLevel = 2 } } // GeckoView 162 asks for 37.2. What the app is made for stays targetSdk.
+    defaultConfig { applicationId 'com.timidlly.openair.browser'; minSdk 28; targetSdk 36; versionCode 2; versionName '0.2.0' }
+    signingConfigs {
+        // Test builds only. The key is not in this repository: put yours at app/test-only.keystore.
+        testing { storeFile file('test-only.keystore'); storePassword System.getenv('OPENAIR_TEST_KEY_PASSWORD') ?: 'openair-test'; keyAlias 'test'; keyPassword System.getenv('OPENAIR_TEST_KEY_PASSWORD') ?: 'openair-test' }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.test'; versionNameSuffix '-test'; debuggable false; if (file('test-only.keystore').exists()) signingConfig signingConfigs.testing }
+        release { minifyEnabled false }
+    }
+    flavorDimensions 'edition'
+    productFlavors { personal { dimension 'edition' } } // a company edition gets its own flavour and folder, app/src/company
+    splits { abi { enable true; reset(); include 'arm64-v8a', 'armeabi-v7a', 'x86_64'; universalApk false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging { jniLibs { useLegacyPackaging true }; dex { useLegacyPackaging true } } // smaller file to download
+    lint { abortOnError false }
+}
+dependencies { implementation "org.mozilla.geckoview:geckoview:$gecko" }

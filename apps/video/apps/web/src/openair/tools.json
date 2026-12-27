@@ -1,0 +1,21 @@
+[
+ {"name":"get_project","description":"The open video: its size, length, and every clip with its number, start, length and track. Times are in seconds.","ro":true},
+ {"name":"list_projects","description":"The saved videos.","ro":true},
+ {"name":"new_project","description":"Start a new video.","p":{"name":{"type":"string"},"shape":{"type":"string","enum":["wide","tall","square"],"description":"wide for YouTube, tall for Reels and Shorts, square for posts"}}},
+ {"name":"open_project","description":"Open a saved video by its name.","p":{"name":{"type":"string"}},"r":["name"]},
+ {"name":"add_media","description":"Add videos, pictures or songs from the TheOpenAir folder. Videos and pictures go one after another at the end; a song starts at 0 unless you give start.","p":{"files":{"type":"array","items":{"type":"string"}},"start":{"type":"number"},"on_timeline":{"type":"boolean","description":"false only puts them in the Media list"}},"r":["files"]},
+ {"name":"add_text","description":"Put words on the video.","p":{"text":{"type":"string"},"start":{"type":"number"},"length":{"type":"number"},"size":{"type":"number","description":"15 is normal"},"color":{"type":"string","description":"Such as #ffffff"},"place":{"type":"string","enum":["top","middle","bottom"]}},"r":["text"]},
+ {"name":"add_subtitles","description":"Add subtitles from an .srt or .ass file in the TheOpenAir folder.","p":{"file":{"type":"string"}},"r":["file"]},
+ {"name":"split","description":"Cut a clip in two at a time. Without a clip number it cuts everything there.","p":{"at":{"type":"number"},"clip":{"type":"number"}},"r":["at"]},
+ {"name":"delete_clip","description":"Take a clip off the video. Undo brings it back.","p":{"clip":{"type":"number"},"close_gap":{"type":"boolean","description":"Move the later clips on that track back to fill the space"}},"r":["clip"]},
+ {"name":"trim_clip","description":"Keep only a part of a clip: cut some seconds off its start, its end, or both.","p":{"clip":{"type":"number"},"cut_start":{"type":"number"},"cut_end":{"type":"number"}},"r":["clip"]},
+ {"name":"move_clip","description":"Move a clip to another start time.","p":{"clip":{"type":"number"},"start":{"type":"number"}},"r":["clip","start"]},
+ {"name":"change_clip","description":"Change a clip: sound, see-through, size, place, turn, or its words.","p":{"clip":{"type":"number"},"volume":{"type":"number","description":"Percent, 100 is normal, 0 is silent"},"opacity":{"type":"number","description":"0 to 100"},"size":{"type":"number","description":"Percent, 100 is normal"},"x":{"type":"number","description":"Pixels right of the middle"},"y":{"type":"number","description":"Pixels below the middle"},"turn":{"type":"number","description":"Degrees"},"text":{"type":"string"},"color":{"type":"string"}},"r":["clip"]},
+ {"name":"set_shape","description":"Change the shape of the video.","p":{"shape":{"type":"string","enum":["wide","tall","square"]}},"r":["shape"]},
+ {"name":"play","description":"Play or pause the preview.","p":{"on":{"type":"boolean"}},"r":["on"]},
+ {"name":"seek","description":"Show a time in the preview.","p":{"to":{"type":"number"}},"r":["to"]},
+ {"name":"undo","description":"Take back the last change."},
+ {"name":"redo","description":"Do the change again."},
+ {"name":"translate_words","description":"Translate every title and caption in the video with the AI model the person set in TheOpenAir Hub. With an online model the words leave this device. undo brings the old words back.","p":{"to":{"type":"string","description":"A language, such as Hindi"}},"r":["to"]},
+ {"name":"export_video","description":"Make the finished video and save it in the TheOpenAir folder. It can take a while.","p":{"save_as":{"type":"string"},"format":{"type":"string","enum":["mp4","webm"]},"quality":{"type":"string","enum":["low","medium","high","very_high"]}}}
+]

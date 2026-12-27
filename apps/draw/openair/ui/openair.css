@@ -1,0 +1,58 @@
+/* TheOpenAir family look: one green (#019961), clear glass, light and dark. Own work of Timidlly.
+   Use: <link rel="stylesheet" href="openair.css"> last, class "oa" on <body>. Fonts are in fonts/. */
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --oa-bg:#F4F6F5;--oa-surface:#fff;--oa-sunken:#EDF1EF;--oa-ink:#0A2922;--oa-ink2:#39524B;--oa-line:#D9E0DD;--oa-line2:#BECAC5;
+  --oa-brand:#019961;--oa-text:#00633F;--oa-soft:#DDF1E8;--oa-act:#017A4E;--oa-on:#fff;
+  --oa-glass:rgba(255,255,255,.62);--oa-bar:rgba(255,255,255,.76);--oa-rim:rgba(255,255,255,.95);--oa-rim2:rgba(255,255,255,.3);--oa-deep:rgba(1,60,40,.10);
+  --oa-l1:rgba(1,153,97,.30);--oa-l2:rgba(1,153,97,.18);--oa-l3:rgba(95,221,170,.34);
+  --oa-r-card:24px;--oa-r-field:18px;--oa-r-pill:99px;
+  --oa-font:Inter,system-ui,sans-serif;--oa-title:"Space Grotesk",Inter,sans-serif;
+  --oa-shadow:inset 0 1px 0 var(--oa-rim),inset 0 0 0 1px var(--oa-rim2),0 6px 22px -10px var(--oa-deep);
+  --oa-spring:.3s cubic-bezier(.34,1.6,.64,1)
+}
+/* Dark: follows the device, or set data-theme="dark" / "light" on <html>. Keep the two lists the same. */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--oa-bg:#071814;--oa-surface:#0E2620;--oa-sunken:#0A1E19;--oa-ink:#F1F6F4;--oa-ink2:#AEC2BB;--oa-line:#1E3A32;--oa-line2:#31544A;--oa-text:#5FDDAA;--oa-soft:#123D2F;--oa-act:#5FDDAA;--oa-on:#06231B;--oa-glass:rgba(24,62,51,.52);--oa-bar:rgba(11,32,27,.76);--oa-rim:rgba(255,255,255,.34);--oa-rim2:rgba(255,255,255,.05);--oa-deep:rgba(0,0,0,.35);--oa-l1:rgba(1,153,97,.42);--oa-l2:rgba(1,153,97,.26);--oa-l3:rgba(20,184,122,.24)}}
+:root[data-theme=dark]{color-scheme:dark;--oa-bg:#071814;--oa-surface:#0E2620;--oa-sunken:#0A1E19;--oa-ink:#F1F6F4;--oa-ink2:#AEC2BB;--oa-line:#1E3A32;--oa-line2:#31544A;--oa-text:#5FDDAA;--oa-soft:#123D2F;--oa-act:#5FDDAA;--oa-on:#06231B;--oa-glass:rgba(24,62,51,.52);--oa-bar:rgba(11,32,27,.76);--oa-rim:rgba(255,255,255,.34);--oa-rim2:rgba(255,255,255,.05);--oa-deep:rgba(0,0,0,.35);--oa-l1:rgba(1,153,97,.42);--oa-l2:rgba(1,153,97,.26);--oa-l3:rgba(20,184,122,.24)}
+:root[data-theme=light]{color-scheme:light}
+
+body.oa{margin:0;min-height:100vh;color:var(--oa-ink);font:16px/1.45 var(--oa-font);background:radial-gradient(60% 38% at 8% 4%,var(--oa-l1),transparent),radial-gradient(55% 34% at 102% 30%,var(--oa-l3),transparent),radial-gradient(70% 40% at 20% 78%,var(--oa-l2),transparent),radial-gradient(50% 30% at 96% 100%,var(--oa-l1),transparent),var(--oa-bg);background-attachment:fixed}
+.oa h1,.oa h2,.oa h3{font-family:var(--oa-title);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.oa :focus-visible{outline:3px solid var(--oa-text);outline-offset:2px}
+
+/* pieces */
+.oa-glass{background:var(--oa-glass);box-shadow:var(--oa-shadow);border-radius:var(--oa-r-card)}
+.oa-float{background:var(--oa-bar);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 var(--oa-rim),inset 0 0 0 1px var(--oa-rim2),0 12px 34px -12px rgba(0,40,28,.45);border-radius:34px}
+.oa-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border:0;border-radius:var(--oa-r-pill);background:var(--oa-act);color:var(--oa-on);font:600 16px var(--oa-font);cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px var(--oa-act);transition:transform var(--oa-spring)}
+.oa-btn:active{transform:scale(.97)}.oa-btn:disabled{opacity:.45;cursor:default}
+.oa-btn.quiet{background:var(--oa-glass);color:var(--oa-ink);box-shadow:var(--oa-shadow)}
+.oa-field{display:block;width:100%;box-sizing:border-box;min-height:50px;border:0;border-radius:var(--oa-r-field);background:var(--oa-glass);color:inherit;box-shadow:inset 0 0 0 1px var(--oa-line2),inset 0 2px 5px var(--oa-deep);padding:12px 16px;font:16px var(--oa-font)}
+.oa-field::placeholder{color:var(--oa-ink2)}
+.oa-pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--oa-soft);color:var(--oa-text)}
+.oa-top{position:sticky;top:10px;z-index:50;display:flex;align-items:center;gap:12px;margin:10px 14px;padding:8px 14px;min-height:44px}
+.oa-top img{width:36px;height:36px}.oa-top b{font-family:var(--oa-title);font-size:18px;letter-spacing:-.02em}.oa-top small{display:block;font-size:12px;color:var(--oa-ink2);line-height:1.2}
+.oa-muted{color:var(--oa-ink2)}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.oa-float{background:var(--oa-surface)}}
+@media(prefers-reduced-transparency:reduce){body.oa{background:var(--oa-bg)}.oa-glass,.oa-float,.oa-btn.quiet,.oa-field{background:var(--oa-surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--oa-line2)}}
+@media(prefers-reduced-motion:reduce){.oa *{transition:none!important;animation:none!important}}
+
+/* ---- TheOpenAir UI pieces ---- */
+.oa-btn.small{min-height:44px;padding:0 16px;font-size:15px}.oa-btn.icon{width:44px;min-height:44px;padding:0;flex:none}
+.oa-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.oa-card{background:var(--oa-glass);box-shadow:var(--oa-shadow);border-radius:var(--oa-r-card);padding:18px 20px}
+.oa-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.oa-grow{flex:1;min-width:0}
+.oa-label{display:block;font-weight:600;font-size:14px;color:var(--oa-ink2)}.oa-label>.oa-field{margin-top:6px;color:var(--oa-ink)}
+.oa-list{list-style:none;margin:0;padding:0}.oa-list>li{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0}.oa-list>li+li{border-top:1px solid var(--oa-deep)}
+.oa-tabs{display:inline-flex;max-width:100%;overflow-x:auto;padding:4px;border-radius:99px;background:var(--oa-sunken);box-shadow:inset 0 1px 4px var(--oa-deep)}
+.oa-tabs>*{border:0;background:none;color:var(--oa-ink2);font:600 15px var(--oa-font);min-height:44px;padding:0 18px;border-radius:99px;cursor:pointer;white-space:nowrap}.oa-tabs>[aria-selected=true],.oa-tabs>[aria-pressed=true]{background:var(--oa-surface);color:var(--oa-text);box-shadow:0 2px 8px -3px var(--oa-deep)}
+.oa-switch{appearance:none;width:52px;height:32px;border-radius:99px;background:var(--oa-line2);position:relative;margin:0;flex:none;cursor:pointer;transition:background .2s}.oa-switch:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,30,20,.25);transition:left var(--oa-spring)}.oa-switch:checked{background:var(--oa-brand)}.oa-switch:checked:after{left:23px}
+.oa-check{width:22px;height:22px;accent-color:var(--oa-brand)}.oa-slider{width:100%;accent-color:var(--oa-brand);min-height:44px}
+.oa-drop{display:grid;place-items:center;gap:10px;text-align:center;padding:40px 20px;border:2px dashed var(--oa-line2);border-radius:var(--oa-r-card);background:var(--oa-glass)}.oa-drop.over{border-color:var(--oa-brand);background:var(--oa-soft)}
+.oa-tools{display:flex;gap:4px;padding:6px;overflow-x:auto}.oa-tools>button{display:grid;place-items:center;gap:2px;min-width:56px;min-height:52px;border:0;border-radius:18px;background:none;color:inherit;font:500 12px var(--oa-font);cursor:pointer}.oa-tools>[aria-pressed=true]{background:var(--oa-soft);color:var(--oa-text);font-weight:600}
+.oa-note{display:flex;gap:12px;padding:14px 16px;border-radius:18px;background:var(--oa-soft);color:var(--oa-ink)}.oa-note .oa-icon{color:var(--oa-text);margin-top:2px}
+.oa-progress{appearance:none;width:100%;height:8px;border:0;border-radius:99px;background:var(--oa-line);overflow:hidden}.oa-progress::-webkit-progress-bar{background:var(--oa-line)}.oa-progress::-webkit-progress-value{background:var(--oa-brand)}.oa-progress::-moz-progress-bar{background:var(--oa-brand)}
+dialog.oa-dialog{border:0;color:var(--oa-ink);background:var(--oa-surface);border-radius:var(--oa-r-card);padding:24px;width:min(440px,calc(100vw - 32px));box-sizing:border-box;box-shadow:0 30px 80px -20px rgba(0,40,28,.5)}dialog.oa-dialog::backdrop{background:rgba(2,20,15,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.oa-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2000;background:var(--oa-ink);color:var(--oa-bg);padding:12px 18px;border-radius:22px;max-width:calc(100vw - 40px)}

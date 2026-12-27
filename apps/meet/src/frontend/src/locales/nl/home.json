@@ -1,0 +1,45 @@
+{
+  "createMeeting": "Maak een vergadering",
+  "heading": "Eenvoudige en veilige videoconferenties",
+  "intro": "Communiceer en werk gemakkelijk, zonder uw soevereiniteit in gevaar te brengen",
+  "joinInputError": "Gebruik een vergaderlink of code. Voorbeelden:",
+  "joinInputExample": "Een 10-lettercode zoals : abc-defg-hij",
+  "joinInputLabel": "Vergadering met link",
+  "joinInputSubmit": "Deelnemen aan de vergadering",
+  "joinMeeting": "Deelnemen aan een vergadering",
+  "joinMeetingTipContent": "U kunt deelnemen aan een vergadering door de volledige link in de adresbalk van de browser te plakken.",
+  "joinMeetingTipHeading": "Wist u dat?",
+  "loginToCreateMeeting": "Log in om een vergadering te maken",
+  "connectionTestLink": "Test je configuratie",
+  "createMenu": {
+    "laterOption": "Maak een vergadering voor een latere datum",
+    "instantOption": "Begin direct een vergadering"
+  },
+  "laterMeetingDialog": {
+    "heading": "Uw verbindingsgegevens",
+    "description": "Deel deze informatie met de genodigden. Zij kunnen deelnemen aan de vergadering zonder zich aan te melden. Deze vergadering is permanent en kan hergebruikt worden.",
+    "permissions": "Mensen met deze link hebben uw toestemming niet nodig om deel te nemen aan deze vergadering.",
+    "copy": "Informatie kopiëren",
+    "copied": "Informatie gekopieerd",
+    "copyUrl": "Kopieer de vergaderlink",
+    "phone": {
+      "call": "Bel:",
+      "pinCode": "Code:"
+    }
+  },
+  "points": {
+    "link": {
+      "title": "One link",
+      "body": "Send it to anyone. Guests need no account."
+    },
+    "yours": {
+      "title": "Your own server",
+      "body": "Calls go through your server, not a big company’s."
+    },
+    "openair": {
+      "title": "Your assistant can help",
+      "body": "Ask it to start a meeting, mute you, or read and answer the chat."
+    }
+  },
+  "joinInputShort": "Meeting code or link"
+}

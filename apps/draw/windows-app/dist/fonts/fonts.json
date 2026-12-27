@@ -1,0 +1,169 @@
+{
+ "items": [
+  {
+   "family": "Bebas Neue",
+   "variants": [
+    "regular"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/BebasNeue-Regular.ttf"
+   }
+  },
+  {
+   "family": "Caveat",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Caveat-400.ttf",
+    "700": "https://local.openair/fonts/Caveat-700.ttf"
+   }
+  },
+  {
+   "family": "Hind",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Hind-Regular.ttf",
+    "700": "https://local.openair/fonts/Hind-Bold.ttf"
+   }
+  },
+  {
+   "family": "Inter",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Inter-400.ttf",
+    "700": "https://local.openair/fonts/Inter-700.ttf"
+   }
+  },
+  {
+   "family": "JetBrains Mono",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/JetBrainsMono-400.ttf",
+    "700": "https://local.openair/fonts/JetBrainsMono-700.ttf"
+   }
+  },
+  {
+   "family": "Lato",
+   "variants": [
+    "regular",
+    "700",
+    "italic",
+    "700italic"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Lato-Regular.ttf",
+    "700": "https://local.openair/fonts/Lato-Bold.ttf",
+    "italic": "https://local.openair/fonts/Lato-Italic.ttf",
+    "700italic": "https://local.openair/fonts/Lato-BoldItalic.ttf"
+   }
+  },
+  {
+   "family": "Lora",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Lora-400.ttf",
+    "700": "https://local.openair/fonts/Lora-700.ttf"
+   }
+  },
+  {
+   "family": "Montserrat",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Montserrat-400.ttf",
+    "700": "https://local.openair/fonts/Montserrat-700.ttf"
+   }
+  },
+  {
+   "family": "Noto Sans Devanagari",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/NotoSansDevanagari-400.ttf",
+    "700": "https://local.openair/fonts/NotoSansDevanagari-700.ttf"
+   }
+  },
+  {
+   "family": "Oswald",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Oswald-400.ttf",
+    "700": "https://local.openair/fonts/Oswald-700.ttf"
+   }
+  },
+  {
+   "family": "Pacifico",
+   "variants": [
+    "regular"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Pacifico-Regular.ttf"
+   }
+  },
+  {
+   "family": "Playfair Display",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/PlayfairDisplay-400.ttf",
+    "700": "https://local.openair/fonts/PlayfairDisplay-700.ttf"
+   }
+  },
+  {
+   "family": "Poppins",
+   "variants": [
+    "regular",
+    "600",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/Poppins-Regular.ttf",
+    "600": "https://local.openair/fonts/Poppins-SemiBold.ttf",
+    "700": "https://local.openair/fonts/Poppins-Bold.ttf"
+   }
+  },
+  {
+   "family": "Space Grotesk",
+   "variants": [
+    "regular",
+    "700"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/SpaceGrotesk-400.ttf",
+    "700": "https://local.openair/fonts/SpaceGrotesk-700.ttf"
+   }
+  },
+  {
+   "family": "Tiro Devanagari Hindi",
+   "variants": [
+    "regular"
+   ],
+   "files": {
+    "regular": "https://local.openair/fonts/TiroDevanagariHindi-Regular.ttf"
+   }
+  }
+ ]
+}

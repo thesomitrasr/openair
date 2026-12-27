@@ -1,0 +1,10 @@
+{
+ "name": "openair-office",
+ "productName": "TheOpenAir Office",
+ "version": "0.1.0",
+ "description": "Documents, spreadsheets and slides on your own computer. Opens and saves Word, Excel and PowerPoint files.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

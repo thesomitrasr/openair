@@ -1,0 +1,2 @@
+#!/bin/sh
+d=$(dirname "$(readlink -f "$0")"); exec "$d/node" "$d/openair-code.mjs" "$@"

@@ -1,0 +1,721 @@
+{
+ "slug": "accounts",
+ "name": "TheOpenAir Accounts",
+ "about": "Invoices with GST, stock and full accounts for a small business, on your own device.",
+ "version": "0.2.0",
+ "icon": "icon.svg",
+ "category": "Office",
+ "web": ".",
+ "port": 8786,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".oabooks"
+ ],
+ "tools": [
+  {
+   "name": "get_overview",
+   "description": "The open company: money, what is owed both ways, profit this year and things to look at.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_companies",
+   "description": "The companies kept here.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "open_company",
+   "description": "Open one of the companies.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Its name"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "open_example",
+   "description": "Open a new made-up company to try things on.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "find",
+   "description": "Find customers, suppliers, accounts, items or entries by name, number or note.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "What to look for"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "people",
+       "accounts",
+       "items",
+       "entries"
+      ]
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "add_person",
+   "description": "Add a customer or a supplier.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "customer",
+       "supplier"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name"
+     },
+     "gst_number": {
+      "type": "string",
+      "description": "15 characters"
+     },
+     "state": {
+      "type": "string",
+      "description": "Name of the State, when there is no GST number"
+     },
+     "address": {
+      "type": "string",
+      "description": "Address"
+     },
+     "phone": {
+      "type": "string",
+      "description": "Phone"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email"
+     },
+     "days_to_pay": {
+      "type": "number",
+      "description": "Days"
+     }
+    },
+    "required": [
+     "kind",
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "add_item",
+   "description": "Add something you sell or buy.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name"
+     },
+     "service": {
+      "type": "boolean",
+      "description": "A service has no stock"
+     },
+     "hsn": {
+      "type": "string",
+      "description": "HSN or SAC code"
+     },
+     "unit": {
+      "type": "string",
+      "description": "NOS, KGS, BOX and so on"
+     },
+     "gst_rate": {
+      "type": "number",
+      "description": "Percent"
+     },
+     "gst_kind": {
+      "type": "string",
+      "enum": [
+       "taxable",
+       "nil",
+       "exempt",
+       "nongst"
+      ]
+     },
+     "selling_price": {
+      "type": "number",
+      "description": "Rupees before GST"
+     },
+     "buying_price": {
+      "type": "number",
+      "description": "Rupees before GST"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_sale",
+   "description": "Make a sale or invoice. For a cash sale use Cash as the party.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "party": {
+      "type": "string",
+      "description": "Name of the customer, or Cash"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     },
+     "lines": {
+      "type": "array",
+      "description": "What was sold or bought",
+      "items": {
+       "type": "object",
+       "properties": {
+        "item": {
+         "type": "string",
+         "description": "Name of an item in the books"
+        },
+        "text": {
+         "type": "string",
+         "description": "Words for the line, when it is not an item in the books"
+        },
+        "quantity": {
+         "type": "number",
+         "description": "1 if left out"
+        },
+        "price": {
+         "type": "number",
+         "description": "Rupees for one, before GST. The usual price if left out"
+        },
+        "discount_percent": {
+         "type": "number",
+         "description": "0 to 100"
+        },
+        "gst_rate": {
+         "type": "number",
+         "description": "Percent, only for a line without an item"
+        },
+        "hsn": {
+         "type": "string",
+         "description": "Only for a line without an item"
+        },
+        "account": {
+         "type": "string",
+         "description": "Account for a line without an item, such as Rent"
+        }
+       },
+       "required": []
+      }
+     },
+     "prices_include_gst": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "description": "A note"
+     }
+    },
+    "required": [
+     "party",
+     "lines"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_purchase",
+   "description": "Enter a supplier's bill.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "party": {
+      "type": "string",
+      "description": "Name of the supplier, or Cash"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     },
+     "lines": {
+      "type": "array",
+      "description": "What was sold or bought",
+      "items": {
+       "type": "object",
+       "properties": {
+        "item": {
+         "type": "string",
+         "description": "Name of an item in the books"
+        },
+        "text": {
+         "type": "string",
+         "description": "Words for the line, when it is not an item in the books"
+        },
+        "quantity": {
+         "type": "number",
+         "description": "1 if left out"
+        },
+        "price": {
+         "type": "number",
+         "description": "Rupees for one, before GST. The usual price if left out"
+        },
+        "discount_percent": {
+         "type": "number",
+         "description": "0 to 100"
+        },
+        "gst_rate": {
+         "type": "number",
+         "description": "Percent, only for a line without an item"
+        },
+        "hsn": {
+         "type": "string",
+         "description": "Only for a line without an item"
+        },
+        "account": {
+         "type": "string",
+         "description": "Account for a line without an item, such as Rent"
+        }
+       },
+       "required": []
+      }
+     },
+     "prices_include_gst": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "description": "A note"
+     },
+     "bill_number": {
+      "type": "string",
+      "description": "The number on their bill"
+     },
+     "bill_date": {
+      "type": "string",
+      "description": "The date on their bill"
+     },
+     "reverse_charge": {
+      "type": "boolean",
+      "description": "We pay the GST ourselves"
+     }
+    },
+    "required": [
+     "party",
+     "lines"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_money_in",
+   "description": "Money received. It goes against the oldest open invoices first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Customer, or an account such as Interest received"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Rupees"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     },
+     "into": {
+      "type": "string",
+      "description": "Name of the cash or bank account. Cash if left out"
+     },
+     "reference": {
+      "type": "string",
+      "description": "Such as a UPI or cheque number"
+     },
+     "note": {
+      "type": "string",
+      "description": "A note"
+     }
+    },
+    "required": [
+     "from",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_money_out",
+   "description": "Write down money that was paid. It pays nobody: it only keeps the record.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "description": "Supplier, or an account such as Rent"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Rupees"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     },
+     "out_of": {
+      "type": "string",
+      "description": "Name of the cash or bank account. Cash if left out"
+     },
+     "reference": {
+      "type": "string",
+      "description": "Such as a UPI or cheque number"
+     },
+     "note": {
+      "type": "string",
+      "description": "A note"
+     }
+    },
+    "required": [
+     "to",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_transfer",
+   "description": "Money moved between your own cash and bank accounts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "Account"
+     },
+     "to": {
+      "type": "string",
+      "description": "Account"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Rupees"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "amount"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "record_journal",
+   "description": "A journal: debits and credits that add up to the same.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "Date, such as 2026-12-26. Today if left out"
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "account": {
+         "type": "string",
+         "description": "Account"
+        },
+        "debit": {
+         "type": "number",
+         "description": "Rupees"
+        },
+        "credit": {
+         "type": "number",
+         "description": "Rupees"
+        }
+       },
+       "required": [
+        "account"
+       ]
+      }
+     },
+     "note": {
+      "type": "string",
+      "description": "Why"
+     }
+    },
+    "required": [
+     "lines"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_entry",
+   "description": "One entry in full.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "number": {
+      "type": "string",
+      "description": "Its number, such as INV-0001/26-27"
+     }
+    },
+    "required": [
+     "number"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "cancel_entry",
+   "description": "Cancel an entry. It stays in the history with the reason.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "number": {
+      "type": "string",
+      "description": "Its number"
+     },
+     "reason": {
+      "type": "string",
+      "description": "Why"
+     }
+    },
+    "required": [
+     "number",
+     "reason"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_report",
+   "description": "Read a report as a table.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "enum": [
+       "day",
+       "profit",
+       "balance",
+       "trial",
+       "ledger",
+       "owed",
+       "owing",
+       "stock",
+       "movement",
+       "gst",
+       "invoices",
+       "history"
+      ]
+     },
+     "from": {
+      "type": "string",
+      "description": "First day"
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day"
+     },
+     "account": {
+      "type": "string",
+      "description": "For ledger: the account. For movement: the item"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "export_report",
+   "description": "Save a report as Excel or CSV in the TheOpenAir folder. \"everything\" is the whole pack for the accountant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "enum": [
+       "day",
+       "profit",
+       "balance",
+       "trial",
+       "ledger",
+       "owed",
+       "owing",
+       "stock",
+       "movement",
+       "gst",
+       "invoices",
+       "history",
+       "everything"
+      ]
+     },
+     "from": {
+      "type": "string",
+      "description": "First day"
+     },
+     "to": {
+      "type": "string",
+      "description": "Last day"
+     },
+     "account": {
+      "type": "string",
+      "description": "For ledger or movement"
+     },
+     "as": {
+      "type": "string",
+      "enum": [
+       "excel",
+       "csv"
+      ]
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "save_copy",
+   "description": "Save a copy of the whole company in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "check_books",
+   "description": "Check that the books balance and the history is whole.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

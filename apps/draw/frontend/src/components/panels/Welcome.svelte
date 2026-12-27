@@ -1,0 +1,98 @@
+<script lang="ts">
+	import { getContext } from "svelte";
+	import LayoutCol from "/src/components/layout/LayoutCol.svelte";
+	import LayoutRow from "/src/components/layout/LayoutRow.svelte";
+	import IconLabel from "/src/components/widgets/labels/IconLabel.svelte";
+	import TextLabel from "/src/components/widgets/labels/TextLabel.svelte";
+	import WidgetLayout from "/src/components/widgets/WidgetLayout.svelte";
+	import { welcomeScreenButtonsLayout } from "/src/stores/portfolio";
+	import type { EditorWrapper } from "/wrapper/pkg/graphite_wasm_wrapper";
+
+	import { BRAND } from "/src/openair/brand";
+
+	const editor = getContext<EditorWrapper>("editor");
+
+
+	function dropFile(e: DragEvent) {
+		if (!e.dataTransfer) return;
+
+		e.preventDefault();
+
+		editor.ingest(e.dataTransfer);
+	}
+</script>
+
+<LayoutCol class="welcome-panel" on:dragover={(e) => e.preventDefault()} on:drop={dropFile}>
+	<LayoutCol class="top-spacer"></LayoutCol>
+	<LayoutCol class="content-container">
+		<LayoutCol class="content">
+			<LayoutRow class="logotype">
+				<img class="app-icon" src="icon.svg" alt="" />
+				<IconLabel icon="GraphiteLogotype" />
+			</LayoutRow>
+			<LayoutRow class="actions">
+				<WidgetLayout layout={welcomeScreenButtonsLayout} layoutTarget="WelcomeScreenButtons" />
+			</LayoutRow>
+		</LayoutCol>
+	</LayoutCol>
+	<LayoutCol class="bottom-message">
+		<TextLabel disabled={true}>{BRAND.by}. Your drawings stay on this device.</TextLabel>
+	</LayoutCol>
+</LayoutCol>
+
+<style lang="scss">
+	.welcome-panel {
+		background: var(--color-2-mildblack);
+		margin: 4px;
+		border-radius: 2px;
+		justify-content: space-between;
+
+		.content-container {
+			flex: 0 0 auto;
+			justify-content: center;
+
+			.content {
+				flex: 0 0 auto;
+				align-items: center;
+
+				.logotype {
+					margin-top: 8px;
+					margin-bottom: 40px;
+
+					svg {
+						width: auto;
+						height: 120px;
+					}
+				}
+
+				.actions {
+					margin-bottom: 8px;
+
+					table {
+						border-spacing: 8px;
+						margin: -8px;
+
+						td {
+							padding: 0;
+						}
+					}
+				}
+			}
+		}
+
+		.top-spacer {
+			flex: 0 1 48px;
+		}
+
+		.bottom-message {
+			flex: 0 0 48px;
+			align-items: center;
+			justify-content: end;
+
+			.text-label {
+				white-space: wrap;
+				margin: 0 1em;
+			}
+		}
+	}
+</style>

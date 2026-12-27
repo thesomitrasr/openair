@@ -1,0 +1,105 @@
+{
+  "name": "theopenair-browser",
+  "version": "0.2.0",
+  "description": "TheOpenAir Browser by Timidlly: no tracking until you allow it, with AI built in",
+  "main": "app/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && electron app",
+    "test": "npm run build && electron test/start.cjs && electron test/start-features.cjs",
+    "linux": "npm run build && electron-builder --linux",
+    "windows": "npm run build && electron-builder --win",
+    "mac": "npm run build && electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@ghostery/adblocker": "^2.20.3",
+    "tldts": "^7.6.10"
+  },
+  "private": true,
+  "build": {
+    "appId": "com.timidlly.openair.browser",
+    "productName": "TheOpenAir Browser",
+    "copyright": "Copyright 2026 Timidlly",
+    "directories": {
+      "app": "app",
+      "output": "dist",
+      "buildResources": "icons"
+    },
+    "files": [
+      "**/*",
+      "!node_modules"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "protocols": [
+      {
+        "name": "Web pages",
+        "schemes": [
+          "http",
+          "https"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "executableName": "theopenair-browser",
+      "artifactName": "TheOpenAir-Browser-${version}-linux-${arch}.${ext}",
+      "category": "Network;WebBrowser",
+      "icon": "icons/icon.png",
+      "mimeTypes": [
+        "x-scheme-handler/http",
+        "x-scheme-handler/https",
+        "text/html"
+      ],
+      "maintainer": "Timidlly <noreply@timidlly.com>",
+      "synopsis": "Browse without being tracked, with AI built in"
+    },
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "artifactName": "TheOpenAir-Browser-${version}-windows-${arch}.${ext}",
+      "icon": "icons/icon.png"
+    },
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "icons/icon.png",
+      "artifactName": "TheOpenAir-Browser-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "electronLanguages": [
+      "en-US",
+      "en-GB",
+      "hi",
+      "bn",
+      "ta",
+      "te",
+      "mr",
+      "gu",
+      "kn",
+      "ml"
+    ]
+  },
+  "homepage": "https://timidlly.com",
+  "author": "Timidlly <noreply@timidlly.com>"
+}

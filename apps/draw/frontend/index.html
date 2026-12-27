@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>TheOpenAir Draw</title>
+		<link rel="icon" href="icon.svg" />
+		<link rel="apple-touch-icon" href="icon-192.png" />
+		<link rel="manifest" href="manifest.json" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="application-name" content="TheOpenAir Draw" />
+		<meta name="theme-color" content="#0a1512" />
+		<meta name="color-scheme" content="dark only" />
+		<meta name="darkreader-lock" />
+		<meta name="description" content="Draw logos, posters and pictures on your own device. By Timidlly." />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<script>
+			// The fonts come with the app: the editor asks for them at this made-up address, and gets the app's own files.
+			const ownFetch = window.fetch;
+			window.fetch = (input, options) => {
+				const url = typeof input === "string" ? input : input.url || String(input);
+				return url.startsWith("https://local.openair/") ? ownFetch(new URL(url.slice(22), document.baseURI)) : ownFetch(input, options);
+			};
+		</script>
+		<script src="openair-app.js"></script>
+		<!-- INDEX_HTML_HEAD_REPLACEMENT -->
+	</head>
+	<body>
+		<noscript>JavaScript is required</noscript>
+		<style>
+			body {
+				height: 100%;
+				margin: 0;
+			}
+
+			body::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: #0a1512;
+			}
+
+			body.loading-progress::before {
+				background-image:
+					url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' rx='2' fill='%23019961'/></svg>"),
+					url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' rx='2' fill='%2325332e'/></svg>");
+				background-position: left calc(50vw - 80px) top calc(50vh + 64px);
+				background-size:
+					calc(var(--loading-progress, 0) * 160px) 4px,
+					160px 4px;
+				background-repeat: no-repeat;
+			}
+
+			body::after {
+				content: "";
+				display: block;
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				transform: translate(-50%, -50%);
+				width: 60px;
+				height: 60px;
+				border-radius: 50%;
+				border: 4px solid #019961;
+				border-color: #019961 transparent #019961 transparent;
+				animation: spinning-loading-indicator 1s linear infinite;
+			}
+
+			@keyframes spinning-loading-indicator {
+				0% {
+					transform: translate(-50%, -50%) rotate(0deg);
+				}
+				100% {
+					transform: translate(-50%, -50%) rotate(360deg);
+				}
+			}
+		</style>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

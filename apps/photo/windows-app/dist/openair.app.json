@@ -1,0 +1,872 @@
+{
+ "slug": "photo",
+ "name": "TheOpenAir Photo",
+ "about": "Makes your photos better on your own device: light, colors, crop, words, retouching and layers.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8778,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".gif",
+  ".bmp",
+  ".avif",
+  ".svg",
+  ".oaphoto"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "The picture now: its size, light and colors, and every layer with its number.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_picture",
+   "description": "Open a picture, or a saved project (.oaphoto), from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file in the TheOpenAir folder"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_picture",
+   "description": "Start with an empty picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color, or clear"
+     }
+    },
+    "required": [
+     "width",
+     "height"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "adjust",
+   "description": "Change light and colors. Only the ones you give change.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "exposure": {
+      "type": "number",
+      "description": "Light, -100 to 100, 0 is unchanged"
+     },
+     "contrast": {
+      "type": "number",
+      "description": "Contrast, -100 to 100, 0 is unchanged"
+     },
+     "highlights": {
+      "type": "number",
+      "description": "The bright parts, -100 to 100, 0 is unchanged"
+     },
+     "shadows": {
+      "type": "number",
+      "description": "The dark parts, -100 to 100, 0 is unchanged"
+     },
+     "warmth": {
+      "type": "number",
+      "description": "Cold to warm, -100 to 100, 0 is unchanged"
+     },
+     "tint": {
+      "type": "number",
+      "description": "Green to pink, -100 to 100, 0 is unchanged"
+     },
+     "saturation": {
+      "type": "number",
+      "description": "How strong the colors are, -100 to 100, 0 is unchanged"
+     },
+     "fade": {
+      "type": "number",
+      "description": "Washed out, 0 to 100"
+     },
+     "sharpness": {
+      "type": "number",
+      "description": "Sharpness, 0 to 100"
+     },
+     "softness": {
+      "type": "number",
+      "description": "Soft and dreamy, 0 to 100"
+     },
+     "vignette": {
+      "type": "number",
+      "description": "Dark edges, 0 to 100"
+     },
+     "grain": {
+      "type": "number",
+      "description": "Film grain, 0 to 100"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "apply_filter",
+   "description": "One ready look for the whole picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "filter": {
+      "type": "string",
+      "enum": [
+       "none",
+       "bright",
+       "vivid",
+       "warm",
+       "cool",
+       "golden",
+       "soft",
+       "film",
+       "deep",
+       "mono",
+       "noir",
+       "old",
+       "leaf"
+      ]
+     },
+     "strength": {
+      "type": "number",
+      "description": "0 to 100"
+     }
+    },
+    "required": [
+     "filter"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "auto_fix",
+   "description": "Set light, contrast and color to what suits this picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "crop",
+   "description": "Cut the picture. Give a shape such as 1:1, 4:5, 16:9 or original, or a part in pixels of the picture as it is now.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string",
+      "description": "Width:height, or original for all of it"
+     },
+     "x": {
+      "type": "number",
+      "description": "Left"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "rotate",
+   "description": "Turn the picture a quarter.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "direction": {
+      "type": "string",
+      "enum": [
+       "right",
+       "left",
+       "half"
+      ]
+     }
+    },
+    "required": [
+     "direction"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "flip",
+   "description": "Mirror the picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "direction": {
+      "type": "string",
+      "enum": [
+       "sideways",
+       "upside down"
+      ]
+     }
+    },
+    "required": [
+     "direction"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "straighten",
+   "description": "Tilt the picture a little, so the horizon is level.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "degrees": {
+      "type": "number",
+      "description": "-45 to 45, 0 is as it was"
+     }
+    },
+    "required": [
+     "degrees"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "resize",
+   "description": "Change the size of the finished picture. Give one side and the other follows.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_text",
+   "description": "Put words on the picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "The words"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters in pixels"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ],
+      "description": "Hind also writes Hindi; the others use it for Hindi letters"
+     },
+     "bold": {
+      "type": "boolean"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "background": {
+      "type": "string",
+      "description": "A color behind the words, or none"
+     },
+     "outline": {
+      "type": "boolean",
+      "description": "An edge around the letters"
+     },
+     "shadow": {
+      "type": "boolean"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, from the left, in pixels of the picture"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, from the top, in pixels of the picture"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_shape",
+   "description": "Put a shape on the picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string",
+      "enum": [
+       "square",
+       "round",
+       "circle",
+       "line",
+       "arrow",
+       "star",
+       "heart"
+      ]
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     },
+     "filled": {
+      "type": "boolean",
+      "description": "Filled, or only its edge"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge or line, in pixels"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, from the left, in pixels of the picture"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, from the top, in pixels of the picture"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     }
+    },
+    "required": [
+     "shape"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Put another picture from the TheOpenAir folder on top.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "corners": {
+      "type": "string",
+      "enum": [
+       "square",
+       "round",
+       "circle"
+      ]
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, from the left, in pixels of the picture"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, from the top, in pixels of the picture"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_layer",
+   "description": "Change a layer: its words, place, size, color or how see-through it is.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state"
+     },
+     "text": {
+      "type": "string",
+      "description": "New words"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters in pixels"
+     },
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ],
+      "description": "Hind also writes Hindi; the others use it for Hindi letters"
+     },
+     "bold": {
+      "type": "boolean"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "background": {
+      "type": "string",
+      "description": "A color behind the words, or none"
+     },
+     "outline": {
+      "type": "boolean",
+      "description": "An edge around the letters"
+     },
+     "shadow": {
+      "type": "boolean"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "filled": {
+      "type": "boolean",
+      "description": "Filled, or only its edge"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge or line, in pixels"
+     },
+     "corners": {
+      "type": "string",
+      "enum": [
+       "square",
+       "round",
+       "circle"
+      ]
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "x": {
+      "type": "number",
+      "description": "Middle, from the left, in pixels of the picture"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, from the top, in pixels of the picture"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "arrange_layer",
+   "description": "Move a layer in front of or behind the others.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state"
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "front",
+       "forward",
+       "backward",
+       "back"
+      ]
+     }
+    },
+    "required": [
+     "layer",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_layer",
+   "description": "Take a layer away. undo brings it back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "layer": {
+      "type": "number",
+      "description": "Number from get_state"
+     }
+    },
+    "required": [
+     "layer"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "remove_spot",
+   "description": "Take away a small thing, such as a spot or a wire, and fill it from around it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number",
+      "description": "Middle, in pixels of the picture"
+     },
+     "y": {
+      "type": "number",
+      "description": "Middle, in pixels of the picture"
+     },
+     "size": {
+      "type": "number",
+      "description": "Width in pixels"
+     },
+     "to_x": {
+      "type": "number",
+      "description": "For a line: its other end"
+     },
+     "to_y": {
+      "type": "number",
+      "description": "For a line: its other end"
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "size"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "hide_area",
+   "description": "Hide a part, such as a face or a number, with squares or blur. It is really gone from the saved picture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number",
+      "description": "Left"
+     },
+     "y": {
+      "type": "number",
+      "description": "Top"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "with": {
+      "type": "string",
+      "enum": [
+       "squares",
+       "blur"
+      ]
+     }
+    },
+    "required": [
+     "x",
+     "y",
+     "width",
+     "height"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "clear_background",
+   "description": "Make a plain background see-through. Works when the background has nearly one color. Off brings it back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     },
+     "amount": {
+      "type": "number",
+      "description": "0 to 100, how different the colors may be. 25 is usual."
+     },
+     "color": {
+      "type": "string",
+      "description": "Put this color behind it, or none"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last step.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the step again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "start_over",
+   "description": "Back to the picture as it was opened. undo brings the changes back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_picture",
+   "description": "Save the finished picture in the TheOpenAir folder. The original file stays as it is.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "jpg",
+       "png",
+       "webp"
+      ]
+     },
+     "quality": {
+      "type": "number",
+      "description": "1 to 100, for jpg and webp"
+     },
+     "longest_side": {
+      "type": "number",
+      "description": "Pixels, to make it smaller"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_project",
+   "description": "Save the project with its layers in the TheOpenAir folder, to go on later.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

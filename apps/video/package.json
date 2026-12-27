@@ -1,0 +1,13 @@
+{
+ "name": "openair-video",
+ "private": true,
+ "workspaces": [
+  "apps/*"
+ ],
+ "packageManager": "bun@1.2.18",
+ "scripts": {
+  "dev": "bun run --cwd apps/web dev",
+  "build": "bun run --cwd apps/web build",
+  "check": "bun run --cwd apps/web check"
+ }
+}

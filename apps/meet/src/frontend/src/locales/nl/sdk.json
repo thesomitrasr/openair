@@ -1,0 +1,23 @@
+{
+  "createMeeting": {
+    "createButton": "Aanmaken",
+    "joinButton": "Deelnemen met {{app}}",
+    "copyLinkTooltip": "Link kopiëren",
+    "copyInfoTooltip": "Informatie kopiëren",
+    "resetLabel": "Resetten",
+    "participantLimit": "Tot 150 deelnemers.",
+    "popupBlocked": "Pop-up werd geblokkeerd. Sta pop-ups toe voor deze site.",
+    "settingsTooltip": "Vergaderinstellingen",
+    "phone": {
+      "call": "Bel:",
+      "pinCode": "Code:"
+    }
+  },
+  "roomSettings": {
+    "title": "Vergaderinstellingen",
+    "description": "Configureer de vergadering {{roomSlug}}.",
+    "notAllowed": "Je hebt geen toestemming om de instellingen van deze vergadering te wijzigen.",
+    "error": "De vergaderinstellingen konden niet worden geladen.",
+    "closeButton": "Sluiten"
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "name": "openair-photo",
+ "productName": "TheOpenAir Photo",
+ "version": "0.1.0",
+ "description": "Makes your photos better on your own device: light, colors, crop, words, retouching and layers.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

@@ -1,0 +1,50 @@
+[package]
+name = "rendering"
+description = "SVG rendering for Graphene"
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+readme.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["serde"]
+serde = ["dep:serde", "core-types/serde", "vector-types/serde", "graphic-types/serde", "brush-types/serde"]
+
+[dependencies]
+# Local dependencies
+dyn-any = { workspace = true }
+core-types = { workspace = true }
+brush-types = { workspace = true }
+graphene-hash = { workspace = true }
+graphene-resource = { workspace = true }
+text-nodes = { workspace = true }
+graphene-application-io = { workspace = true }
+
+# Workspace dependencies
+glam = { workspace = true }
+base64 = { workspace = true }
+log = { workspace = true }
+num-traits = { workspace = true }
+usvg = { workspace = true }
+kurbo = { workspace = true }
+linesweeper = { workspace = true }
+vector-types = { workspace = true }
+graphic-types = { workspace = true }
+raster-kernels = { workspace = true }
+vello_gpu = { workspace = true }
+glifo = { workspace = true }
+krilla = { workspace = true }
+wgpu = { workspace = true }
+parley = { workspace = true }
+skrifa = { workspace = true }
+
+# Optional workspace dependencies
+serde = { workspace = true, optional = true }

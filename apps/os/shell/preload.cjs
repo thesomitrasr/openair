@@ -1,0 +1,1 @@
+const { contextBridge, ipcRenderer } = require('electron'); contextBridge.exposeInMainWorld('os', { call: (n, ...a) => ipcRenderer.invoke('os', n, a), look: f => ipcRenderer.on('look', (_e, l) => f(l)) });

@@ -1,0 +1,9 @@
+{
+ "name": "theopenair-browser",
+ "productName": "TheOpenAir Browser",
+ "version": "0.2.0",
+ "main": "main.cjs",
+ "description": "TheOpenAir Browser by Timidlly: no tracking until you allow it, with AI built in",
+ "author": "Timidlly <noreply@timidlly.com>",
+ "homepage": "https://timidlly.com"
+}

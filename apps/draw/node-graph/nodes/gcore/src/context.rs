@@ -1,0 +1,154 @@
+use core_types::list::Item;
+use core_types::{Color, ExtractVarArgs};
+use core_types::{Ctx, ExtractIndex, ExtractPosition};
+use glam::{DAffine2, DVec2};
+use graphic_types::vector_types::Gradient;
+use graphic_types::{Artboard, Graphic, Vector};
+use raster_types::Image;
+use std::any::Any;
+
+#[derive(Debug, thiserror::Error)]
+pub enum ReadContextError {
+	#[error("No {0} to read: this node only works inside a loop over {0} items, like in a Map node")]
+	NoLoopItem(String),
+	#[error("Loop Level {level} is too high: the outermost loop around this node is level {outermost}")]
+	LoopLevelTooHigh { level: i64, outermost: usize },
+}
+
+/// Reads the current item from within a loop, like a **Map** node's, or the result so far inside an **Iterate** node. Outside such a loop it gives an error.
+///
+/// The *Output Type* must match the type of the items being looped over, except that integers can also be read as numbers.
+#[node_macro::node(category("Value", "Context", 1, 1), keywords("Instance Vector", "Read Context", "Context Item"), icon("NodeReadItem"), version(2))]
+fn read_item<T: Clone + Send + Sync + 'static>(
+	ctx: impl Ctx + ExtractVarArgs,
+	_primary: (),
+	/// The type of the item being read, which is the type of the loop's items.
+	#[implementations(f64, i64, bool, DVec2, DAffine2, Graphic, Vector, Image, Color, Gradient, Artboard, String)]
+	#[widget(ParsedWidgetOverride::Custom = "type_choice")]
+	#[name("Output Type")]
+	output_type: Item<T>,
+) -> Result<Item<T>, ReadContextError> {
+	// The output type input is a type witness: its type selects the implementation, and its value is never read
+	let _ = output_type;
+
+	let no_loop_item = || ReadContextError::NoLoopItem(core_types::concrete!(T).to_string());
+	let loop_item = ctx.vararg(0).map_err(|_| no_loop_item())?;
+	if let Some(item) = loop_item.downcast_ref::<Item<T>>() {
+		return Ok(item.clone());
+	}
+
+	// An integer can also be read as a number, keeping the item's attributes
+	let (element, attributes) = loop_item.downcast_ref::<Item<i64>>().ok_or_else(no_loop_item)?.clone().into_parts();
+	let mut number = Some(Item::from_parts(element as f64, attributes));
+	(&mut number as &mut dyn Any).downcast_mut::<Option<Item<T>>>().and_then(Option::take).ok_or_else(no_loop_item)
+}
+
+/// Produces the position of the current point from within a loop over points, like a **Repeat on Points** or **Map Points** node's.
+///
+/// Nested loops can be read from outer levels with the *Loop Level* parameter.
+///
+/// Outside of any loop over points, the position is (0, 0).
+#[node_macro::node(category("Value", "Context", 2, 2), keywords("Instance Position", "Context Position"), icon("NodeReadPosition"), path(core_types::vector))]
+fn read_position(
+	ctx: impl Ctx + ExtractPosition,
+	_primary: (),
+	/// The number of nested loops to traverse outwards (from the innermost loop) to get the position from. The most upstream loop is level 0, and downstream loops add levels.
+	///
+	/// In programming terms: inside the double loop `i { j { ... } }`, *Loop Level* 0 = `j` and 1 = `i`. After inserting a third loop `k { ... }`, inside it, levels would be 0 = `k`, 1 = `j`, and 2 = `i`.
+	#[hard(0..)]
+	loop_level: Item<i64>,
+) -> Result<Item<DVec2>, ReadContextError> {
+	let Some(positions) = ctx.try_position() else { return Ok(Item::new_from_element(DVec2::ZERO)) };
+
+	Ok(Item::new_from_element(at_loop_level(positions, *loop_level.element())?))
+}
+
+// TODO: Return i64 instead of f64 once automatic type conversion is implemented for nodes with generic type inputs, so an integer output doesn't wall this index off from the generic math nodes.
+// TODO: (Currently automatic type conversion only works for concrete types, via the Graphene preprocessor and not the full Graphene type system.)
+/// Produces the index of the current iteration of a loop by reading from the evaluation context, which is supplied by downstream nodes such as *Repeat*.
+///
+/// Nested loops can enable 2D or higher-dimensional iteration by using the *Loop Level* parameter to read the index from outer levels of loops.
+///
+/// Outside of any loop, the index is 0.
+#[node_macro::node(
+	category("Value", "Context", 2, 1),
+	keywords("Instance Index", "Loop Index", "Iteration", "Context Index"),
+	icon("NodeReadIndex"),
+	path(core_types::vector)
+)]
+fn read_index(
+	ctx: impl Ctx + ExtractIndex,
+	_primary: (),
+	/// The number of nested loops to traverse outwards (from the innermost loop) to get the index from. The most upstream loop is level 0, and downstream loops add levels.
+	///
+	/// In programming terms: inside the double loop `i { j { ... } }`, *Loop Level* 0 = `j` and 1 = `i`. After inserting a third loop `k { ... }`, inside it, levels would be 0 = `k`, 1 = `j`, and 2 = `i`.
+	#[hard(0..)]
+	loop_level: Item<i64>,
+) -> Result<Item<f64>, ReadContextError> {
+	let Some(indices) = ctx.try_index() else { return Ok(Item::new_from_element(0.)) };
+
+	Ok(Item::new_from_element(at_loop_level(indices, *loop_level.element())? as f64))
+}
+
+/// The value of the loop `level` loops out from the innermost one, given the loops' values from the innermost outwards.
+fn at_loop_level<T>(levels: impl Iterator<Item = T>, level: i64) -> Result<T, ReadContextError> {
+	let levels: Vec<T> = levels.collect();
+	let outermost = levels.len().saturating_sub(1);
+
+	usize::try_from(level)
+		.ok()
+		.and_then(|level| levels.into_iter().nth(level))
+		.ok_or(ReadContextError::LoopLevelTooHigh { level, outermost })
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use core_types::OwnedContextImpl;
+
+	#[test]
+	fn read_index_reads_each_loop_level_and_fails_past_the_outermost() {
+		let nested = OwnedContextImpl::default().with_index(4).with_index(7).into_context();
+		let level = |level: i64| read_index(nested.clone(), (), Item::new_from_element(level)).map(|index| *index.element());
+
+		assert_eq!(level(0).unwrap(), 7.);
+		assert_eq!(level(1).unwrap(), 4.);
+		assert_eq!(level(2).unwrap_err().to_string(), "Loop Level 2 is too high: the outermost loop around this node is level 1");
+		assert!(matches!(level(i64::MAX), Err(ReadContextError::LoopLevelTooHigh { .. })));
+	}
+
+	#[test]
+	fn read_index_outside_a_loop_is_zero() {
+		let outside = |level: i64| read_index(OwnedContextImpl::default().into_context(), (), Item::new_from_element(level)).map(|index| *index.element());
+
+		assert_eq!(outside(0).unwrap(), 0.);
+		assert_eq!(outside(3).unwrap(), 0.);
+	}
+
+	#[test]
+	fn read_position_outside_a_loop_is_the_origin() {
+		let outside = |level: i64| read_position(OwnedContextImpl::default().into_context(), (), Item::new_from_element(level)).map(|position| *position.element());
+
+		assert_eq!(outside(0).unwrap(), DVec2::ZERO);
+		assert_eq!(outside(3).unwrap(), DVec2::ZERO);
+	}
+
+	#[test]
+	fn read_item_reads_only_loop_items_of_its_output_type() {
+		let read_string = |context: core_types::Context| read_item(context, (), Item::new_from_element(String::new())).map(Item::into_element);
+		let string_loop = OwnedContextImpl::default().with_vararg(Box::new(Item::new_from_element("a".to_string()))).into_context();
+		let number_loop = OwnedContextImpl::default().with_vararg(Box::new(Item::new_from_element(1_i64))).into_context();
+
+		assert_eq!(read_string(string_loop).unwrap(), "a");
+		assert!(read_string(number_loop).is_err());
+
+		let error = read_string(OwnedContextImpl::default().into_context()).unwrap_err();
+		assert_eq!(error.to_string(), "No String to read: this node only works inside a loop over String items, like in a Map node");
+	}
+
+	#[test]
+	fn read_item_widens_integers_to_numbers() {
+		let integer_loop = OwnedContextImpl::default().with_vararg(Box::new(Item::new_from_element(3_i64))).into_context();
+		assert_eq!(read_item(integer_loop, (), Item::new_from_element(0.)).unwrap().into_element(), 3.);
+	}
+}

@@ -1,0 +1,42 @@
+{
+  "name": "openair-code",
+  "displayName": "{{family}} assistant",
+  "description": "The door that lets the {{family}} assistant use this editor.",
+  "version": "0.1.0",
+  "publisher": "timidlly",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./main.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a folder you do not trust, the assistant can look but not run anything."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "openair.key",
+        "title": "Copy the key for the assistant",
+        "category": "{{family}}"
+      },
+      {
+        "command": "openair.about",
+        "title": "About and licenses",
+        "category": "{{family}}"
+      }
+    ]
+  }
+}

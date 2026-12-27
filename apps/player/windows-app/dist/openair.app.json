@@ -1,0 +1,499 @@
+{
+ "slug": "player",
+ "name": "TheOpenAir Player",
+ "about": "Plays the videos and music on your own device, with subtitles.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Video and music",
+ "web": ".",
+ "port": 8773,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".mp4",
+  ".m4v",
+  ".mkv",
+  ".webm",
+  ".mov",
+  ".mp3",
+  ".m4a",
+  ".flac",
+  ".ogg",
+  ".opus",
+  ".wav"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "What is playing, where it is, and every setting of the player.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "list_playlist",
+   "description": "The videos and songs in the list, in order, with their numbers.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_video",
+   "description": "Open a video or song from the TheOpenAir folder and play it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file in the OpenAir folder"
+     },
+     "start_at": {
+      "type": "number",
+      "description": "Second to start from"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "play",
+   "description": "Play. With a number, play that item of the list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "number",
+      "description": "Number in the list, from 1"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "pause",
+   "description": "Pause.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "stop",
+   "description": "Stop and close the video.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "seek",
+   "description": "Go to a place in the video. Give seconds, or a time such as 1:02:30.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": [
+       "number",
+       "string"
+      ],
+      "description": "Seconds, or h:mm:ss"
+     }
+    },
+    "required": [
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "skip",
+   "description": "Jump forward, or back with a negative number.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "seconds": {
+      "type": "number",
+      "description": "Seconds to jump"
+     }
+    },
+    "required": [
+     "seconds"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "next",
+   "description": "Play the next item in the list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "previous",
+   "description": "Play the item before.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_speed",
+   "description": "How fast it plays. 1 is normal.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "speed": {
+      "type": "number",
+      "description": "0.25 to 4"
+     }
+    },
+    "required": [
+     "speed"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_volume",
+   "description": "How loud. 100 is normal, up to 200.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "percent": {
+      "type": "number",
+      "description": "0 to 200"
+     }
+    },
+    "required": [
+     "percent"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "mute",
+   "description": "Sound off or on.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_repeat",
+   "description": "Repeat nothing, this one, or the whole list.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "off",
+       "one",
+       "all"
+      ]
+     }
+    },
+    "required": [
+     "mode"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "repeat_part",
+   "description": "Repeat only the part between two times. Leave both out to stop.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "number",
+      "description": "Second it starts"
+     },
+     "to": {
+      "type": "number",
+      "description": "Second it ends"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "shuffle",
+   "description": "Mix the order of the list, or stop mixing.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "load_subtitles",
+   "description": "Show subtitles from an .srt, .vtt or .ass file in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the subtitle file"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_subtitles",
+   "description": "Subtitles on or off, their size, and a delay in seconds.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     },
+     "size": {
+      "type": "number",
+      "description": "50 to 250 percent"
+     },
+     "delay": {
+      "type": "number",
+      "description": "Seconds; positive is later"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "translate_subtitles",
+   "description": "Translate the open subtitles with the AI model the person set in TheOpenAir Hub, or go back to the original ones. With an online model the subtitle lines leave this device. get_state shows the lines.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "description": "A language, such as Hindi, or original"
+     }
+    },
+    "required": [
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_audio_track",
+   "description": "Pick another language or sound track. Works in the desktop app.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "track": {
+      "type": "number",
+      "description": "Number of the track, from 1"
+     }
+    },
+    "required": [
+     "track"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_picture",
+   "description": "Change the picture. 100 is normal for the first three.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "brightness": {
+      "type": "number",
+      "description": "0 to 200"
+     },
+     "contrast": {
+      "type": "number",
+      "description": "0 to 200"
+     },
+     "color": {
+      "type": "number",
+      "description": "0 to 200"
+     },
+     "rotate": {
+      "type": "number",
+      "enum": [
+       0,
+       90,
+       180,
+       270
+      ]
+     },
+     "fit": {
+      "type": "string",
+      "enum": [
+       "fit",
+       "fill",
+       "stretch"
+      ]
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_picture",
+   "description": "Save the picture on screen now as a PNG in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_full_screen",
+   "description": "Full screen on or off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_sleep_timer",
+   "description": "Pause by itself after some minutes. 0 turns it off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "minutes": {
+      "type": "number",
+      "description": "Minutes from now"
+     }
+    },
+    "required": [
+     "minutes"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

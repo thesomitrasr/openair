@@ -1,0 +1,886 @@
+{
+ "slug": "design",
+ "name": "TheOpenAir Design",
+ "about": "Design apps, websites and posts on your own device, and try them with working links.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8779,
+ "isolated": false,
+ "offline": true,
+ "opens": [
+  ".oadesign"
+ ],
+ "tools": [
+  {
+   "name": "get_state",
+   "description": "The design now: its boards, and everything on the board in use with ids, places and words.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_design",
+   "description": "Start a new design with one board.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "size": {
+      "type": "string",
+      "enum": [
+       "phone",
+       "tablet",
+       "computer",
+       "website",
+       "post",
+       "story",
+       "slide",
+       "card",
+       "a4"
+      ]
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels, for your own size"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the design"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_design",
+   "description": "Open a saved design (.oadesign) from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_board",
+   "description": "Add a board, such as the next screen.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "size": {
+      "type": "string",
+      "enum": [
+       "phone",
+       "tablet",
+       "computer",
+       "website",
+       "post",
+       "story",
+       "slide",
+       "card",
+       "a4"
+      ]
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "name": {
+      "type": "string",
+      "description": "Its name"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color, or none"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_board",
+   "description": "Change the name, size or color of a board, or make it the one in use.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color, or none"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "copy_board",
+   "description": "Copy a board with everything on it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the copy"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_board",
+   "description": "Take a board away. undo brings it back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     }
+    },
+    "required": [
+     "board"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_item",
+   "description": "Add one thing: a box, oval, line, text or icon. A box can hold words, such as a button.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "box",
+       "oval",
+       "line",
+       "text",
+       "icon"
+      ]
+     },
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "x": {
+      "type": "number",
+      "description": "From the left of its board"
+     },
+     "y": {
+      "type": "number",
+      "description": "From the top of its board"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color inside, or none"
+     },
+     "stroke": {
+      "type": "string",
+      "description": "Color of the edge, or none"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge, line or icon"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "shadow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "text": {
+      "type": "string",
+      "description": "Words on it"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ]
+     },
+     "weight": {
+      "type": "number",
+      "description": "100 to 900"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "Color of the words, line or icon"
+     },
+     "icon": {
+      "type": "string",
+      "description": "Name of an icon, such as heart or house"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     },
+     "hidden": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_block",
+   "description": "Add a ready block, such as a button, a list or a price card.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "block": {
+      "type": "string",
+      "enum": [
+       "button",
+       "button2",
+       "field",
+       "search",
+       "top",
+       "tabs",
+       "hero",
+       "card",
+       "list",
+       "price",
+       "person",
+       "toggle",
+       "chat"
+      ]
+     },
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "x": {
+      "type": "number",
+      "description": "From the left"
+     },
+     "y": {
+      "type": "number",
+      "description": "From the top"
+     },
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Words to put in, in the order they show"
+     }
+    },
+    "required": [
+     "block"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_picture",
+   "description": "Add a picture from the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Name of the file"
+     },
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "x": {
+      "type": "number",
+      "description": "From the left of its board"
+     },
+     "y": {
+      "type": "number",
+      "description": "From the top of its board"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "into": {
+      "type": "string",
+      "description": "Id of a picture place to fill instead"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_items",
+   "description": "Change one or more things. Only what you give changes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "x": {
+      "type": "number",
+      "description": "From the left of its board"
+     },
+     "y": {
+      "type": "number",
+      "description": "From the top of its board"
+     },
+     "width": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "height": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "fill": {
+      "type": "string",
+      "description": "Color inside, or none"
+     },
+     "stroke": {
+      "type": "string",
+      "description": "Color of the edge, or none"
+     },
+     "thickness": {
+      "type": "number",
+      "description": "Of the edge, line or icon"
+     },
+     "radius": {
+      "type": "number",
+      "description": "Round corners"
+     },
+     "shadow": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "text": {
+      "type": "string",
+      "description": "Words on it"
+     },
+     "size": {
+      "type": "number",
+      "description": "Height of the letters"
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Inter",
+       "Space Grotesk",
+       "Playfair Display",
+       "Caveat",
+       "Pacifico",
+       "Bebas Neue",
+       "Lora",
+       "Hind"
+      ]
+     },
+     "weight": {
+      "type": "number",
+      "description": "100 to 900"
+     },
+     "align": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "Color of the words, line or icon"
+     },
+     "icon": {
+      "type": "string",
+      "description": "Name of an icon, such as heart or house"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name in the list"
+     },
+     "hidden": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "move_items",
+   "description": "Move things by some pixels.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "right": {
+      "type": "number",
+      "description": "Pixels, negative is left"
+     },
+     "down": {
+      "type": "number",
+      "description": "Pixels, negative is up"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "copy_items",
+   "description": "Copy things, on the same board or to another one.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "to_board": {
+      "type": "string",
+      "description": "Name or id of the board"
+     },
+     "right": {
+      "type": "number",
+      "description": "Pixels"
+     },
+     "down": {
+      "type": "number",
+      "description": "Pixels"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_items",
+   "description": "Take things away. undo brings them back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "align_items",
+   "description": "Line things up with each other; one thing alone lines up with its board. \"gaps\" makes the spaces between them even.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "left",
+       "center",
+       "right",
+       "top",
+       "middle",
+       "bottom",
+       "gaps across",
+       "gaps down"
+      ]
+     }
+    },
+    "required": [
+     "items",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "arrange_items",
+   "description": "Move things in front of or behind the others.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "to": {
+      "type": "string",
+      "enum": [
+       "front",
+       "forward",
+       "backward",
+       "back"
+      ]
+     }
+    },
+    "required": [
+     "items",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "group_items",
+   "description": "Keep things together as one, or take them apart.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids from get_state"
+     },
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "items"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_main_color",
+   "description": "Change the main color everywhere it is used, also in blocks added later.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "color": {
+      "type": "string",
+      "description": "A color such as #019961"
+     }
+    },
+    "required": [
+     "color"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "link_item",
+   "description": "Tapping this thing goes to another board when the design plays. Leave out the board to take the link off.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string",
+      "description": "Id from get_state"
+     },
+     "to_board": {
+      "type": "string",
+      "description": "Name or id of the board"
+     }
+    },
+    "required": [
+     "item"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "play",
+   "description": "Try the design like a real app: full screen, with working links. Off goes back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     },
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last step.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the step again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "export",
+   "description": "Save a board as a picture (png, jpg or svg), or the whole design as a web page with working links (html), in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "png",
+       "jpg",
+       "svg",
+       "html"
+      ]
+     },
+     "board": {
+      "type": "string",
+      "description": "Name or id of the board. Leave out for the one in use."
+     },
+     "all_boards": {
+      "type": "boolean",
+      "description": "One picture for every board"
+     },
+     "scale": {
+      "type": "number",
+      "description": "1 to 4, for png and jpg"
+     },
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "save_design",
+   "description": "Save the design in the TheOpenAir folder, to go on later.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string",
+      "description": "File name"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

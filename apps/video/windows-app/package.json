@@ -1,0 +1,10 @@
+{
+ "name": "openair-video",
+ "productName": "TheOpenAir Video",
+ "version": "0.1.0",
+ "description": "Cut, join and export videos on your own device.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

@@ -1,0 +1,232 @@
+use super::document::node_graph::graph_ui::GraphUiPart;
+use super::document::utility_types::document_metadata::LayerNodeIdentifier;
+use super::history::HistoryMessage;
+use super::persistent_state::PersistentStateMessage;
+use super::sync::SyncMessage;
+use crate::messages::frontend::utility_types::{ExportBounds, FileType, PersistedState};
+use crate::messages::portfolio::document::overlays::utility_types::OverlayContext;
+use crate::messages::prelude::*;
+use document_container::AnyContainer;
+use std::path::PathBuf;
+
+#[impl_message(Message, Portfolio)]
+#[derive(derivative::Derivative, serde::Serialize, serde::Deserialize)]
+#[derivative(Clone, Debug, PartialEq)]
+pub enum PortfolioMessage {
+	// Sub-messages
+	#[child]
+	Document(DocumentMessage),
+	#[child]
+	FailedDocuments(FailedDocumentsMessage),
+	#[child]
+	Fonts(FontsMessage),
+	#[child]
+	Ingest(IngestMessage),
+	#[child]
+	PersistentState(PersistentStateMessage),
+	#[child]
+	History(HistoryMessage),
+	#[child]
+	Sync(SyncMessage),
+	#[child]
+	Workspace(WorkspaceMessage),
+
+	// Messages
+	Init,
+	DocumentPassMessage {
+		document_id: DocumentId,
+		message: DocumentMessage,
+	},
+	AutoSaveActiveDocument,
+	AutoSaveAllDocuments,
+	AutoSaveDocument {
+		document_id: DocumentId,
+	},
+	/// Cancels the work in progress of the active document's node at this full path from the root network.
+	CancelNodeWork {
+		node_path: Vec<graphene_std::uuid::NodeId>,
+	},
+	CloseActiveDocumentWithConfirmation,
+	CloseAllDocuments,
+	CloseAllDocumentsWithConfirmation,
+	CloseDocument {
+		document_id: DocumentId,
+	},
+	CloseDocumentWithConfirmation {
+		document_id: DocumentId,
+	},
+	/// Closes every document but this one, discarding unsaved changes.
+	CloseOtherDocuments {
+		document_id: DocumentId,
+	},
+	/// Closes every document but this one, first asking whether to discard the unsaved changes of any being closed.
+	CloseOtherDocumentsWithConfirmation {
+		document_id: DocumentId,
+	},
+	DeleteDocument {
+		document_id: DocumentId,
+	},
+	DestroyAllDocuments,
+	GarbageCollectResources,
+	ResolveResources,
+	ResolveDocumentResources {
+		document_id: DocumentId,
+	},
+	LoadPersistedState {
+		state: PersistedState,
+	},
+	/// `document_ids` are the stored documents this tab now holds, and `held` the ones another tab has open.
+	StoredDocumentsListed {
+		document_ids: Option<Vec<DocumentId>>,
+		held: Vec<DocumentId>,
+	},
+	/// Another tab let go of `document_id`. It is `available` when this tab took it over and it is still stored.
+	HeldDocumentFreed {
+		document_id: DocumentId,
+		available: bool,
+	},
+	/// Another window claimed `document_id` before this one could decode it.
+	StoredDocumentHeld {
+		document_id: DocumentId,
+	},
+	/// Another window opened, closed or moved a tab, or joined.
+	TabsArrived,
+	/// The window writing `document_id` never answered its join, so it waits as a tab again.
+	GuestJoinFailed {
+		document_id: DocumentId,
+	},
+	GuestStorageOpened {
+		document_id: DocumentId,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		container: Option<AnyContainer>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		gdd: Option<Box<document_format::GddV1>>,
+	},
+	TakeoverContainerOpened {
+		document_id: DocumentId,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		container: Option<AnyContainer>,
+		stale_files: Vec<String>,
+	},
+	CollectResources,
+	StoredDocumentLoaded {
+		document_id: DocumentId,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		document: Option<Box<DocumentMessageHandler>>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		gdd: Option<Box<document_format::GddV1>>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore")]
+		declarations: document_graph_storage::Declarations,
+		saved_state: Option<String>,
+	},
+	NewDocumentWithName {
+		name: String,
+	},
+	/// Creates the document under a given id, so the sender can recognize it on mount.
+	NewDocumentWithId {
+		name: String,
+		document_id: DocumentId,
+	},
+	OpenLegacyDocumentFile {
+		document_name: Option<String>,
+		document_path: Option<PathBuf>,
+		document_serialized_content: String,
+	},
+	OpenDocumentFile {
+		document_name: Option<String>,
+		document_path: Option<PathBuf>,
+		content: Vec<u8>,
+		fresh_identity: bool,
+	},
+	DocumentFileLoaded {
+		document_id: DocumentId,
+		document_name: Option<String>,
+		document_path: Option<PathBuf>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		document: Option<Box<DocumentMessageHandler>>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		gdd: Option<Box<document_format::GddV1>>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore")]
+		declarations: document_graph_storage::Declarations,
+	},
+	StorageAttached {
+		document_id: DocumentId,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		container: Option<AnyContainer>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore", Clone(clone_with = "clone_to_none"))]
+		gdd: Option<Box<document_format::GddV1>>,
+		#[serde(skip, default)]
+		#[derivative(Debug = "ignore", PartialEq = "ignore")]
+		declarations: document_graph_storage::Declarations,
+	},
+	NextDocument,
+	PrevDocument,
+	CenterLayers {
+		layers: Vec<LayerNodeIdentifier>,
+	},
+	ReorderDocument {
+		document_id: DocumentId,
+		new_index: usize,
+	},
+	RequestWelcomeScreenButtonsLayout,
+	RequestStatusBarInfoLayout,
+	SelectDocument {
+		document_id: DocumentId,
+	},
+	RenameDocument {
+		new_name: String,
+	},
+	SubmitDocumentExport {
+		name: String,
+		file_type: FileType,
+		scale_factor: f64,
+		bounds: ExportBounds,
+		text_as_outlines: bool,
+		artboard_name: Option<String>,
+		artboard_count: usize,
+	},
+	SubmitActiveGraphRender,
+	UseNewCompiler {
+		enabled: bool,
+	},
+	SubmitGraphRender {
+		document_id: DocumentId,
+		ignore_hash: bool,
+	},
+	SubmitEyedropperPreviewRender,
+	SubmitThumbnailsInView,
+	SubmitClipboardSvg {
+		id: u64,
+	},
+	SubmitInspectContextOverrides {
+		overrides: graphene_std::ContextOverrides,
+	},
+	UpdateGraphUi {
+		part: GraphUiPart,
+	},
+	RenderOverlays {
+		#[serde(skip, default = "OverlayContext::default")]
+		#[derivative(Debug = "ignore", PartialEq = "ignore")]
+		context: OverlayContext,
+	},
+	PollNodeGraphEvaluation,
+	ToggleRulers,
+	UpdateDocumentWidgets,
+	UpdateOpenDocumentsList,
+}
+
+/// Clone helper for non-serializable payloads: a cloned completion message carries none.
+fn clone_to_none<T>(_: &Option<T>) -> Option<T> {
+	None
+}

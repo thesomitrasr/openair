@@ -1,0 +1,45 @@
+{
+  "createMeeting": "Create a meeting",
+  "heading": "Meet face to face, anywhere",
+  "intro": "Start a video meeting and share the link. People join from their browser, with nothing to install.",
+  "joinInputError": "Use a meeting link or code. Examples:",
+  "joinInputExample": "URL or 10-letter code",
+  "joinInputLabel": "Meeting link",
+  "joinInputSubmit": "Join meeting",
+  "joinMeeting": "Join a meeting",
+  "joinMeetingTipContent": "You can join a meeting by pasting its full link in the browser's address bar.",
+  "joinMeetingTipHeading": "Did you know?",
+  "loginToCreateMeeting": "Login to create a meeting",
+  "connectionTestLink": "Test your configuration",
+  "createMenu": {
+    "laterOption": "Create a meeting for a later date",
+    "instantOption": "Start an instant meeting"
+  },
+  "laterMeetingDialog": {
+    "heading": "Your connection details",
+    "description": "Share this information with the guests. They will be able to join the meeting without needing to sign in. This meeting is permanent and can be reused.",
+    "permissions": "People with this link do not need your permission to join this meeting.",
+    "copy": "Copy information",
+    "copied": "Information copied to clipboard",
+    "copyUrl": "Copy the meeting link",
+    "phone": {
+      "call": "Call:",
+      "pinCode": "Code:"
+    }
+  },
+  "points": {
+    "link": {
+      "title": "One link",
+      "body": "Send it to anyone. Guests need no account."
+    },
+    "yours": {
+      "title": "Your own server",
+      "body": "Calls go through your server, not a big company’s."
+    },
+    "openair": {
+      "title": "Your assistant can help",
+      "body": "Ask it to start a meeting, mute you, or read and answer the chat."
+    }
+  },
+  "joinInputShort": "Meeting code or link"
+}

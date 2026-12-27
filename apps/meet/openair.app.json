@@ -1,0 +1,26 @@
+{
+  "slug": "meet",
+  "name": "TheOpenAir Meet",
+  "about": "Video meetings on your own server. Send a link, and people join from their browser.",
+  "version": "0.3.0",
+  "icon": "openair/brand/openair-icon.svg",
+  "category": "Talk",
+  "url": "http://127.0.0.1:8783",
+  "mcp": { "url": "http://127.0.0.1:8783/mcp", "tokenEnv": "OPENAIR_MEET_TOKEN" },
+  "opens": [],
+  "basedOn": { "name": "LaSuite Meet", "url": "https://github.com/suitenumerique/meet", "commit": "8a2709446f80b9e9c6cf310bbf2de64d29a6b948", "license": "MIT" },
+  "tools": [
+    { "name": "start_meeting", "description": "Start a new meeting and join it. Gives back the link to send. Camera and microphone stay off unless asked for.", "inputSchema": { "type": "object", "properties": { "name": { "type": "string", "description": "The name others will see" }, "microphone": { "type": "boolean" }, "camera": { "type": "boolean" } } }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "join_meeting", "description": "Join a meeting of this server by its code or link. Others in it will see that the person joined.", "inputSchema": { "type": "object", "properties": { "link": { "type": "string", "description": "A code like abc-defg-hij, or the whole link" }, "name": { "type": "string", "description": "The name others will see" }, "microphone": { "type": "boolean" }, "camera": { "type": "boolean" } }, "required": ["link"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } },
+    { "name": "meeting_status", "description": "The open meeting: its link, who is in it, what is on or off, and unread messages.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": true } },
+    { "name": "set_microphone", "description": "Turn the person's microphone on or off. On means that others hear them.", "inputSchema": { "type": "object", "properties": { "on": { "type": "boolean" } }, "required": ["on"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } },
+    { "name": "set_camera", "description": "Turn the person's camera on or off. On means that others see them.", "inputSchema": { "type": "object", "properties": { "on": { "type": "boolean" } }, "required": ["on"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } },
+    { "name": "stop_sharing", "description": "Stop sharing the screen. Only the person can start it, because the browser asks them what to show.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "raise_hand", "description": "Raise or lower the person's hand.", "inputSchema": { "type": "object", "properties": { "up": { "type": "boolean" } }, "required": ["up"] }, "annotations": { "readOnlyHint": false, "destructiveHint": false } },
+    { "name": "read_messages", "description": "The last chat messages of the meeting.", "inputSchema": { "type": "object", "properties": { "last": { "type": "integer", "minimum": 1, "maximum": 100 } } }, "annotations": { "readOnlyHint": true } },
+    { "name": "send_message", "description": "Write a chat message to everyone in the meeting, in the person's name.", "inputSchema": { "type": "object", "properties": { "text": { "type": "string" } }, "required": ["text"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } },
+    { "name": "set_captions", "description": "Turn live captions on or off for the person, and pick the language that captions and chat are shown in. While on, everyone's speech is turned into text and everyone sees a notice. The answer says if speech goes to an online service.", "inputSchema": { "type": "object", "properties": { "on": { "type": "boolean" }, "language": { "type": "string", "description": "A language code such as en or hi, or original" } }, "required": ["on"] }, "annotations": { "readOnlyHint": false, "destructiveHint": true } },
+    { "name": "read_captions", "description": "The last things said in the meeting, when captions are on, in the words they were said.", "inputSchema": { "type": "object", "properties": { "last": { "type": "integer", "minimum": 1, "maximum": 200 } } }, "annotations": { "readOnlyHint": true } },
+    { "name": "leave_meeting", "description": "Leave the meeting. It goes on for the others.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": false, "destructiveHint": true } }
+  ]
+}

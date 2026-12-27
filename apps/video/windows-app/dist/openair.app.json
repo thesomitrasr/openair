@@ -1,0 +1,475 @@
+{
+ "slug": "video",
+ "name": "TheOpenAir Video",
+ "about": "Cut, join and export videos on your own device.",
+ "version": "0.1.0",
+ "icon": "icon.svg",
+ "category": "Photo, video and design",
+ "web": ".",
+ "port": 8774,
+ "isolated": true,
+ "opens": [
+  ".mp4",
+  ".mov",
+  ".webm",
+  ".mkv",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".mp3",
+  ".wav",
+  ".m4a"
+ ],
+ "basedOn": {
+  "name": "OpenCut Classic",
+  "url": "https://github.com/OpenCut-app/opencut-classic",
+  "commit": "cf5e79e",
+  "license": "MIT"
+ },
+ "tools": [
+  {
+   "name": "get_project",
+   "description": "The open video: its size, length, and every clip with its number, start, length and track. Times are in seconds.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "list_projects",
+   "description": "The saved videos.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "new_project",
+   "description": "Start a new video.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "shape": {
+      "type": "string",
+      "enum": [
+       "wide",
+       "tall",
+       "square"
+      ],
+      "description": "wide for YouTube, tall for Reels and Shorts, square for posts"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "open_project",
+   "description": "Open a saved video by its name.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_media",
+   "description": "Add videos, pictures or songs from the TheOpenAir folder. Videos and pictures go one after another at the end; a song starts at 0 unless you give start.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "start": {
+      "type": "number"
+     },
+     "on_timeline": {
+      "type": "boolean",
+      "description": "false only puts them in the Media list"
+     }
+    },
+    "required": [
+     "files"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_text",
+   "description": "Put words on the video.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number"
+     },
+     "length": {
+      "type": "number"
+     },
+     "size": {
+      "type": "number",
+      "description": "15 is normal"
+     },
+     "color": {
+      "type": "string",
+      "description": "Such as #ffffff"
+     },
+     "place": {
+      "type": "string",
+      "enum": [
+       "top",
+       "middle",
+       "bottom"
+      ]
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "add_subtitles",
+   "description": "Add subtitles from an .srt or .ass file in the TheOpenAir folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "split",
+   "description": "Cut a clip in two at a time. Without a clip number it cuts everything there.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "number"
+     },
+     "clip": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "at"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "delete_clip",
+   "description": "Take a clip off the video. Undo brings it back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "clip": {
+      "type": "number"
+     },
+     "close_gap": {
+      "type": "boolean",
+      "description": "Move the later clips on that track back to fill the space"
+     }
+    },
+    "required": [
+     "clip"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "trim_clip",
+   "description": "Keep only a part of a clip: cut some seconds off its start, its end, or both.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "clip": {
+      "type": "number"
+     },
+     "cut_start": {
+      "type": "number"
+     },
+     "cut_end": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "clip"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "move_clip",
+   "description": "Move a clip to another start time.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "clip": {
+      "type": "number"
+     },
+     "start": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "clip",
+     "start"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "change_clip",
+   "description": "Change a clip: sound, see-through, size, place, turn, or its words.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "clip": {
+      "type": "number"
+     },
+     "volume": {
+      "type": "number",
+      "description": "Percent, 100 is normal, 0 is silent"
+     },
+     "opacity": {
+      "type": "number",
+      "description": "0 to 100"
+     },
+     "size": {
+      "type": "number",
+      "description": "Percent, 100 is normal"
+     },
+     "x": {
+      "type": "number",
+      "description": "Pixels right of the middle"
+     },
+     "y": {
+      "type": "number",
+      "description": "Pixels below the middle"
+     },
+     "turn": {
+      "type": "number",
+      "description": "Degrees"
+     },
+     "text": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "clip"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "set_shape",
+   "description": "Change the shape of the video.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string",
+      "enum": [
+       "wide",
+       "tall",
+       "square"
+      ]
+     }
+    },
+    "required": [
+     "shape"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "play",
+   "description": "Play or pause the preview.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "seek",
+   "description": "Show a time in the preview.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "undo",
+   "description": "Take back the last change.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "redo",
+   "description": "Do the change again.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "translate_words",
+   "description": "Translate every title and caption in the video with the AI model the person set in TheOpenAir Hub. With an online model the words leave this device. undo brings the old words back.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string",
+      "description": "A language, such as Hindi"
+     }
+    },
+    "required": [
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  },
+  {
+   "name": "export_video",
+   "description": "Make the finished video and save it in the TheOpenAir folder. It can take a while.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "save_as": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "mp4",
+       "webm"
+      ]
+     },
+     "quality": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "very_high"
+      ]
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Prueba tu configuración",
+  "runTest": "Iniciar la prueba",
+  "runAgain": "Repetir",
+  "cancel": "Cancelar",
+  "detailsFor": "Detalles del paso {{step}}",
+  "downloadReport": "Descargar el informe",
+  "homeLink": "Prueba tu configuración",
+  "progress": "{{done}}/{{total}}",
+  "progressLabel": "Progreso de la prueba de conexión",
+  "groups": {
+    "local": "Navegador y dispositivos",
+    "network": "Conexión al servidor"
+  },
+  "steps": {
+    "browser": "Navegador",
+    "microphone": "Micrófono",
+    "camera": "Cámara",
+    "devices": "Dispositivos multimedia",
+    "websocket": "WebSocket",
+    "webrtc": "WebRTC",
+    "turn": "TURN",
+    "reconnect": "Reconexión",
+    "selectedCandidate": "Ruta seleccionada",
+    "publishAudio": "Publicación de audio",
+    "publishVideo": "Publicación de vídeo"
+  },
+  "status": {
+    "pending": "En espera",
+    "running": "En curso…",
+    "success": "Correcto",
+    "warning": "No óptimo",
+    "failed": "Error",
+    "skipped": "Omitido"
+  },
+  "counts": {
+    "passed": "correctas",
+    "warnings": "no óptimas",
+    "failed": "con errores",
+    "skipped": "omitidas"
+  },
+  "summary": {
+    "idle": "Listo para la prueba",
+    "idleHint": "La prueba dura aproximadamente un minuto. Tu cámara y tu micrófono solo se utilizan durante la prueba.",
+    "running": "Prueba en curso…",
+    "runningHint": "Mantén esta página abierta hasta que terminen las comprobaciones.",
+    "passed": "Todo funciona",
+    "passedHint": "Tu navegador, tus dispositivos y tu red están listos para una reunión.",
+    "partial": "Prueba parcial",
+    "partialHint": "Se han omitido algunas comprobaciones. Autoriza el acceso a tu cámara y a tu micrófono para probarlos.",
+    "warning": "Conexión no óptima",
+    "warningHint": "Puedes participar en tus reuniones, pero la calidad de la imagen y del sonido puede verse reducida por la configuración de tu red. Tu servicio informático puede mejorar la situación.",
+    "warningDocLink": "Requisitos de red para tu servicio informático",
+    "warningDocLinkAriaLabel": "Abrir los requisitos de red para tu servicio informático - se abre en una nueva ventana",
+    "failed_one": "{{count}} verificación en error",
+    "failed_other": "{{count}} verificaciones en error",
+    "failedHint": "Abre las verificaciones en error para ver el detalle y transmite después el informe a tu servicio informático."
+  },
+  "results": {
+    "complete": "Verificación finalizada: {{results}}.",
+    "passed_one": "{{count}} correcta",
+    "passed_other": "{{count}} correctas",
+    "warnings_one": "{{count}} no óptima",
+    "warnings_other": "{{count}} no óptimas",
+    "skipped_one": "{{count}} omitida",
+    "skipped_other": "{{count}} omitidas",
+    "failed_one": "{{count}} con errores ({{steps}})",
+    "failed_other": "{{count}} con errores ({{steps}})"
+  },
+  "help": {
+    "firewall": "Si las pruebas de red fallan, comprueba los permisos de tu navegador y las reglas de filtrado de red (WebRTC, WebSocket, TURN) con tu servicio informático."
+  }
+}

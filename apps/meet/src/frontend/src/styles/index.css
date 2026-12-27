@@ -1,0 +1,178 @@
+@import './livekit.css';
+@layer reset, base, tokens, recipes, utilities;
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/space-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* RGAA 10.5: every text color must be paired with a declared background
+   color, so custom browser or system colors cannot make text unreadable. */
+body {
+  background:
+    radial-gradient(60% 38% at 8% 4%, rgba(1, 153, 97, 0.3), transparent),
+    radial-gradient(55% 34% at 102% 30%, rgba(95, 221, 170, 0.34), transparent),
+    radial-gradient(70% 40% at 20% 78%, rgba(1, 153, 97, 0.18), transparent),
+    radial-gradient(50% 30% at 96% 100%, rgba(1, 153, 97, 0.3), transparent),
+    var(--colors-default-bg);
+  background-attachment: fixed;
+  color: var(--colors-default-text);
+}
+html:not([class*='font-']) :is(h1, h2, h3) {
+  font-family: 'Space Grotesk', var(--fonts-sans);
+  letter-spacing: -0.02em;
+}
+
+/* OpenAir's clear glass. The same values as the family's openair.css. */
+.oa-glass,
+.oa-float {
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 6px 22px -10px rgba(1, 60, 40, 0.1);
+  border-radius: 24px;
+}
+.oa-float {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 34px -12px rgba(0, 40, 28, 0.45);
+}
+.oa-dark {
+  background: rgba(24, 62, 51, 0.62);
+  color: #f1f6f4;
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 12px 34px -12px rgba(0, 0, 0, 0.6);
+  border-radius: 34px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .oa-glass,
+  .oa-float {
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px #becac5;
+  }
+  .oa-dark {
+    background: #0e2620;
+    backdrop-filter: none;
+  }
+}
+
+:root {
+  --avatar-cap-height: 0.7;
+}
+
+html.font-lexend {
+  --fonts-sans: 'Lexend Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.font-atkinson-hyperlegible {
+  --fonts-sans:
+    'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.font-opendyslexic {
+  --fonts-sans: OpenDyslexic, ui-sans-serif, system-ui, sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* LiveKit ConnectionCheck appends a temporary <video> to body during publishVideo.
+   Keep it decodable (not display:none) but invisible. */
+body.connection-test-hide-livekit-video > video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+* {
+  outline: 2px solid transparent;
+}
+
+main#main-content :is(h1, h2, h3)[tabindex='-1']:focus {
+  outline: 2px solid var(--colors-focus-ring);
+  outline-offset: 2px;
+}
+
+[data-rac][data-focus-visible]:not(label, .react-aria-Select),
+:is(a, button, input[type='text'], select, textarea):not(
+    [data-rac]
+  ):focus-visible {
+  outline: 2px solid var(--colors-focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html:has(.lk-video-conference) {
+  scrollbar-gutter: auto !important;
+}
+
+@keyframes slide-full {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hoverGroup .hoverGroupChild {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hoverGroup:hover .hoverGroupChild,
+.hoverGroup:focus-within .hoverGroupChild {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Same workaround as above, see adobe/react-spectrum#10680 */
+[role='tooltip'][data-rac]:not([data-placement]) {
+  visibility: hidden;
+}
+
+/* The assistant bar sits above the call buttons, so both can be used. */
+html > div:last-of-type {
+  bottom: 96px;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "openair-device", "displayName": "TheOpenAir phone folders", "description": "This phone's folders and AI model, for TheOpenAir Code on Android.", "version": "0.1.0", "publisher": "timidlly", "license": "MIT",
+  "engines": { "vscode": "^1.90.0" }, "categories": ["Other"], "browser": "./extension.js", "extensionKind": ["ui"], "enabledApiProposals": ["fileSearchProvider", "textSearchProvider"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "activationEvents": ["onFileSystem:openair", "onSearch:openair", "onStartupFinished", "onCommand:openair.device.model"],
+  "contributes": {
+    "commands": [
+      { "command": "openair.device.phone", "title": "Open a folder on this phone", "category": "TheOpenAir" },
+      { "command": "openair.device.model", "title": "Set my AI model", "category": "TheOpenAir" }
+    ],
+    "resourceLabelFormatters": [{ "scheme": "openair", "formatting": { "label": "${path}", "separator": "/", "stripPathStartingSeparator": true } }],
+    "viewsWelcome": [{ "view": "explorer", "contents": "[Open a folder on this phone](command:openair.device.phone)" }]
+  }
+}

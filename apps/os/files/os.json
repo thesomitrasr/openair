@@ -1,0 +1,1 @@
+{"slug":"os","name":"TheOpenAir Files","about":"Your folders and files.","version":"0.3.0","category":"System","run":["thunar"],"mcp":{"url":"http://127.0.0.1:8786/mcp","tokenFile":"~/.config/theopenair-os/key"}}

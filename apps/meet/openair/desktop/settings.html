@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings</title><link rel="stylesheet" href="../ui/openair.css">
+<style>main{max-width:34rem;margin:auto;padding:1.2rem;display:grid;gap:1rem}h1,h2{margin:0}h2{font-size:1.05rem}fieldset{border:0;margin:0;padding:0;display:grid;gap:.55rem}.pick{display:flex;gap:.6rem;align-items:flex-start}.pick input{margin-top:.25rem;accent-color:var(--oa-brand)}.pick small{display:block}section{display:grid;gap:.6rem}[hidden]{display:none!important}#bad{color:#b3261e;font-weight:600}@media(prefers-color-scheme:dark){#bad{color:#ffb4ab}}</style></head>
+<body class="oa"><main><h1>Settings</h1><form id="f" style="display:contents">
+<section class="oa-card"><h2>Who can join</h2>
+<label class="pick"><input type="checkbox" name="wifi"><span>Let phones and computers on this Wi-Fi join<small class="oa-muted">Send them the meeting link. Their browser warns once, because this computer made its own certificate: they choose <b>Advanced</b>, then <b>Proceed</b>. Windows may ask to allow access: allow it for private networks only. Leave this off on a Wi-Fi you don't trust.</small></span></label>
+<p id="noaddress" class="oa-muted" hidden>This computer is not on a home network now.</p>
+<label class="oa-label">Your own Meet server, for calls over the internet<input class="oa-field" name="server" placeholder="https://meet.example.com" autocomplete="off"></label>
+<small class="oa-muted">Leave it empty to run Meet on this computer.</small></section>
+<section class="oa-card" id="cap"><h2>Captions</h2><fieldset><legend class="oa-muted">Who turns speech into text?</legend>
+<label class="pick"><input type="radio" name="captions" value="" checked><span>Nobody</span></label>
+<label class="pick"><input type="radio" name="captions" value="groq"><span>Groq, online, with my own key<small class="oa-muted">About $0.04 for an hour of speech in December 2026. Speech goes to Groq, and everyone in the call is told.</small></span></label>
+<label class="pick"><input type="radio" name="captions" value="other"><span>Another service that works like OpenAI's<small class="oa-muted">Also one on this computer.</small></span></label></fieldset>
+<div id="other" hidden><label class="oa-label">Address<input class="oa-field" name="speechUrl" placeholder="https://api.openai.com/v1"></label><label class="oa-label">Name of the speech model<input class="oa-field" name="speechModel"></label></div>
+<div id="keybox" hidden><label class="oa-label">Your key<input class="oa-field" type="password" name="key" autocomplete="off"></label><small class="oa-muted">It is locked with Windows' own protection and stays on this computer. <a href="#" id="get">Get a Groq key</a></small></div>
+<label class="pick" id="gt" hidden><input type="checkbox" name="groqTranslates"><span>Groq translates too<small class="oa-muted">Otherwise the model you picked in TheOpenAir Hub does it.</small></span></label></section>
+<p id="bad" role="alert"></p><div class="oa-row"><button class="oa-btn">Save and restart Meet</button><small class="oa-muted" id="v"></small></div></form></main>
+<script src="settings.js"></script></body></html>

@@ -1,0 +1,10 @@
+{
+ "name": "openair-accounts",
+ "productName": "TheOpenAir Accounts",
+ "version": "0.2.0",
+ "description": "Invoices with GST, stock and full accounts for a small business, on your own device.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

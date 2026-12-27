@@ -1,0 +1,1 @@
+{"name":"openair-hub","version":"0.1.1","private":true,"type":"module","description":"The home of the TheOpenAir apps, by Timidlly","scripts":{"start":"node hub.mjs","test":"node --test --test-concurrency=1 test/*.mjs"},"engines":{"node":">=20"}}

@@ -1,0 +1,10 @@
+{
+ "name": "openair-player",
+ "productName": "TheOpenAir Player",
+ "version": "0.1.0",
+ "description": "Plays the videos and music on your own device, with subtitles.",
+ "author": "Timidlly",
+ "main": "main.mjs",
+ "type": "module",
+ "private": true
+}

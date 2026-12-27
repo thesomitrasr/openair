@@ -1,0 +1,1 @@
+{"slug":"own","name":"TheOpenAir Own","about":"Tests an app with its own server.","version":"0.1.0","url":"http://127.0.0.1:8797/","mcp":{"url":"http://127.0.0.1:8797/mcp","tokenEnv":"OWN_KEY"}}

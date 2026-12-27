@@ -1,0 +1,7 @@
+<!-- OpenAir's own mark, as on the app icon, without the square around it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="32dp" android:height="32dp"
+    android:viewportWidth="288" android:viewportHeight="288">
+    <group android:translateX="-112" android:translateY="-112">
+        <path android:fillColor="#FFFFFF" android:pathData="M278.65 166.88A112 112 0 1 0 345.12 233.35L306.00 272.47A66 66 0 1 1 239.53 206.00ZM272 240A112 112 0 0 1 384 128A112 112 0 0 1 272 240Z" />
+    </group>
+</vector>

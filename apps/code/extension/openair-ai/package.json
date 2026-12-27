@@ -1,0 +1,32 @@
+{
+  "name": "openair-ai",
+  "displayName": "{{family}} AI",
+  "description": "Ask your own AI model about your code. You add the model once, in {{family}} Hub.",
+  "version": "0.1.0",
+  "publisher": "timidlly",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "browser": "./extension.js",
+  "extensionKind": ["ui", "workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": { "activitybar": [{ "id": "openair-ai", "title": "AI", "icon": "ai.svg" }] },
+    "views": { "openair-ai": [{ "type": "webview", "id": "openair.ai", "name": "Ask AI", "icon": "ai.svg" }] },
+    "commands": [
+      { "command": "openair.ai.open", "title": "Ask AI", "category": "{{family}}" },
+      { "command": "openair.ai.explain", "title": "Explain with AI", "category": "{{family}}" },
+      { "command": "openair.ai.fix", "title": "Find mistakes with AI", "category": "{{family}}" }
+    ],
+    "keybindings": [{ "command": "openair.ai.open", "key": "ctrl+alt+i", "mac": "cmd+alt+i" }],
+    "menus": {
+      "editor/context": [
+        { "command": "openair.ai.explain", "group": "1_openair@1", "when": "editorHasSelection" },
+        { "command": "openair.ai.fix", "group": "1_openair@2" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0"><property name="general" type="empty">
+<property name="theme" type="string" value="Default"/><property name="button_layout" type="string" value="O|HMC"/><property name="title_alignment" type="string" value="left"/><property name="title_font" type="string" value="Inter Semi-Bold 10"/>
+<property name="use_compositing" type="bool" value="false"/><property name="workspace_count" type="int" value="1"/><property name="tile_on_move" type="bool" value="true"/><property name="wrap_windows" type="bool" value="false"/><property name="wrap_workspaces" type="bool" value="false"/><property name="snap_to_border" type="bool" value="true"/><property name="mousewheel_rollup" type="bool" value="false"/><property name="scroll_workspaces" type="bool" value="false"/><property name="placement_ratio" type="int" value="60"/><property name="cycle_minimized" type="bool" value="true"/>
+</property></channel>

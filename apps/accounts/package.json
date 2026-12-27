@@ -1,0 +1,1 @@
+{"name":"openair-accounts","version":"0.2.0","private":true,"type":"module","description":"TheOpenAir Accounts by Timidlly","scripts":{"build":"node build.mjs","test":"node test/books.mjs && node test/rows.mjs"},"devDependencies":{"electron":"45.8.2","resedit":"3.1.1"}}
