@@ -47,6 +47,8 @@ final class Calls {
     private static final Pattern CAMERA_ON = Pattern.compile("(?i)(turn on|start|enable) (your |the )?(video|camera)");
     private static final Pattern TURN = Pattern.compile("(?i)flip|((switch|flip|rotate|reverse|change)( to)? ?(your |the )?(front|back|rear|other|front-facing|selfie)? ?camera)|.*\u0915\u0948\u092e\u0930\u093e (\u092c\u0926\u0932|\u0938\u094d\u0935\u093f\u091a).*");
     private static final long LONGEST = 15 * 60000L;
+    /** The apps that show a phone call. Its screen is not always in the app that dials. */
+    private static final String PHONE_UI = "com\\.(google\\.)?android\\.(dialer|incallui|server\\.telecom|phone)|com\\.samsung\\.android\\.(incallui|dialer)";
 
     private static volatile Ring ringing;
     private static volatile boolean busy, aside;
@@ -167,7 +169,7 @@ final class Calls {
         r.appName = App.appName(c, r.app);
         CharSequence who = x.getCharSequence(Notification.EXTRA_TITLE);
         r.who = who == null ? "" : Text.clip(Text.oneLine(who.toString()), 60);
-        r.phone = r.app.equals(dialer(c)) || r.app.matches("com\\.(google\\.)?android\\.(dialer|incallui|server\\.telecom|phone)|com\\.samsung\\.android\\.(incallui|dialer)");
+        r.phone = r.app.equals(dialer(c)) || r.app.matches(PHONE_UI);
         r.video = (x.getBoolean("android.callIsVideo", false) || String.valueOf(x.getCharSequence(Notification.EXTRA_TEXT)).toLowerCase(java.util.Locale.ROOT).matches(".*(video|\u0935\u0940\u0921\u093f\u092f\u094b).*"));
         return r;
     }
@@ -332,22 +334,83 @@ final class Calls {
 
     private static boolean dial(Ring r) {
         try { (Hands.on != null ? Hands.on : App.the).startActivity(r.start); } catch (RuntimeException e) { return false; }
-        return waitFor(true, 12000);
+        if (waitFor(true, 12000)) return true;
+        // A phone with two SIMs and none set for calls asks which one to use, and no call starts until somebody
+        // answers. Which SIM pays for the call is the person's choice, so OpenAir waits for it and presses nothing.
+        if (!r.phone || cancel.on() || !asksForSim(r.app)) return false;
+        Leaf.note("The phone asks which SIM to use. Choose one, and OpenAir talks when the call starts.");
+        for (long end = SystemClock.uptimeMillis() + 30000; SystemClock.uptimeMillis() < end && !cancel.on(); SystemClock.sleep(200)) if (inCall()) return true;
+        return inCall();
     }
 
-    /** Waits until the other person has picked up. The call's own notice starts a clock then. */
-    private static boolean pickedUp(CallEars ears, Tool.Cancel mine) {
-        long from = SystemClock.uptimeMillis(), end = from + 60000;
-        while (SystemClock.uptimeMillis() < end && !mine.on() && inCall()) {
-            StatusBarNotification s = Notices.call();
-            if (s != null && s.getNotification().extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER, false)) return true;
-            if (SystemClock.uptimeMillis() - from < 6000) { SystemClock.sleep(300); continue; }
-            // Not every phone app shows a clock, so a hello counts as well.
-            byte[] said = ears.sentence(1500, () -> !mine.on() && inCall(), line);
-            if (said == null) return false;
-            if (said != CallEars.QUIET && OnBehalf.pickedUp(CallEars.words(said))) return true;
-        }
+    /** The phone app or Android's own call service is in front and waits, although no call has started. */
+    private static boolean asksForSim(String app) {
+        for (String pkg : new String[] {app, "com.android.server.telecom", "com.android.incallui", "com.samsung.android.incallui"}) if (!pkg.isEmpty() && Hands.showing(pkg)) return true;
         return false;
+    }
+
+    /** The person touched "They answered" while it rang. */
+    private static volatile boolean answered;
+
+    private static void ringing(String who) {
+        answered = false;
+        mood = Face.Mood.LISTEN;
+        Leaf.call("OpenAir is calling " + who, "Ringing. Touch They answered if OpenAir does not notice it.", "They answered", () -> answered = true, "Hang up", Calls::stop, pictures);
+    }
+
+    /**
+     * Waits until the other person has picked up. Android tells only the phone app when that happens, so OpenAir
+     * takes what it can get: the clock that starts in the call's notice or on its screen, a hello, or the person's
+     * touch. When nobody seems to pick up, why says what OpenAir noticed.
+     */
+    private static boolean pickedUp(CallEars ears, Tool.Cancel mine, String pkg, boolean phone, String[] why) {
+        long from = SystemClock.uptimeMillis(), end = from + 60000;
+        java.util.concurrent.atomic.AtomicBoolean yes = new java.util.concurrent.atomic.AtomicBoolean(), words = new java.util.concurrent.atomic.AtomicBoolean();
+        Pattern screens = Pattern.compile(Pattern.quote(pkg) + (phone ? "|" + PHONE_UI : ""));
+        int[] clock = {-1};
+        long[] looked = {0};
+        // Asked many times a second while OpenAir listens, so a clock is seen even when a melody plays instead of a ringing tone.
+        java.util.function.BooleanSupplier rings = () -> {
+            if (yes.get() || answered || mine.on() || !inCall()) return false;
+            long now = SystemClock.uptimeMillis();
+            if (now - looked[0] < 400) return true;
+            looked[0] = now;
+            StatusBarNotification s = Notices.call();
+            Bundle x = s == null ? null : s.getNotification().extras;
+            if (x != null && x.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER, false)) { yes.set(true); return false; }
+            // Not every phone app marks its notice like that. Many write the clock out, there or on the call's screen.
+            int at = Math.max(Hands.clock(screens), x == null ? -1 : OnBehalf.clock(String.valueOf(x.getCharSequence(Notification.EXTRA_TEXT))));
+            if (OnBehalf.counts(clock[0], at)) { yes.set(true); return false; }
+            if (at >= 0) clock[0] = at;
+            return true;
+        };
+        // Turning sound into words takes a second or more. It runs beside the listening, or a hello said meanwhile would be lost.
+        java.util.concurrent.ExecutorService reads = java.util.concurrent.Executors.newSingleThreadExecutor();
+        boolean sound = false;
+        try {
+            while (SystemClock.uptimeMillis() < end && rings.getAsBoolean()) {
+                if (SystemClock.uptimeMillis() - from < 6000) { SystemClock.sleep(300); continue; }
+                // Not every phone app shows a clock, so a hello counts as well.
+                final byte[] said = ears.sentence(1500, rings, line);
+                if (said == null || said == CallEars.QUIET) continue;
+                sound = true;
+                reads.execute(() -> {
+                    String heard = CallEars.words(said);
+                    if (!heard.isEmpty()) words.set(true);
+                    if (OnBehalf.pickedUp(heard)) yes.set(true);
+                });
+            }
+            if (yes.get() || answered) return true;
+            if (mine.on() || !inCall()) return false;
+            // The time is up, and a hello may still be on its way through the speech service.
+            reads.shutdown();
+            try { reads.awaitTermination(4, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            if (yes.get()) return true;
+            if (sound && !words.get()) why[0] = "OpenAir did not notice anybody picking up. It heard sound in the call and understood no words in it. If they did answer, touch They answered next time while it rings. ";
+            return false;
+        } finally {
+            reads.shutdownNow();
+        }
     }
 
     // ---- the conversation ----
@@ -507,8 +570,9 @@ final class Calls {
             String owner = app.store.setting("my_name", "");
             CallEars ears = new CallEars();
             if (made) {
-                show(who, "Ringing");
-                if (!pickedUp(ears, mine)) { result = mine.on() ? "" : "Nobody picked up. "; state = mine.on() ? "stopped" : "failed"; return; }
+                ringing(who);
+                String[] why = {"Nobody picked up. "};
+                if (!pickedUp(ears, mine, pkg, phone, why)) { result = mine.on() ? "" : why[0]; state = mine.on() ? "stopped" : "failed"; return; }
                 state = "done";
             }
             other = new OnBehalf(model, false, made, owner, name, app.store.setting("about_me", ""), brief);

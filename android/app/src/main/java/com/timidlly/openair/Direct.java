@@ -22,6 +22,8 @@ final class Direct {
     static final int TOO_OLD = 0, NO_SHIZUKU = 1, NOT_RUNNING = 2, NOT_ALLOWED = 3, NOT_CHECKED = 4, WORKS = 5, NOT_HERE = 6, OLD_SHIZUKU = 7;
     /** Goes up when CallLine changes, so that Shizuku starts the new one. */
     private static final int VERSION = 1;
+    /** When a call last asked the phone by itself whether it has the way in. */
+    private static volatile long asked;
 
     private final IBinder helper;
     private final LinkedBlockingDeque<byte[]> heard = new LinkedBlockingDeque<>();
@@ -98,7 +100,13 @@ final class Direct {
     /** Opens the line of the call that goes on now, or returns null and the loudspeaker does it. */
     static Direct open(boolean phone) {
         App app = App.the;
-        if (!app.flag(phone ? "calls_direct" : "calls_direct_net", true) || !ready(phone)) return null;
+        if (!app.flag(phone ? "calls_direct" : "calls_direct_net", true)) return null;
+        // Nobody has asked this phone yet whether it has the way in, so the first phone call asks. Otherwise such
+        // calls would stay on the loudspeaker until the person finds "Check this phone". Once an hour, since a
+        // helper that does not start costs seconds of the call.
+        long now = android.os.SystemClock.uptimeMillis();
+        if (phone && state() == NOT_CHECKED && (asked == 0 || now - asked > 3600000L)) { asked = now; check(); }
+        if (!ready(phone)) return null;
         try {
             Direct d = new Direct(start());
             String bad = call(d.helper, CallLine.OPEN, p -> p.writeInt(phone ? 1 : 2), Parcel::readString);
